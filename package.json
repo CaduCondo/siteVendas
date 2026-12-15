@@ -1,0 +1,12 @@
+{
+  "name": "sitevendas",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Comparador de preços de mercado: mostra sempre o menor preço entre Pão de Açúcar, Carrefour, Giga, Tenda, Atacadão, Amazon e Mercado Livre.",
+  "type": "module",
+  "scripts": {
+    "start": "node src/servidor.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20" }
+}
