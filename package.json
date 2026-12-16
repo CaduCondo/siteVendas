@@ -6,7 +6,22 @@
   "type": "module",
   "scripts": {
     "start": "node src/servidor.js",
-    "test": "node --test"
+    "test": "node --test",
+    "bdd": "bddgen && playwright test",
+    "bdd:api": "bddgen && playwright test --project=api",
+    "bdd:web": "bddgen && playwright test --project=web",
+    "bdd:mobile": "bddgen && playwright test --project=mobile",
+    "bdd:ver": "bddgen && cross-env SLOWMO=600 playwright test --ui",
+    "bdd:headed": "bddgen && cross-env SLOWMO=600 playwright test --headed --workers=1 --project=web --project=mobile",
+    "bdd:relatorio": "playwright show-report",
+    "ci": "npm test && npm run bdd"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "cross-env": "^10.1.0",
+    "playwright-bdd": "^9.2.1"
+  }
 }

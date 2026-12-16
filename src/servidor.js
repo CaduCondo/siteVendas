@@ -3,24 +3,19 @@ import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { comparar, paraCliente, buscar } from './comparar.js';
+import { listarProdutos } from './api.js';
 
 const raiz = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const PORTA = Number(process.env.PORT) || 3000;
 const ARQUIVO_OFERTAS = process.env.OFERTAS || path.join(raiz, 'data', 'ofertas-amostra.json');
 
-async function carregarCatalogo() {
-  const { ofertas } = JSON.parse(await readFile(ARQUIVO_OFERTAS, 'utf8'));
-  return comparar(ofertas);
-}
-
 const servidor = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
   try {
     if (url.pathname === '/api/produtos') {
-      const itens = buscar(await carregarCatalogo(), url.searchParams.get('q') || '');
+      const itens = await listarProdutos(url.searchParams.get('q') || '', ARQUIVO_OFERTAS);
       res.writeHead(200, { 'content-type': 'application/json; charset=utf-8' });
-      return res.end(JSON.stringify(paraCliente(itens)));
+      return res.end(JSON.stringify(itens));
     }
     if (url.pathname === '/' || url.pathname === '/index.html') {
       res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
