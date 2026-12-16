@@ -11,11 +11,20 @@ Regras da fase 1:
 ## Rodar
 
 ```bash
-npm start      # http://localhost:3000
-npm test
+npm install
+npm start      # http://localhost:3000  (página de demonstração)
+npm test       # regras do comparador
+npm run bdd    # testes BDD: API + web + celular
 ```
 
-Não precisa instalar nada além do Node 20+.
+Ver os testes rodando no seu computador: `npm run bdd:ver` (veja `docs/testes.md`).
+
+## Documentação
+- `CLAUDE.md` regras do negócio, fluxo de desenvolvimento e convenções
+- `docs/arquitetura.md` topologia e fluxos (diagramas)
+- `docs/decisoes.md` Vercel, banco de dados e testes
+- `docs/fontes.md` o que cada loja permite
+- Backlog: [Issues](https://github.com/CaduCondo/siteVendas/issues). Branches: `main` (produção) e `develop` (integração).
 
 ## Como funciona
 

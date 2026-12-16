@@ -1,0 +1,27 @@
+# language: pt
+@api
+Funcionalidade: API de produtos com o menor preço
+  Para que o site sempre mostre o item mais barato
+  O sistema compara as lojas e devolve só o melhor preço de cada produto
+
+  Cenário: Listar produtos traz o menor preço
+    Quando eu consulto a API de produtos
+    Então a resposta é bem-sucedida
+    E existe pelo menos 1 produto na resposta
+
+  Cenário: Coca-Cola Original 2L aparece pelo menor preço entre as lojas
+    Quando eu consulto a API de produtos com a busca "coca original 2l"
+    Então o produto "Refrigerante Coca-Cola Original 2L" custa 10.99
+    E esse produto foi comparado em 4 lojas
+
+  Cenário: O cliente nunca vê de qual loja veio o preço
+    Quando eu consulto a API de produtos
+    Então a resposta não revela nenhuma loja
+
+  Cenário: Busca sem resultado devolve lista vazia
+    Quando eu consulto a API de produtos com a busca "xyzinexistente"
+    Então a resposta traz 0 produtos
+
+  Cenário: Kits e combos não entram na comparação
+    Quando eu consulto a API de produtos com a busca "kit"
+    Então a resposta traz 0 produtos
