@@ -4,6 +4,7 @@ Funcionalidade: API de produtos com o menor preço
   Para que o site sempre mostre o item mais barato
   O sistema compara as lojas e devolve só o melhor preço de cada produto
 
+  @smoke
   Cenário: Listar produtos traz o menor preço
     Quando eu consulto a API de produtos
     Então a resposta é bem-sucedida
@@ -14,6 +15,7 @@ Funcionalidade: API de produtos com o menor preço
     Então o produto "Refrigerante Coca-Cola Original 2L" custa 10.99
     E esse produto foi comparado em 4 lojas
 
+  @smoke
   Cenário: O cliente nunca vê de qual loja veio o preço
     Quando eu consulto a API de produtos
     Então a resposta não revela nenhuma loja

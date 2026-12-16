@@ -18,6 +18,7 @@ npx playwright install chromium     # baixa o navegador de teste (uma vez)
 | Só API / só web / só celular | `npm run bdd:api` · `bdd:web` · `bdd:mobile` |
 | Abrir o relatório da última execução | `npm run bdd:relatorio` |
 | Testar um ambiente publicado | `BASE_URL=https://... npm run bdd:api` |
+| Teste de fumaça (só leitura, serve para produção) | `BASE_URL=https://... npm run smoke` |
 
 No Windows (PowerShell): `$env:BASE_URL="https://..."; npm run bdd:api`.
 
