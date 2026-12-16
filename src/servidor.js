@@ -13,7 +13,7 @@ const servidor = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
   try {
     if (url.pathname === '/api/produtos') {
-      const itens = await listarProdutos(url.searchParams.get('q') || '', ARQUIVO_OFERTAS);
+      const itens = await listarProdutos(url.searchParams.get('q') || '', url.searchParams.get('ordem') || 'nome', ARQUIVO_OFERTAS);
       res.writeHead(200, { 'content-type': 'application/json; charset=utf-8' });
       return res.end(JSON.stringify(itens));
     }

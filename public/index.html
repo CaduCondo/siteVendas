@@ -28,6 +28,9 @@
   aside li { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; padding: 6px 0; border-bottom: 1px solid #eee; }
   .total { display: flex; justify-content: space-between; font-weight: 700; margin-top: 10px; }
   .aviso { font-size: 12px; color: var(--cinza); margin-top: 10px; }
+  .ordem { display: block; font-size: 13px; color: var(--cinza); margin: 6px 0; }
+  .ordem select { padding: 6px; font-size: 14px; margin-left: 6px; }
+  .medida { font-size: 12px; color: var(--cinza); }
   .vazio { color: var(--cinza); font-size: 14px; }
 </style>
 </head>
@@ -45,6 +48,13 @@
       <button class="chip" data-q="2,5l">2,5L</button>
       <button class="chip" data-q="pepsi">Pepsi</button>
     </div>
+    <label class="ordem">Ordenar por
+      <select id="ordem" data-testid="ordem">
+        <option value="nome">Nome</option>
+        <option value="preco">Menor preço</option>
+        <option value="preco-medida">Menor preço por litro/kg</option>
+      </select>
+    </label>
     <div id="lista" class="grade" data-testid="resultados"></div>
   </section>
   <aside data-testid="minha-lista">
@@ -56,11 +66,13 @@
   </aside>
 </main>
 <script>
+  const busca = document.getElementById('busca');
   const fmt = (n) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
   const lista = new Map(); // chave -> { nome, preco, qtd }
 
-  async function carregar(q = '') {
-    const r = await fetch('/api/produtos?q=' + encodeURIComponent(q));
+  async function carregar(q = busca.value) {
+    const ordem = document.getElementById('ordem').value;
+    const r = await fetch('/api/produtos?q=' + encodeURIComponent(q) + '&ordem=' + ordem);
     const itens = await r.json();
     const el = document.getElementById('lista');
     el.replaceChildren();
@@ -68,11 +80,15 @@
       const card = document.createElement('article');
       card.className = 'card';
       card.setAttribute('data-testid', 'produto');
-      card.innerHTML = '<div class="nome"></div><div class="preco" data-testid="preco"></div><div class="info"></div><button class="add" data-testid="adicionar">Adicionar à lista</button>';
+      card.innerHTML = '<div class="nome"></div><div class="preco" data-testid="preco"></div><div class="medida" data-testid="preco-medida"></div><div class="info"></div><button class="add" data-testid="adicionar">Adicionar à lista</button>';
       card.querySelector('.nome').textContent = i.nome;
       card.querySelector('.preco').textContent = fmt(i.preco);
+      const porMedida = i.precoPorLitro != null ? `${fmt(i.precoPorLitro)} / litro` : i.precoPorQuilo != null ? `${fmt(i.precoPorQuilo)} / kg` : '';
+      card.querySelector('.medida').textContent = porMedida;
       card.querySelector('.info').textContent =
-        `Comparado em ${i.lojasComparadas} loja(s)` + (i.economia > 0 ? ` · economia de até ${fmt(i.economia)}` : '');
+        `Comparado em ${i.lojasComparadas} loja(s)` +
+        (i.economia > 0 ? ` · economia de até ${fmt(i.economia)}` : '') +
+        (i.quantidadeMinima > 1 ? ` · vendido em pack com ${i.quantidadeMinima} (${fmt(i.precoDoPack)})` : '');
       card.querySelector('button').addEventListener('click', () => adicionar(i));
       el.appendChild(card);
     }
@@ -87,7 +103,7 @@
 
   function adicionar(i) {
     const atual = lista.get(i.chave) || { nome: i.nome, preco: i.preco, qtd: 0 };
-    atual.qtd += 1;
+    atual.qtd += i.quantidadeMinima || 1; // se só o pack é mais barato, entra o pack inteiro
     lista.set(i.chave, atual);
     desenharLista();
   }
@@ -109,11 +125,11 @@
     document.getElementById('total').textContent = fmt(total);
   }
 
-  const busca = document.getElementById('busca');
   let t;
   busca.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => carregar(busca.value), 150); });
   document.querySelectorAll('.chip').forEach((c) =>
     c.addEventListener('click', () => { busca.value = c.dataset.q; carregar(c.dataset.q); }));
+  document.getElementById('ordem').addEventListener('change', () => carregar());
   carregar();
 </script>
 </body>

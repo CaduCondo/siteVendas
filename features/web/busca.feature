@@ -28,3 +28,12 @@ Funcionalidade: Buscar produtos e montar a lista de compras
 
   Cenário: A página não revela a loja
     Então a página não menciona nenhuma loja
+
+  Cenário: Preço por litro aparece no produto
+    Quando eu busco por "coca original 2l"
+    Então vejo o preço por litro "R$ 5,50 / litro" no produto "Refrigerante Coca-Cola Original 2L"
+
+  Cenário: Ordenar pelo menor preço por litro
+    Quando eu busco por "coca original"
+    E eu ordeno por "Menor preço por litro/kg"
+    Então o primeiro produto é "Refrigerante Coca-Cola Original 2,5L"
