@@ -13,6 +13,12 @@ Responda ao CaDu em português, em linguagem simples. Ele é QA e está construi
 4. Kits e combos não entram na comparação. Sem estoque = ignorado.
 5. Preços mudam por CEP/loja: toda coleta guarda CEP e data.
 
+## Regra permanente: repositório local e GitHub sempre em dia
+O CaDu trabalha numa cópia local (`C:\Users\debor\Documents\automacao\siteVendas`). Após **cada entrega**:
+- commits e push no GitHub atualizados (nada de trabalho só no ambiente do Claude);
+- a pasta local sincronizada (`git pull` no branch certo) ou, se o Claude não alcançar o GitHub pelo computador, os arquivos copiados para a pasta local;
+- dizer ao CaDu, em uma frase, o que mudou e o que ele precisa rodar (`LEIAME-LOCAL.md`).
+
 ## Fluxo de desenvolvimento (backlog → produção)
 `Issue (backlog)` → branch `feature/NN-nome` a partir de **develop** → código + cenário BDD → PR para **develop**
 (CI roda) → merge → teste em ambiente de **preview/homologação** → PR `develop → main` → **produção** → teste de fumaça
