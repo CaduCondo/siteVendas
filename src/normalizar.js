@@ -78,7 +78,8 @@ export function identificar(nome) {
   const sabor = SABORES.find((s) => t.includes(s) && !marca.includes(s)) || null;
   const quantidade = lerQuantidade(nome);
 
+  // A quantidade da embalagem NÃO entra na chave: o pack de 6 e a unidade são o mesmo produto,
+  // e a comparação é feita pelo preço de cada unidade.
   const partes = [marca, sabor, linha, `${medida.valor}${medida.unidade}`].filter(Boolean);
-  if (quantidade > 1) partes.push(`x${quantidade}`);
   return { chave: partes.join('|'), marca, linha, sabor, medida, quantidade };
 }

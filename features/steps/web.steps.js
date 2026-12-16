@@ -60,3 +60,16 @@ Then('a página não rola para os lados', async ({ page }) => {
   const rola = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
   expect(rola).toBe(false);
 });
+
+When('eu ordeno por {string}', async ({ page }, opcao) => {
+  await page.getByTestId('ordem').selectOption({ label: opcao });
+});
+
+Then('vejo o preço por litro {string} no produto {string}', async ({ page }, texto, nome) => {
+  const card = page.getByTestId('produto').filter({ hasText: nome });
+  await expect(card.getByTestId('preco-medida')).toHaveText(texto);
+});
+
+Then('o primeiro produto é {string}', async ({ page }, nome) => {
+  await expect(page.getByTestId('produto').first()).toContainText(nome);
+});

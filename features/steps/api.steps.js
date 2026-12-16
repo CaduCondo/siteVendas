@@ -1,5 +1,6 @@
 import { expect } from '@playwright/test';
 import { createBdd } from 'playwright-bdd';
+import { comparar, paraCliente } from '../../src/comparar.js';
 
 const { Given, When, Then } = createBdd();
 let resposta;
@@ -42,4 +43,43 @@ Then('a resposta não revela nenhuma loja', async ({}) => {
   for (const termo of ['paodeacucar', 'pão de açúcar', 'giga', 'tenda', 'atacad', 'carrefour', 'amazon', 'mercadolivre', 'http', '_interno']) {
     expect(texto, `vazou "${termo}"`).not.toContain(termo);
   }
+});
+
+When('eu consulto a API de produtos com a busca {string} ordenada por {string}', async ({ request }, q, ordem) => {
+  resposta = await request.get('/api/produtos', { params: { q, ordem } });
+  corpo = await resposta.json();
+});
+
+Then('o produto {string} custa {float} por litro', async ({}, nome, valor) => {
+  const item = corpo.find((p) => p.nome === nome);
+  expect(item, `produto "${nome}" não encontrado`).toBeTruthy();
+  expect(item.precoPorLitro).toBe(valor);
+});
+
+Then('a resposta está ordenada do menor para o maior preço por litro', async ({}) => {
+  const valores = corpo.map((p) => p.precoPorLitro);
+  expect(valores.length).toBeGreaterThan(1);
+  expect(valores).toEqual([...valores].sort((a, b) => a - b));
+});
+
+// Cenário de regra de negócio sem depender dos dados de amostra: usa o comparador direto.
+let ofertasMontadas = [];
+let comparado = [];
+
+Given('que a loja {string} vende {string} a {float} e a loja {string} vende {string} a {int}', async ({}, l1, n1, p1, l2, n2, p2) => {
+  ofertasMontadas = [
+    { loja: l1, nome: n1, preco: p1, url: '', coletadoEm: '' },
+    { loja: l2, nome: n2, preco: p2, url: '', coletadoEm: '' },
+  ];
+});
+
+When('eu comparo as ofertas', async ({}) => {
+  comparado = paraCliente(comparar(ofertasMontadas));
+});
+
+Then('o produto {string} custa {int} por unidade e exige comprar {int}', async ({}, nome, preco, qtd) => {
+  const item = comparado.find((p) => p.nome === nome);
+  expect(item, `produto "${nome}" não encontrado`).toBeTruthy();
+  expect(item.preco).toBe(preco);
+  expect(item.quantidadeMinima).toBe(qtd);
 });
