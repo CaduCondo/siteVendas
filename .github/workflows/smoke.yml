@@ -1,0 +1,23 @@
+name: Teste de fumaça em produção
+# A Vercel avisa o GitHub quando um deploy de produção termina; aqui conferimos que a API responde
+# e que nenhuma loja aparece na resposta. Só leitura: não altera nada em produção.
+on:
+  deployment_status:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: 'Endereço de produção (https://...)'
+        required: true
+
+jobs:
+  fumaca:
+    if: github.event_name == 'workflow_dispatch' || (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run smoke
+        env:
+          BASE_URL: ${{ github.event.inputs.url || github.event.deployment_status.environment_url || github.event.deployment_status.target_url }}

@@ -3,49 +3,133 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>siteVendas · Comparador</title>
+<title>siteVendas · Demonstração</title>
 <style>
-  body { font-family: system-ui, sans-serif; margin: 0; background: #f6f7f9; color: #1d2433; }
-  header { background: #1f7a4d; color: #fff; padding: 16px 24px; }
+  :root { --verde: #1f7a4d; --verde-claro: #e7f4ed; --texto: #1d2433; --cinza: #667; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, sans-serif; margin: 0; background: #f6f7f9; color: var(--texto); }
+  header { background: var(--verde); color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
   header h1 { margin: 0; font-size: 20px; }
-  main { max-width: 960px; margin: 24px auto; padding: 0 16px; }
-  input { width: 100%; padding: 12px; font-size: 16px; border: 1px solid #ccd; border-radius: 8px; box-sizing: border-box; }
-  .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin-top: 16px; }
-  .card { background: #fff; border-radius: 10px; padding: 14px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .selo { background: #ffffff33; padding: 4px 10px; border-radius: 99px; font-size: 12px; }
+  main { max-width: 1040px; margin: 20px auto; padding: 0 16px; display: grid; grid-template-columns: 1fr 300px; gap: 20px; align-items: start; }
+  @media (max-width: 800px) { main { grid-template-columns: 1fr; } }
+  input { width: 100%; padding: 12px; font-size: 16px; border: 1px solid #ccd; border-radius: 8px; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+  .chip { border: 1px solid var(--verde); background: #fff; color: var(--verde); padding: 6px 12px; border-radius: 99px; cursor: pointer; font-size: 14px; }
+  .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin-top: 8px; }
+  .card { background: #fff; border-radius: 10px; padding: 14px; box-shadow: 0 1px 3px #0001; display: flex; flex-direction: column; }
   .nome { font-size: 14px; min-height: 40px; }
-  .preco { font-size: 22px; font-weight: 700; color: #1f7a4d; margin-top: 8px; }
-  .info { font-size: 12px; color: #667; margin-top: 4px; }
+  .preco { font-size: 22px; font-weight: 700; color: var(--verde); margin-top: 8px; }
+  .info { font-size: 12px; color: var(--cinza); margin: 4px 0 10px; flex: 1; }
+  button.add { background: var(--verde); color: #fff; border: 0; padding: 10px; border-radius: 8px; font-size: 14px; cursor: pointer; }
+  aside { background: #fff; border-radius: 10px; padding: 14px; box-shadow: 0 1px 3px #0001; position: sticky; top: 12px; }
+  aside h2 { margin: 0 0 8px; font-size: 16px; }
+  aside ul { list-style: none; padding: 0; margin: 0; }
+  aside li { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; padding: 6px 0; border-bottom: 1px solid #eee; }
+  .total { display: flex; justify-content: space-between; font-weight: 700; margin-top: 10px; }
+  .aviso { font-size: 12px; color: var(--cinza); margin-top: 10px; }
+  .ordem { display: block; font-size: 13px; color: var(--cinza); margin: 6px 0; }
+  .ordem select { padding: 6px; font-size: 14px; margin-left: 6px; }
+  .medida { font-size: 12px; color: var(--cinza); }
+  .vazio { color: var(--cinza); font-size: 14px; }
 </style>
 </head>
 <body>
-<header><h1>siteVendas · menor preço entre os mercados</h1></header>
+<header>
+  <h1>siteVendas · sempre o menor preço</h1>
+  <span class="selo">Página de demonstração · preços de amostra</span>
+</header>
 <main>
-  <input id="busca" placeholder="Busque um produto (ex.: coca zero 2l)" autofocus>
-  <div id="lista" class="grade"></div>
+  <section>
+    <input id="busca" data-testid="busca" placeholder="Busque um produto (ex.: coca zero 2l)" autofocus>
+    <div class="chips" aria-label="Sugestões">
+      <button class="chip" data-q="coca 2l">Coca-Cola 2L</button>
+      <button class="chip" data-q="zero">Zero açúcar</button>
+      <button class="chip" data-q="2,5l">2,5L</button>
+      <button class="chip" data-q="pepsi">Pepsi</button>
+    </div>
+    <label class="ordem">Ordenar por
+      <select id="ordem" data-testid="ordem">
+        <option value="nome">Nome</option>
+        <option value="preco">Menor preço</option>
+        <option value="preco-medida">Menor preço por litro/kg</option>
+      </select>
+    </label>
+    <div id="lista" class="grade" data-testid="resultados"></div>
+  </section>
+  <aside data-testid="minha-lista">
+    <h2>Minha lista</h2>
+    <ul id="itens"></ul>
+    <p id="lista-vazia" class="vazio">Sua lista está vazia.</p>
+    <div class="total"><span>Total</span><span id="total" data-testid="total">R$ 0,00</span></div>
+    <p class="aviso">Cada loja entrega, cobra frete e emite a própria nota. Mostramos o menor preço encontrado.</p>
+  </aside>
 </main>
 <script>
+  const busca = document.getElementById('busca');
   const fmt = (n) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-  async function carregar(q = '') {
-    const r = await fetch('/api/produtos?q=' + encodeURIComponent(q));
+  const lista = new Map(); // chave -> { nome, preco, qtd }
+
+  async function carregar(q = busca.value) {
+    const ordem = document.getElementById('ordem').value;
+    const r = await fetch('/api/produtos?q=' + encodeURIComponent(q) + '&ordem=' + ordem);
     const itens = await r.json();
-    const lista = document.getElementById('lista');
-    lista.innerHTML = '';
+    const el = document.getElementById('lista');
+    el.replaceChildren();
     for (const i of itens) {
-      const card = document.createElement('div');
+      const card = document.createElement('article');
       card.className = 'card';
-      card.innerHTML = `<div class="nome"></div><div class="preco"></div><div class="info"></div>`;
+      card.setAttribute('data-testid', 'produto');
+      card.innerHTML = '<div class="nome"></div><div class="preco" data-testid="preco"></div><div class="medida" data-testid="preco-medida"></div><div class="info"></div><button class="add" data-testid="adicionar">Adicionar à lista</button>';
       card.querySelector('.nome').textContent = i.nome;
       card.querySelector('.preco').textContent = fmt(i.preco);
+      const porMedida = i.precoPorLitro != null ? `${fmt(i.precoPorLitro)} / litro` : i.precoPorQuilo != null ? `${fmt(i.precoPorQuilo)} / kg` : '';
+      card.querySelector('.medida').textContent = porMedida;
       card.querySelector('.info').textContent =
-        `Comparado em ${i.lojasComparadas} loja(s)` + (i.economia > 0 ? ` · até ${fmt(i.economia)} mais barato` : '');
-      lista.appendChild(card);
+        `Comparado em ${i.lojasComparadas} loja(s)` +
+        (i.economia > 0 ? ` · economia de até ${fmt(i.economia)}` : '') +
+        (i.quantidadeMinima > 1 ? ` · vendido em pack com ${i.quantidadeMinima} (${fmt(i.precoDoPack)})` : '');
+      card.querySelector('button').addEventListener('click', () => adicionar(i));
+      el.appendChild(card);
     }
-    if (!itens.length) lista.textContent = 'Nenhum produto encontrado.';
+    if (!itens.length) {
+      const p = document.createElement('p');
+      p.className = 'vazio';
+      p.setAttribute('data-testid', 'sem-resultado');
+      p.textContent = 'Nenhum produto encontrado.';
+      el.appendChild(p);
+    }
   }
+
+  function adicionar(i) {
+    const atual = lista.get(i.chave) || { nome: i.nome, preco: i.preco, qtd: 0 };
+    atual.qtd += i.quantidadeMinima || 1; // se só o pack é mais barato, entra o pack inteiro
+    lista.set(i.chave, atual);
+    desenharLista();
+  }
+
+  function desenharLista() {
+    const ul = document.getElementById('itens');
+    ul.replaceChildren();
+    let total = 0;
+    for (const { nome, preco, qtd } of lista.values()) {
+      total += preco * qtd;
+      const li = document.createElement('li');
+      li.setAttribute('data-testid', 'item-da-lista');
+      const a = document.createElement('span'); a.textContent = `${qtd}× ${nome}`;
+      const b = document.createElement('span'); b.textContent = fmt(preco * qtd);
+      li.append(a, b);
+      ul.appendChild(li);
+    }
+    document.getElementById('lista-vazia').hidden = lista.size > 0;
+    document.getElementById('total').textContent = fmt(total);
+  }
+
   let t;
-  document.getElementById('busca').addEventListener('input', (e) => {
-    clearTimeout(t); t = setTimeout(() => carregar(e.target.value), 200);
-  });
+  busca.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => carregar(busca.value), 150); });
+  document.querySelectorAll('.chip').forEach((c) =>
+    c.addEventListener('click', () => { busca.value = c.dataset.q; carregar(c.dataset.q); }));
+  document.getElementById('ordem').addEventListener('change', () => carregar());
   carregar();
 </script>
 </body>

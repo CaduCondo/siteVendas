@@ -23,8 +23,10 @@ export function comparar(ofertas, { usarPrecoCondicional = false } = {}) {
     if (!LOJAS[oferta.loja]) continue;
     const id = identificar(oferta.nome);
     if (!id) continue;
-    if (!grupos.has(id.chave)) grupos.set(id.chave, { id, ofertas: [] });
-    grupos.get(id.chave).ofertas.push(oferta);
+    if (!grupos.has(id.chave)) grupos.set(id.chave, { id: { ...id, quantidadeDe: new Map() }, ofertas: [] });
+    const grupo = grupos.get(id.chave);
+    grupo.id.quantidadeDe.set(oferta, id.quantidade);
+    grupo.ofertas.push(oferta);
   }
 
   const resultado = [];
@@ -33,27 +35,56 @@ export function comparar(ofertas, { usarPrecoCondicional = false } = {}) {
     // Item que só aparece na Amazon / Mercado Livre fica de fora.
     if (!lista.some((o) => LOJAS[o.loja].tipo === 'mercado')) continue;
 
-    const precoEfetivo = (o) =>
-      usarPrecoCondicional && o.precoCondicional ? Math.min(o.preco, o.precoCondicional.valor) : o.preco;
-
-    const ordenadas = [...lista].sort((a, b) => precoEfetivo(a) - precoEfetivo(b));
-    const vencedora = ordenadas[0];
-    const maisCara = ordenadas[ordenadas.length - 1];
+    // Preço de UMA unidade (pack de 6 a R$ 60 = R$ 10 cada), para packs e unidades serem comparáveis.
+    const comUnidade = lista.map((o) => {
+      const qtd = id.quantidadeDe.get(o);
+      const preco =
+        usarPrecoCondicional && o.precoCondicional ? Math.min(o.preco, o.precoCondicional.valor) : o.preco;
+      return { oferta: o, qtd, unitario: preco / qtd };
+    });
+    comUnidade.sort((a, b) => a.unitario - b.unitario);
+    const vencedora = comUnidade[0];
+    const maisCara = comUnidade[comUnidade.length - 1];
+    const unitario = round2(vencedora.unitario);
 
     resultado.push({
       chave: id.chave,
-      nome: nomeExibicao(id, vencedora.nome),
+      nome: nomeExibicao(id, lista.map((o) => o.nome)),
       medida: id.medida,
-      quantidade: id.quantidade,
-      preco: precoEfetivo(vencedora),
-      economia: round2(precoEfetivo(maisCara) - precoEfetivo(vencedora)),
-      lojasComparadas: lista.length,
+      preco: unitario,
+      ...precoPorMedida(unitario, id.medida),
+      // Se o menor preço vem de um pack, o cliente precisa comprar o pack inteiro.
+      quantidadeMinima: vencedora.qtd,
+      precoDoPack: round2(unitario * vencedora.qtd),
+      economia: round2(maisCara.unitario - vencedora.unitario),
+      lojasComparadas: new Set(lista.map((o) => o.loja)).size,
       // Uso interno (compra/entrega). NUNCA vai para o cliente: ver paraCliente().
-      _interno: { loja: vencedora.loja, url: vencedora.url, todas: ordenadas },
+      _interno: {
+        loja: vencedora.oferta.loja,
+        url: vencedora.oferta.url,
+        todas: comUnidade.map((c) => ({ ...c.oferta, unitario: round2(c.unitario) })),
+      },
     });
   }
 
   return resultado.sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+}
+
+/** Preço por litro (bebidas) ou por quilo (alimentos), para comparar tamanhos diferentes. */
+export function precoPorMedida(precoUnitario, medida) {
+  const valor = round2((precoUnitario / medida.valor) * 1000);
+  return medida.unidade === 'ml' ? { precoPorLitro: valor } : { precoPorQuilo: valor };
+}
+
+/** Ordena uma lista de itens: 'nome' (padrão), 'preco', 'preco-medida' (por litro/quilo). */
+export function ordenar(itens, ordem = 'nome') {
+  const medida = (i) => i.precoPorLitro ?? i.precoPorQuilo ?? Infinity;
+  const por = {
+    preco: (a, b) => a.preco - b.preco,
+    'preco-medida': (a, b) => medida(a) - medida(b),
+    nome: (a, b) => a.nome.localeCompare(b.nome, 'pt-BR'),
+  };
+  return [...itens].sort(por[ordem] || por.nome);
 }
 
 /** Versão que pode ir para o site: sem loja, sem link da loja. */
@@ -75,7 +106,8 @@ export function buscar(itens, termo) {
   });
 }
 
-function nomeExibicao(id, nomeOriginal) {
+// O nome mostrado não pode depender de qual loja ganhou; usa o conjunto de nomes do grupo.
+function nomeExibicao(id, nomesOriginais) {
   const marca = id.marca.replace(/\b\w/g, (c) => c.toUpperCase());
   const linha = id.linha === 'zero' ? 'Zero Açúcar' : 'Original';
   const sabor = id.sabor ? ` ${id.sabor[0].toUpperCase()}${id.sabor.slice(1)}` : '';
@@ -87,9 +119,8 @@ function nomeExibicao(id, nomeOriginal) {
       : id.medida.valor >= 1000
         ? `${String(id.medida.valor / 1000).replace('.', ',')}kg`
         : `${id.medida.valor}g`;
-  const pack = id.quantidade > 1 ? ` (pack com ${id.quantidade})` : '';
-  const tipo = /refrigerante/i.test(nomeOriginal) ? 'Refrigerante ' : '';
-  return `${tipo}${marca}${sabor} ${linha} ${medida}${pack}`;
+  const tipo = nomesOriginais.some((n) => /refrigerante/i.test(n)) ? 'Refrigerante ' : '';
+  return `${tipo}${marca}${sabor} ${linha} ${medida}`;
 }
 
 function round2(n) {

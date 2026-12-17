@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { identificar, lerMedida } from '../src/normalizar.js';
-import { comparar, paraCliente, buscar } from '../src/comparar.js';
+import { comparar, paraCliente, buscar, ordenar, precoPorMedida } from '../src/comparar.js';
 
 const amostra = JSON.parse(readFileSync(new URL('../data/ofertas-amostra.json', import.meta.url))).ofertas;
 
@@ -84,4 +84,37 @@ test('busca ignora acento e ordem das palavras', () => {
   const itens = comparar(amostra);
   const r = buscar(itens, '2l coca zero');
   assert.ok(r.some((i) => i.chave === 'coca-cola|zero|2000ml'));
+});
+
+test('pack e unidade são o mesmo produto e comparam pelo preço de cada unidade', () => {
+  const itens = comparar([
+    { loja: 'paodeacucar', nome: 'Coca-Cola Sabor Sem Açúcar PET 2L - Pack com 6', preco: 60, url: 'a', coletadoEm: '' },
+    { loja: 'tenda', nome: 'Refrigerante Zero Açúcar Coca-Cola Garrafa 2l', preco: 12.49, url: 'b', coletadoEm: '' },
+  ]);
+  assert.equal(itens.length, 1);
+  assert.equal(itens[0].preco, 10); // R$ 60 / 6
+  assert.equal(itens[0].quantidadeMinima, 6);
+  assert.equal(itens[0].precoDoPack, 60);
+  assert.equal(itens[0].lojasComparadas, 2);
+});
+
+test('pack mais caro que a unidade perde', () => {
+  const itens = comparar(amostra);
+  const zero2l = itens.find((i) => i.chave === 'coca-cola|zero|2000ml');
+  assert.equal(zero2l.preco, 10.99);
+  assert.equal(zero2l.quantidadeMinima, 1);
+});
+
+test('calcula preço por litro e por quilo', () => {
+  assert.equal(precoPorMedida(10.99, { valor: 2000, unidade: 'ml' }).precoPorLitro, 5.5);
+  assert.equal(precoPorMedida(5, { valor: 500, unidade: 'g' }).precoPorQuilo, 10);
+});
+
+test('ordena por preço por litro: 2,5L mais barato por litro que 1L', () => {
+  const itens = ordenar(comparar(amostra), 'preco-medida');
+  const ordem = itens.map((i) => i.precoPorLitro);
+  assert.deepEqual(ordem, [...ordem].sort((a, b) => a - b));
+  const i25 = itens.findIndex((i) => i.chave === 'coca-cola|original|2500ml');
+  const i1 = itens.findIndex((i) => i.chave === 'coca-cola|original|1000ml');
+  assert.ok(i25 < i1);
 });
