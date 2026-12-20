@@ -66,7 +66,7 @@ Then('a resposta está ordenada do menor para o maior preço por litro', async (
 let ofertasMontadas = [];
 let comparado = [];
 
-Given('que a loja {string} vende {string} a {float} e a loja {string} vende {string} a {int}', async ({}, l1, n1, p1, l2, n2, p2) => {
+Given('que a loja {string} vende {string} a {float} e a loja {string} vende {string} a {float}', async ({}, l1, n1, p1, l2, n2, p2) => {
   ofertasMontadas = [
     { loja: l1, nome: n1, preco: p1, url: '', coletadoEm: '' },
     { loja: l2, nome: n2, preco: p2, url: '', coletadoEm: '' },
@@ -77,9 +77,16 @@ When('eu comparo as ofertas', async ({}) => {
   comparado = paraCliente(comparar(ofertasMontadas));
 });
 
-Then('o produto {string} custa {int} por unidade e exige comprar {int}', async ({}, nome, preco, qtd) => {
+Then('o produto {string} custa {float} por unidade e exige comprar {int}', async ({}, nome, preco, qtd) => {
   const item = comparado.find((p) => p.nome === nome);
   expect(item, `produto "${nome}" não encontrado`).toBeTruthy();
   expect(item.preco).toBe(preco);
   expect(item.quantidadeMinima).toBe(qtd);
+});
+
+Then('a comparação mostra {string} por {float} em {int} loja', async ({}, nome, preco, lojas) => {
+  const item = comparado.find((p) => p.nome === nome);
+  expect(item, `produto "${nome}" não encontrado`).toBeTruthy();
+  expect(item.preco).toBe(preco);
+  expect(item.lojasComparadas).toBe(lojas);
 });
