@@ -37,3 +37,7 @@ Funcionalidade: Buscar produtos e montar a lista de compras
     Quando eu busco por "coca original"
     E eu ordeno por "Menor preço por litro/kg"
     Então o primeiro produto é "Refrigerante Coca-Cola Original 2,5L"
+
+  Cenário: Busca por "2 litros" encontra o produto de 2L (#43)
+    Quando eu busco por "coca original 2 litros"
+    Então vejo o produto "Refrigerante Coca-Cola Original 2L" com o preço "R$ 10,99"

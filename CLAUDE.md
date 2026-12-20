@@ -10,7 +10,8 @@ Responda ao CaDu em português, em linguagem simples. Ele é QA e está construi
 1. O cliente nunca vê de qual loja veio o preço, nem link da loja (`paraCliente()` garante; há teste).
 2. Só entra no catálogo produto que exista em **pelo menos 1 dos 5 mercados**. Item só da Amazon/ML fica de fora.
 3. Por padrão compara o **preço normal** (o que qualquer cliente paga). Preço condicional (app, cartão, atacado) só com decisão registrada em issue.
-4. Kits e combos não entram na comparação. Sem estoque = ignorado.
+4. Kits e combos não entram na comparação. Sem estoque = ignorado. Preço 0, negativo ou inválido = ignorado.
+   Na dúvida, o produto fica **fora** (nome com palavra que o sistema não conhece, como sabor novo, vai para revisão): comparar produtos diferentes é pior do que perder um produto.
 5. Preços mudam por CEP/loja: toda coleta guarda CEP e data.
 
 ## Regra permanente: repositório local e GitHub sempre em dia
