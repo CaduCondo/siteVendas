@@ -3,6 +3,25 @@
 Mostra, para cada produto, **o menor preço** entre Pão de Açúcar, Carrefour, Giga, Tenda Atacado,
 Atacadão, Amazon e Mercado Livre, **sem mostrar ao cliente de qual loja é**.
 
+> 🚧 **Em construção.** A fase 1 (comparar e mostrar o menor preço) já roda com preços de amostra. A coleta automática e a compra são as próximas fases.
+
+<p align="center"><img src="docs/img/busca.jpg" width="760" alt="Busca por coca mostrando o menor preço de cada produto, preço por litro e a economia"></p>
+
+## Qualidade desde o primeiro dia
+
+- **BDD com Playwright** em três frentes: API, web e celular (`features/api`, `features/web`, `features/mobile`).
+- **Testes das regras** do comparador: normalização de nomes, preço por litro ou kg, packs por unidade e a garantia de que o cliente nunca vê a loja.
+- **CI no GitHub Actions** e **teste de fumaça em produção** depois de cada publicação.
+
+```mermaid
+flowchart LR
+  O[Ofertas por loja<br>data/*.json] --> N[Normalização<br>mesmo produto, mesma chave]
+  N --> C[Comparação<br>menor preço]
+  C --> P[paraCliente<br>remove a loja]
+  P --> API[API /produtos]
+  API --> WEB[Site: web e celular]
+```
+
 Regras da fase 1:
 - Só entra produto que exista em **pelo menos um dos 5 mercados**. Item que só existe na Amazon/Mercado Livre fica de fora.
 - Amazon e Mercado Livre entram na comparação de preço quando o produto também existe em algum mercado.

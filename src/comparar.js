@@ -20,6 +20,8 @@ export function comparar(ofertas, { usarPrecoCondicional = false } = {}) {
 
   for (const oferta of ofertas) {
     if (oferta.disponivel === false) continue;
+    // Erro de coleta (preço 0, vazio, negativo, texto) nunca pode virar "menor preço".
+    if (!precoValido(oferta.preco)) continue;
     if (!LOJAS[oferta.loja]) continue;
     const id = identificar(oferta.nome);
     if (!id) continue;
@@ -39,7 +41,9 @@ export function comparar(ofertas, { usarPrecoCondicional = false } = {}) {
     const comUnidade = lista.map((o) => {
       const qtd = id.quantidadeDe.get(o);
       const preco =
-        usarPrecoCondicional && o.precoCondicional ? Math.min(o.preco, o.precoCondicional.valor) : o.preco;
+        usarPrecoCondicional && precoValido(o.precoCondicional?.valor)
+          ? Math.min(o.preco, o.precoCondicional.valor)
+          : o.preco;
       return { oferta: o, qtd, unitario: preco / qtd };
     });
     comUnidade.sort((a, b) => a.unitario - b.unitario);
@@ -70,6 +74,10 @@ export function comparar(ofertas, { usarPrecoCondicional = false } = {}) {
   return resultado.sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
 }
 
+export function precoValido(valor) {
+  return typeof valor === 'number' && Number.isFinite(valor) && valor > 0;
+}
+
 /** Preço por litro (bebidas) ou por quilo (alimentos), para comparar tamanhos diferentes. */
 export function precoPorMedida(precoUnitario, medida) {
   const valor = round2((precoUnitario / medida.valor) * 1000);
@@ -84,7 +92,9 @@ export function ordenar(itens, ordem = 'nome') {
     'preco-medida': (a, b) => medida(a) - medida(b),
     nome: (a, b) => a.nome.localeCompare(b.nome, 'pt-BR'),
   };
-  return [...itens].sort(por[ordem] || por.nome);
+  // Object.hasOwn: "__proto__", "constructor" etc. não podem escolher a função de ordenação.
+  const funcao = typeof ordem === 'string' && Object.hasOwn(por, ordem) ? por[ordem] : por.nome;
+  return [...itens].sort(funcao);
 }
 
 /** Versão que pode ir para o site: sem loja, sem link da loja. */
@@ -92,17 +102,25 @@ export function paraCliente(itens) {
   return itens.map(({ _interno, ...publico }) => publico);
 }
 
-export function buscar(itens, termo) {
-  const t = termo
+/** Deixa "2 litros", "2 Lt", "2L" e "2,5 l" iguais ("2l", "2,5l") para a busca achar a mesma medida. */
+export function normalizarBusca(texto) {
+  return String(texto)
     .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
+    .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
-    .split(/\s+/)
-    .filter(Boolean);
-  if (t.length === 0) return itens;
+    .replace(/(\d+)\.(\d+)/g, '$1,$2')
+    .replace(/(\d+(?:,\d+)?)\s*(?:litros?|lts?|l)\b/g, '$1l')
+    .replace(/(\d+)\s*ml\b/g, '$1ml')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function buscar(itens, termo) {
+  const palavras = normalizarBusca(termo).split(' ').filter(Boolean);
+  if (palavras.length === 0) return itens;
   return itens.filter((item) => {
-    const alvo = `${item.nome} ${item.chave}`.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-    return t.every((palavra) => alvo.includes(palavra));
+    const alvo = normalizarBusca(`${item.nome} ${item.chave}`);
+    return palavras.every((palavra) => alvo.includes(palavra));
   });
 }
 

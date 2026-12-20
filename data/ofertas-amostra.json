@@ -1,40 +1,311 @@
 {
-  "_sobre": "Preços reais copiados manualmente das páginas públicas de busca em 15/12/2026 (busca 'coca cola 2l', CEP padrão de cada site, sem login). Carrefour pediu verificação anti-robô; Amazon e Mercado Livre não puderam ser abertos daqui. Servem de amostra para testar o comparador.",
+  "_sobre": "Preços reais copiados manualmente das páginas públicas de busca em 15/12/2026 (busca 'coca cola 2l', CEP padrão de cada site, sem login). Carrefour pediu verificação anti-robô; Amazon e Mercado Livre não puderam ser abertos daqui. Servem de amostra para testar o comparador. Pepsi Cola/Black 2,5L (Atacadão) e Coca-Cola Triple Z (Tenda) foram acrescentados para testar produtos parecidos que NÃO podem ser misturados.",
   "ofertas": [
-    {"loja":"paodeacucar","nome":"Refrigerante Coca-Cola Original Garrafa 2l","preco":10.99,"url":"https://www.paodeacucar.com/produto/449568/refrigerante-coca-cola-original-garrafa-2l","coletadoEm":"2026-12-15T19:35:00Z"},
-    {"loja":"paodeacucar","nome":"Refrigerante Zero Açúcar Coca-Cola Garrafa 2L","preco":10.99,"url":"https://www.paodeacucar.com/produto/59785/refrigerante-zero-acucar-coca-cola-garrafa-2l","coletadoEm":"2026-12-15T19:35:00Z"},
-    {"loja":"paodeacucar","nome":"Coca-Cola Sabor Sem Açúcar PET 2L - Pack com 6","preco":74.94,"url":"https://www.paodeacucar.com/produto/349567/coca-cola-sabor-sem-acucar-pet-2l-pack-com-6","coletadoEm":"2026-12-15T19:35:00Z"},
-    {"loja":"paodeacucar","nome":"Kit 4x Coca-Cola sem Açúcar Pet 2L","preco":43.96,"url":"https://www.paodeacucar.com/produto/1606322/kit-4x-coca-cola-sem-acucar-pet-2l","coletadoEm":"2026-12-15T19:35:00Z"},
-    {"loja":"paodeacucar","nome":"Pack Refrigerante Coca Cola 2 Unidades 2l","preco":0,"disponivel":false,"url":"https://www.paodeacucar.com/produto/1645501/pack-refrigerante-coca-cola-2-unidades-2l","coletadoEm":"2026-12-15T19:35:00Z"},
-
-    {"loja":"giga","nome":"Refrigerante Original Coca-Cola Garrafa Pet 2l","preco":12.59,"precoCondicional":{"valor":11.79,"condicao":"no app, máx. 50 un."},"url":"https://www.giga.com.vc/refrigerante-original-coca-cola-garrafa-pet-2l-135707/p","coletadoEm":"2026-12-15T19:37:00Z"},
-    {"loja":"giga","nome":"Refrigerante Coca Cola Sem Açúcar Garrafa Pet 2 Litros","preco":12.59,"precoCondicional":{"valor":11.79,"condicao":"no app, máx. 50 un."},"url":"https://www.giga.com.vc/refrigerante-coca-cola-sem-acucar-pet-2-litros/p","coletadoEm":"2026-12-15T19:37:00Z"},
-    {"loja":"giga","nome":"Refrigerante Coca-Cola Pet 2.5L","preco":12.59,"url":"https://www.giga.com.vc/refrigerante-coca-cola-pet-2-5l-135249/p","coletadoEm":"2026-12-15T19:37:00Z"},
-    {"loja":"giga","nome":"Refrigerante Zero Açúcar Coca Cola Garrafa Pet 2,5l","preco":12.59,"url":"https://www.giga.com.vc/refrigerante-zero-acucar-coca-cola-pet-2-5l/p","coletadoEm":"2026-12-15T19:37:00Z"},
-    {"loja":"giga","nome":"Refrigerante Zero Açúcar Coca Cola Garrafa Pet 1l","preco":7.19,"url":"https://www.giga.com.vc/refrigerante-zero-acucar-coca-cola-garrafa-pet-1l-199954/p","coletadoEm":"2026-12-15T19:37:00Z"},
-    {"loja":"giga","nome":"Refrigerante Coca Cola Zero Lata 350Ml","preco":4.79,"precoCondicional":{"valor":3.99,"condicao":"no app, máx. 50 un."},"url":"https://www.giga.com.vc/refrigerante-coca-cola-zero-lata-350ml-155060/p","coletadoEm":"2026-12-15T19:37:00Z"},
-    {"loja":"giga","nome":"Coca-Cola Original 200Ml","preco":2.29,"url":"https://www.giga.com.vc/coca-cola-original-200ml-223518/p","coletadoEm":"2026-12-15T19:37:00Z"},
-
-    {"loja":"tenda","nome":"Refrigerante Coca-Cola Original 2L","preco":12.49,"precoCondicional":{"valor":12.30,"condicao":"Cartão Tenda ou a partir de 3 un."},"url":"https://www.tendaatacado.com.br/produto/refrigerante-coca-cola-original-garrafa-2l","coletadoEm":"2026-12-15T19:38:00Z"},
-    {"loja":"tenda","nome":"Refrigerante Zero Açúcar Coca-Cola Garrafa 2l","preco":12.49,"precoCondicional":{"valor":11.70,"condicao":"Cartão Tenda ou a partir de 3 un."},"url":"https://www.tendaatacado.com.br/produto/refrigerante-coca-cola-sem-acucar-2l","coletadoEm":"2026-12-15T19:38:00Z"},
-    {"loja":"tenda","nome":"Refrigerante Coca-Cola Original 2,5L","preco":10.89,"url":"https://www.tendaatacado.com.br/produto/refri-coca-cola-2-5l-new","coletadoEm":"2026-12-15T19:38:00Z"},
-    {"loja":"tenda","nome":"Refrigerante Coca-Cola Sem Açúcar 2,5L","preco":10.89,"url":"https://www.tendaatacado.com.br/produto/refrigerante-coca-cola-sem-acucar-2-5l","coletadoEm":"2026-12-15T19:38:00Z"},
-    {"loja":"tenda","nome":"Refrigerante Coca-Cola 1L","preco":5.99,"url":"https://www.tendaatacado.com.br/produto/refrigerante-coca-cola-1l-16431","coletadoEm":"2026-12-15T19:38:00Z"},
-    {"loja":"tenda","nome":"Refrigerante Coca-Cola Sem Açúcar 1L","preco":5.99,"url":"https://www.tendaatacado.com.br/produto/refrigerante-coca-cola-sem-acucar-1l","coletadoEm":"2026-12-15T19:38:00Z"},
-    {"loja":"tenda","nome":"Refrigerante Zero Açúcar Coca-Cola Lata 350ml","preco":4.79,"precoCondicional":{"valor":4.29,"condicao":"Cartão Tenda ou a partir de 6 un."},"url":"https://www.tendaatacado.com.br/produto/refrigerante-coca-cola-sem-acucar-350ml","coletadoEm":"2026-12-15T19:38:00Z"},
-    {"loja":"tenda","nome":"Refrigerante Original Coca-Cola Garrafa 200ml","preco":2.49,"url":"https://www.tendaatacado.com.br/produto/refrigerante-original-coca-cola-garrafa-200ml","coletadoEm":"2026-12-15T19:38:00Z"},
-    {"loja":"tenda","nome":"Refrigerante Fanta Uva Zero Açúcar Garrafa 2L","preco":8.29,"url":"https://www.tendaatacado.com.br/produto/refri-fanta-uva-zero-2l","coletadoEm":"2026-12-15T19:38:00Z"},
-
-    {"loja":"atacadao","nome":"Refrigerante Coca-Cola 2L","preco":12.49,"precoCondicional":{"valor":12.39,"condicao":"a partir de 6 un."},"url":"https://www.atacadao.com.br/refrigerante-coca-cola-pet-com-2l-12380-3870/p","coletadoEm":"2026-12-15T19:40:00Z"},
-    {"loja":"atacadao","nome":"Refrigerante Coca-Cola Zero Açúcar 2L","preco":12.49,"precoCondicional":{"valor":12.39,"condicao":"a partir de 6 un."},"url":"https://www.atacadao.com.br/refrigerante-coca-cola-zero-acucar-14246-3945/p","coletadoEm":"2026-12-15T19:40:00Z"},
-    {"loja":"atacadao","nome":"Refrigerante Coca-Cola Original 2,5L","preco":12.29,"precoCondicional":{"valor":11.99,"condicao":"a partir de 6 un."},"url":"https://www.atacadao.com.br/refrigerante-coca-cola-original-3576-3838/p","coletadoEm":"2026-12-15T19:40:00Z"},
-    {"loja":"atacadao","nome":"Refrigerante Coca-Cola Sem açúcar 2,5L","preco":12.29,"precoCondicional":{"valor":11.99,"condicao":"a partir de 6 un."},"url":"https://www.atacadao.com.br/refrigerante-coca-cola-sem-acucar-pet-com-2-5l-66455-38435/p","coletadoEm":"2026-12-15T19:40:00Z"},
-    {"loja":"atacadao","nome":"Refrigerante Coca-Cola 1L","preco":6.89,"precoCondicional":{"valor":6.79,"condicao":"a partir de 6 un."},"url":"https://www.atacadao.com.br/refrigerante-coca-cola-pet-com-1l-64158-38391/p","coletadoEm":"2026-12-15T19:40:00Z"},
-    {"loja":"atacadao","nome":"Refrigerante Coca-Cola Sem açúcar 1L","preco":6.89,"precoCondicional":{"valor":6.79,"condicao":"a partir de 6 un."},"url":"https://www.atacadao.com.br/refrigerante-coca-cola-sem-acucar-64159-3984/p","coletadoEm":"2026-12-15T19:40:00Z"},
-    {"loja":"atacadao","nome":"Refrigerante Coca-Cola Zero Açúcar 350ml","preco":4.49,"precoCondicional":{"valor":4.29,"condicao":"a partir de 6 un."},"url":"https://www.atacadao.com.br/refrigerante-coca-cola-zero-acucar-14244-38126/p","coletadoEm":"2026-12-15T19:40:00Z"},
-    {"loja":"atacadao","nome":"Refrigerante Coca-Cola 200ml","preco":1.99,"url":"https://www.atacadao.com.br/refrigerante-coca-cola-pet-com-200ml-57474-3850/p","coletadoEm":"2026-12-15T19:40:00Z"},
-    {"loja":"atacadao","nome":"Refrigerante Pepsi Cola 2L","preco":9.59,"precoCondicional":{"valor":9.29,"condicao":"a partir de 6 un."},"url":"https://www.atacadao.com.br/refrigerante-pepsi-cola-21944-38140/p","coletadoEm":"2026-12-15T19:40:00Z"},
-    {"loja":"atacadao","nome":"Refrigerante Sprite Original 2L","preco":9.79,"precoCondicional":{"valor":9.59,"condicao":"a partir de 6 un."},"url":"https://www.atacadao.com.br/refrigerante-sprite-original-61427-38341/p","coletadoEm":"2026-12-15T19:40:00Z"},
-    {"loja":"atacadao","nome":"Refrigerante Coca-Cola e Fanta Guaraná Pack 2x2L","preco":18.99,"url":"https://www.atacadao.com.br/refrigerante-coca-cola-e-fanta-guarana-70632-3707/p","coletadoEm":"2026-12-15T19:40:00Z"}
+    {
+      "loja": "paodeacucar",
+      "nome": "Refrigerante Coca-Cola Original Garrafa 2l",
+      "preco": 10.99,
+      "url": "https://www.paodeacucar.com/produto/449568/refrigerante-coca-cola-original-garrafa-2l",
+      "coletadoEm": "2026-12-15T19:35:00Z"
+    },
+    {
+      "loja": "paodeacucar",
+      "nome": "Refrigerante Zero Açúcar Coca-Cola Garrafa 2L",
+      "preco": 10.99,
+      "url": "https://www.paodeacucar.com/produto/59785/refrigerante-zero-acucar-coca-cola-garrafa-2l",
+      "coletadoEm": "2026-12-15T19:35:00Z"
+    },
+    {
+      "loja": "paodeacucar",
+      "nome": "Coca-Cola Sabor Sem Açúcar PET 2L - Pack com 6",
+      "preco": 74.94,
+      "url": "https://www.paodeacucar.com/produto/349567/coca-cola-sabor-sem-acucar-pet-2l-pack-com-6",
+      "coletadoEm": "2026-12-15T19:35:00Z"
+    },
+    {
+      "loja": "paodeacucar",
+      "nome": "Kit 4x Coca-Cola sem Açúcar Pet 2L",
+      "preco": 43.96,
+      "url": "https://www.paodeacucar.com/produto/1606322/kit-4x-coca-cola-sem-acucar-pet-2l",
+      "coletadoEm": "2026-12-15T19:35:00Z"
+    },
+    {
+      "loja": "paodeacucar",
+      "nome": "Pack Refrigerante Coca Cola 2 Unidades 2l",
+      "preco": 0,
+      "disponivel": false,
+      "url": "https://www.paodeacucar.com/produto/1645501/pack-refrigerante-coca-cola-2-unidades-2l",
+      "coletadoEm": "2026-12-15T19:35:00Z"
+    },
+    {
+      "loja": "giga",
+      "nome": "Refrigerante Original Coca-Cola Garrafa Pet 2l",
+      "preco": 12.59,
+      "precoCondicional": {
+        "valor": 11.79,
+        "condicao": "no app, máx. 50 un."
+      },
+      "url": "https://www.giga.com.vc/refrigerante-original-coca-cola-garrafa-pet-2l-135707/p",
+      "coletadoEm": "2026-12-15T19:37:00Z"
+    },
+    {
+      "loja": "giga",
+      "nome": "Refrigerante Coca Cola Sem Açúcar Garrafa Pet 2 Litros",
+      "preco": 12.59,
+      "precoCondicional": {
+        "valor": 11.79,
+        "condicao": "no app, máx. 50 un."
+      },
+      "url": "https://www.giga.com.vc/refrigerante-coca-cola-sem-acucar-pet-2-litros/p",
+      "coletadoEm": "2026-12-15T19:37:00Z"
+    },
+    {
+      "loja": "giga",
+      "nome": "Refrigerante Coca-Cola Pet 2.5L",
+      "preco": 12.59,
+      "url": "https://www.giga.com.vc/refrigerante-coca-cola-pet-2-5l-135249/p",
+      "coletadoEm": "2026-12-15T19:37:00Z"
+    },
+    {
+      "loja": "giga",
+      "nome": "Refrigerante Zero Açúcar Coca Cola Garrafa Pet 2,5l",
+      "preco": 12.59,
+      "url": "https://www.giga.com.vc/refrigerante-zero-acucar-coca-cola-pet-2-5l/p",
+      "coletadoEm": "2026-12-15T19:37:00Z"
+    },
+    {
+      "loja": "giga",
+      "nome": "Refrigerante Zero Açúcar Coca Cola Garrafa Pet 1l",
+      "preco": 7.19,
+      "url": "https://www.giga.com.vc/refrigerante-zero-acucar-coca-cola-garrafa-pet-1l-199954/p",
+      "coletadoEm": "2026-12-15T19:37:00Z"
+    },
+    {
+      "loja": "giga",
+      "nome": "Refrigerante Coca Cola Zero Lata 350Ml",
+      "preco": 4.79,
+      "precoCondicional": {
+        "valor": 3.99,
+        "condicao": "no app, máx. 50 un."
+      },
+      "url": "https://www.giga.com.vc/refrigerante-coca-cola-zero-lata-350ml-155060/p",
+      "coletadoEm": "2026-12-15T19:37:00Z"
+    },
+    {
+      "loja": "giga",
+      "nome": "Coca-Cola Original 200Ml",
+      "preco": 2.29,
+      "url": "https://www.giga.com.vc/coca-cola-original-200ml-223518/p",
+      "coletadoEm": "2026-12-15T19:37:00Z"
+    },
+    {
+      "loja": "tenda",
+      "nome": "Refrigerante Coca-Cola Original 2L",
+      "preco": 12.49,
+      "precoCondicional": {
+        "valor": 12.3,
+        "condicao": "Cartão Tenda ou a partir de 3 un."
+      },
+      "url": "https://www.tendaatacado.com.br/produto/refrigerante-coca-cola-original-garrafa-2l",
+      "coletadoEm": "2026-12-15T19:38:00Z"
+    },
+    {
+      "loja": "tenda",
+      "nome": "Refrigerante Zero Açúcar Coca-Cola Garrafa 2l",
+      "preco": 12.49,
+      "precoCondicional": {
+        "valor": 11.7,
+        "condicao": "Cartão Tenda ou a partir de 3 un."
+      },
+      "url": "https://www.tendaatacado.com.br/produto/refrigerante-coca-cola-sem-acucar-2l",
+      "coletadoEm": "2026-12-15T19:38:00Z"
+    },
+    {
+      "loja": "tenda",
+      "nome": "Refrigerante Coca-Cola Original 2,5L",
+      "preco": 10.89,
+      "url": "https://www.tendaatacado.com.br/produto/refri-coca-cola-2-5l-new",
+      "coletadoEm": "2026-12-15T19:38:00Z"
+    },
+    {
+      "loja": "tenda",
+      "nome": "Refrigerante Coca-Cola Sem Açúcar 2,5L",
+      "preco": 10.89,
+      "url": "https://www.tendaatacado.com.br/produto/refrigerante-coca-cola-sem-acucar-2-5l",
+      "coletadoEm": "2026-12-15T19:38:00Z"
+    },
+    {
+      "loja": "tenda",
+      "nome": "Refrigerante Coca-Cola 1L",
+      "preco": 5.99,
+      "url": "https://www.tendaatacado.com.br/produto/refrigerante-coca-cola-1l-16431",
+      "coletadoEm": "2026-12-15T19:38:00Z"
+    },
+    {
+      "loja": "tenda",
+      "nome": "Refrigerante Coca-Cola Sem Açúcar 1L",
+      "preco": 5.99,
+      "url": "https://www.tendaatacado.com.br/produto/refrigerante-coca-cola-sem-acucar-1l",
+      "coletadoEm": "2026-12-15T19:38:00Z"
+    },
+    {
+      "loja": "tenda",
+      "nome": "Refrigerante Zero Açúcar Coca-Cola Lata 350ml",
+      "preco": 4.79,
+      "precoCondicional": {
+        "valor": 4.29,
+        "condicao": "Cartão Tenda ou a partir de 6 un."
+      },
+      "url": "https://www.tendaatacado.com.br/produto/refrigerante-coca-cola-sem-acucar-350ml",
+      "coletadoEm": "2026-12-15T19:38:00Z"
+    },
+    {
+      "loja": "tenda",
+      "nome": "Refrigerante Original Coca-Cola Garrafa 200ml",
+      "preco": 2.49,
+      "url": "https://www.tendaatacado.com.br/produto/refrigerante-original-coca-cola-garrafa-200ml",
+      "coletadoEm": "2026-12-15T19:38:00Z"
+    },
+    {
+      "loja": "tenda",
+      "nome": "Refrigerante Fanta Uva Zero Açúcar Garrafa 2L",
+      "preco": 8.29,
+      "url": "https://www.tendaatacado.com.br/produto/refri-fanta-uva-zero-2l",
+      "coletadoEm": "2026-12-15T19:38:00Z"
+    },
+    {
+      "loja": "atacadao",
+      "nome": "Refrigerante Coca-Cola 2L",
+      "preco": 12.49,
+      "precoCondicional": {
+        "valor": 12.39,
+        "condicao": "a partir de 6 un."
+      },
+      "url": "https://www.atacadao.com.br/refrigerante-coca-cola-pet-com-2l-12380-3870/p",
+      "coletadoEm": "2026-12-15T19:40:00Z"
+    },
+    {
+      "loja": "atacadao",
+      "nome": "Refrigerante Coca-Cola Zero Açúcar 2L",
+      "preco": 12.49,
+      "precoCondicional": {
+        "valor": 12.39,
+        "condicao": "a partir de 6 un."
+      },
+      "url": "https://www.atacadao.com.br/refrigerante-coca-cola-zero-acucar-14246-3945/p",
+      "coletadoEm": "2026-12-15T19:40:00Z"
+    },
+    {
+      "loja": "atacadao",
+      "nome": "Refrigerante Coca-Cola Original 2,5L",
+      "preco": 12.29,
+      "precoCondicional": {
+        "valor": 11.99,
+        "condicao": "a partir de 6 un."
+      },
+      "url": "https://www.atacadao.com.br/refrigerante-coca-cola-original-3576-3838/p",
+      "coletadoEm": "2026-12-15T19:40:00Z"
+    },
+    {
+      "loja": "atacadao",
+      "nome": "Refrigerante Coca-Cola Sem açúcar 2,5L",
+      "preco": 12.29,
+      "precoCondicional": {
+        "valor": 11.99,
+        "condicao": "a partir de 6 un."
+      },
+      "url": "https://www.atacadao.com.br/refrigerante-coca-cola-sem-acucar-pet-com-2-5l-66455-38435/p",
+      "coletadoEm": "2026-12-15T19:40:00Z"
+    },
+    {
+      "loja": "atacadao",
+      "nome": "Refrigerante Coca-Cola 1L",
+      "preco": 6.89,
+      "precoCondicional": {
+        "valor": 6.79,
+        "condicao": "a partir de 6 un."
+      },
+      "url": "https://www.atacadao.com.br/refrigerante-coca-cola-pet-com-1l-64158-38391/p",
+      "coletadoEm": "2026-12-15T19:40:00Z"
+    },
+    {
+      "loja": "atacadao",
+      "nome": "Refrigerante Coca-Cola Sem açúcar 1L",
+      "preco": 6.89,
+      "precoCondicional": {
+        "valor": 6.79,
+        "condicao": "a partir de 6 un."
+      },
+      "url": "https://www.atacadao.com.br/refrigerante-coca-cola-sem-acucar-64159-3984/p",
+      "coletadoEm": "2026-12-15T19:40:00Z"
+    },
+    {
+      "loja": "atacadao",
+      "nome": "Refrigerante Coca-Cola Zero Açúcar 350ml",
+      "preco": 4.49,
+      "precoCondicional": {
+        "valor": 4.29,
+        "condicao": "a partir de 6 un."
+      },
+      "url": "https://www.atacadao.com.br/refrigerante-coca-cola-zero-acucar-14244-38126/p",
+      "coletadoEm": "2026-12-15T19:40:00Z"
+    },
+    {
+      "loja": "atacadao",
+      "nome": "Refrigerante Coca-Cola 200ml",
+      "preco": 1.99,
+      "url": "https://www.atacadao.com.br/refrigerante-coca-cola-pet-com-200ml-57474-3850/p",
+      "coletadoEm": "2026-12-15T19:40:00Z"
+    },
+    {
+      "loja": "atacadao",
+      "nome": "Refrigerante Pepsi Cola 2L",
+      "preco": 9.59,
+      "precoCondicional": {
+        "valor": 9.29,
+        "condicao": "a partir de 6 un."
+      },
+      "url": "https://www.atacadao.com.br/refrigerante-pepsi-cola-21944-38140/p",
+      "coletadoEm": "2026-12-15T19:40:00Z"
+    },
+    {
+      "loja": "atacadao",
+      "nome": "Refrigerante Sprite Original 2L",
+      "preco": 9.79,
+      "precoCondicional": {
+        "valor": 9.59,
+        "condicao": "a partir de 6 un."
+      },
+      "url": "https://www.atacadao.com.br/refrigerante-sprite-original-61427-38341/p",
+      "coletadoEm": "2026-12-15T19:40:00Z"
+    },
+    {
+      "loja": "atacadao",
+      "nome": "Refrigerante Coca-Cola e Fanta Guaraná Pack 2x2L",
+      "preco": 18.99,
+      "url": "https://www.atacadao.com.br/refrigerante-coca-cola-e-fanta-guarana-70632-3707/p",
+      "coletadoEm": "2026-12-15T19:40:00Z"
+    },
+    {
+      "loja": "atacadao",
+      "nome": "Refrigerante Pepsi Cola 2,5L",
+      "preco": 6.99,
+      "url": "https://www.atacadao.com.br/refrigerante-pepsi-cola-13727-6272/p",
+      "coletadoEm": "2026-12-15T19:40:00Z"
+    },
+    {
+      "loja": "atacadao",
+      "nome": "Refrigerante Pepsi Black 2,5L",
+      "preco": 6.49,
+      "url": "https://www.atacadao.com.br/refrigerante-pepsi-black-7186-58105/p",
+      "coletadoEm": "2026-12-15T19:40:00Z"
+    },
+    {
+      "loja": "tenda",
+      "nome": "Refrigerante Coca-Cola Triple Z Zero Açúcar e Zero Cafeína Lata 350ml",
+      "preco": 4.69,
+      "url": "https://www.tendaatacado.com.br/produto/refri-coca-cola-zero-triple-z-350ml",
+      "coletadoEm": "2026-12-15T19:38:00Z"
+    }
   ]
 }
