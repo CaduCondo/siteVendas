@@ -62,6 +62,13 @@
   .erro-caixa { background: #fdecea; border: 1px solid #f3b8b3; padding: 10px; border-radius: 8px; margin-bottom: 10px; }
   .pagamentos label { margin-right: 16px; font-size: 15px; }
   .pagamentos input[type=radio] { width: auto; }
+  .linha-carrinho, .cab-carrinho { display: grid; grid-template-columns: minmax(0, 3fr) auto 100px 100px; gap: 10px; align-items: center; }
+  .cab-carrinho { font-size: 12px; color: var(--cinza); font-weight: 600; }
+  .col-val { text-align: right; }
+  .col-prod { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  img.mini { width: 56px; height: 56px; object-fit: contain; background: #fff; border: 1px solid #eee; border-radius: 6px; flex: none; }
+  button.lixeira { border: 0 !important; background: transparent !important; font-size: 18px; }
+  @media (max-width: 800px) { .linha-carrinho, .cab-carrinho { grid-template-columns: 1fr 1fr; } .cab-carrinho { display: none; } .col-val { text-align: left; } .col-prod { grid-column: 1 / -1; } }
   h2.sec { font-size: 18px; margin: 0 0 10px; }
 </style>
 </head>
@@ -208,14 +215,18 @@
     if (!c.entregas.length) {
       pagina.append(h('div', { class: 'painel', 'data-testid': 'carrinho-vazio' }, 'Seu carrinho está vazio. ', h('a', { href: '#/' }, 'Buscar produtos')));
     } else {
-      pagina.append(h('div', { class: 'painel' }, carrinho.itens.map((i) => h('div', { class: 'linha', 'data-testid': 'linha-carrinho' },
-        h('a', { href: '#/produto/' + encodeURIComponent(i.chave) }, i.nome),
-        h('span', { class: 'qtd' },
-          h('button', { 'aria-label': 'Diminuir', 'data-testid': 'menos', onclick: () => { carrinho.mudar(i.chave, i.qtd - (i.minimo || 1) < 1 ? 0 : i.qtd - 1); redesenhar(); } }, '−'),
-          h('span', { 'data-testid': 'quantidade' }, String(i.qtd)),
-          h('button', { 'aria-label': 'Aumentar', 'data-testid': 'mais', onclick: () => { carrinho.mudar(i.chave, i.qtd + 1); redesenhar(); } }, '+')),
-        h('strong', { 'data-testid': 'subtotal-item' }, fmt(i.preco * i.qtd)),
-        h('button', { class: 'botao sec', 'data-testid': 'remover', onclick: () => { carrinho.remover(i.chave); redesenhar(); } }, 'Remover')))));
+      pagina.append(h('div', { class: 'painel' },
+        h('div', { class: 'linha cab-carrinho' }, h('span', { class: 'col-prod' }, 'Produto'), h('span', { class: 'col-qtd' }, 'Quantidade'), h('span', { class: 'col-val' }, 'Valor unitário'), h('span', { class: 'col-val' }, 'Valor total')),
+        carrinho.itens.map((i) => h('div', { class: 'linha linha-carrinho', 'data-testid': 'linha-carrinho' },
+          h('span', { class: 'col-prod' }, h('img', { class: 'mini', alt: i.nome, src: i.imagem || '/api/imagem?c=sem', 'data-testid': 'foto-carrinho' }), h('a', { href: '#/produto/' + encodeURIComponent(i.chave) }, i.nome)),
+          h('span', { class: 'qtd col-qtd' },
+            h('button', { class: 'lixeira', 'aria-label': 'Remover item do carrinho', title: 'Remover item', 'data-testid': 'remover', onclick: () => { carrinho.remover(i.chave); redesenhar(); } }, '🗑️'),
+            h('button', { 'aria-label': 'Diminuir', 'data-testid': 'menos', onclick: () => { carrinho.mudar(i.chave, i.qtd - (i.minimo || 1) < 1 ? 0 : i.qtd - 1); redesenhar(); } }, '−'),
+            h('span', { 'data-testid': 'quantidade' }, String(i.qtd)),
+            h('button', { 'aria-label': 'Aumentar', 'data-testid': 'mais', onclick: () => { carrinho.mudar(i.chave, i.qtd + 1); redesenhar(); } }, '+')),
+          h('span', { class: 'col-val', 'data-testid': 'valor-unitario' }, fmt(i.preco)),
+          h('strong', { class: 'col-val', 'data-testid': 'subtotal-item' }, fmt(i.preco * i.qtd)))),
+        h('p', {}, h('a', { class: 'botao sec', href: '#/', 'data-testid': 'continuar-comprando' }, '+ Continuar comprando'))));
       pagina.append(h('div', { class: 'painel', 'data-testid': 'resumo' }, h('h2', { class: 'sec' }, `Suas compras chegam em ${c.entregas.length} entrega(s)`),
         c.entregas.map((e) => h('div', { class: 'linha', 'data-testid': 'entrega' }, h('span', {}, h('strong', {}, e.rotulo), ` · ${e.itens.map((x) => `${x.qtd}× ${x.nome}`).join(', ')}`), h('span', {}, `Frete ${e.frete ? fmt(e.frete) : 'grátis'} · ${e.prazo}`))),
         h('div', { class: 'linha' }, h('span', {}, 'Itens'), h('span', { 'data-testid': 'subtotal' }, fmt(c.subtotal))),

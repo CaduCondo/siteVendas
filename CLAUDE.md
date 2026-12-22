@@ -29,6 +29,13 @@ em produção (`BASE_URL=<url> npm run bdd:api`).
 - Labels: `historia`, `bug`, `epico:*`, `prioridade:alta|media|baixa`, `fase:1|2|3`.
 - Detalhes: skill `fluxo-desenvolvimento`.
 
+## Como cada pedido do CaDu é atendido (ciclo obrigatório)
+1. **Tudo que o CaDu pede vira issue** (uma por assunto, template "História" ou "Bug"), dentro do milestone da fase.
+2. **Priorizar** as issues pela melhor implementação: requisitos (o que ele disse que é mais importante vem antes), risco, dificuldade e dependências. Dizer a ordem escolhida e por quê.
+3. **Entrar no ciclo, issue por issue:** pegar a issue → ler → analisar → escrever o cenário BDD → desenvolver/implementar → testar local (`npm test` e `npm run bdd`) → subir (PR para `develop`, CI verde) → testar em develop/preview → release `develop → main` → testar em **produção** (`web_fetch_vercel_url` ou `BASE_URL=<url> npm run smoke`).
+4. **Relatório final** (ao terminar o pedido, não a cada issue), com: o que foi pedido e o que foi entregue (issue por issue), testes (quantos passaram, o que falhou e foi corrigido), links dos PRs/releases, o que ficou de fora e por quê, o que o CaDu precisa rodar (`git pull`...) e o **comparativo de performance**: tempo do CI e dos cenários mais lentos desta execução contra a anterior (relatório do CI e branch `ci-historico`: `tools/ci/relatar.js`), dizendo o que ficou mais lento ou mais rápido.
+5. Decisões de negócio vão para o CaDu em cartão de decisão; o resto segue sem parar. Registrar decisões em `docs/decisoes.md`.
+
 ## Testes (obrigatório em todo PR)
 - `npm test` → unitários (regras do comparador, `test/`).
 - `npm run bdd` → BDD em português (Gherkin) com Playwright + playwright-bdd: projetos `api`, `web`, `mobile` (celular simulado).

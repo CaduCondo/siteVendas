@@ -183,3 +183,28 @@ Then('vejo o pedido aguardando pagamento com um código Pix', async ({ page }) =
 Then('vejo o erro {string} no campo {string}', async ({ page }, msg, campo) => {
   await expect(page.locator(`[data-erro="${campo}"]`)).toHaveText(msg);
 });
+
+// ---- carrinho: foto, valores e lixeira (#66, #67) ----
+When('eu clico em continuar comprando', async ({ page }) => {
+  await page.getByTestId('continuar-comprando').click();
+  await expect(page.getByTestId('busca')).toBeVisible();
+});
+
+Then('o carrinho tem {int} linhas', async ({ page }, n) => {
+  await expect(page.getByTestId('linha-carrinho')).toHaveCount(n);
+});
+
+Then('vejo a foto do primeiro item', async ({ page }) => {
+  await expect(page.getByTestId('foto-carrinho').first()).toBeVisible();
+});
+
+Then('o valor unitário é {string} e o valor total é {string}', async ({ page }, unit, total) => {
+  await expect(page.getByTestId('valor-unitario').first()).toHaveText(unit);
+  await expect(page.getByTestId('subtotal-item').first()).toHaveText(total);
+});
+
+Then('a lixeira fica à esquerda do botão de diminuir', async ({ page }) => {
+  const lixeira = await page.getByTestId('remover').first().boundingBox();
+  const menos = await page.getByTestId('menos').first().boundingBox();
+  expect(lixeira.x + lixeira.width).toBeLessThanOrEqual(menos.x + 1);
+});
