@@ -3,21 +3,36 @@ import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { listarProdutos } from './api.js';
+import { tratar } from './rotas.js';
 
 const raiz = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const PORTA = Number(process.env.PORT) || 3000;
 const ARQUIVO_OFERTAS = process.env.OFERTAS || path.join(raiz, 'data', 'ofertas-amostra.json');
 
+async function lerCorpo(req) {
+  const partes = [];
+  let tamanho = 0;
+  for await (const p of req) { tamanho += p.length; if (tamanho > 100_000) throw new Error('corpo grande demais'); partes.push(p); }
+  const texto = Buffer.concat(partes).toString('utf8');
+  return texto ? JSON.parse(texto) : undefined;
+}
+
 const servidor = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
   try {
-    if (url.pathname === '/api/produtos') {
-      const itens = await listarProdutos(url.searchParams.get('q') || '', url.searchParams.get('ordem') || 'nome', ARQUIVO_OFERTAS);
-      res.writeHead(200, { 'content-type': 'application/json; charset=utf-8' });
-      return res.end(JSON.stringify(itens));
+    let caminho = url.pathname;
+    // /api/produtos/<chave> (endereço do detalhe) -> /api/produto?chave=<chave>
+    const detalhe = caminho.match(/^\/api\/produtos\/(.+)$/);
+    if (detalhe) { caminho = '/api/produto'; url.searchParams.set('chave', decodeURIComponent(detalhe[1])); }
+    if (caminho.startsWith('/api/')) {
+      let corpo;
+      try { corpo = await lerCorpo(req); } catch { res.writeHead(400, { 'content-type': 'application/json' }); return res.end('{"erro":"JSON inválido."}'); }
+      const r = await tratar({ metodo: req.method, caminho, query: url.searchParams, corpo, arquivo: ARQUIVO_OFERTAS });
+      res.writeHead(r.status, { 'content-type': r.tipo, ...(r.cache ? { 'cache-control': r.cache } : {}) });
+      return res.end(r.corpo);
     }
-    if (url.pathname === '/' || url.pathname === '/index.html') {
+    // Página única (#/produto/..., #/carrinho, #/checkout, #/pedido/...); /produto/<chave> abre a mesma página.
+    if (caminho === '/' || caminho === '/index.html' || caminho.startsWith('/produto/')) {
       res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
       return res.end(await readFile(path.join(raiz, 'public', 'index.html')));
     }

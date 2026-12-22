@@ -1,9 +1,10 @@
-// Função serverless (Vercel): GET /api/produtos?q=coca
-import { listarProdutos } from '../src/api.js';
+// Função serverless (Vercel): /api/produtos
+import { tratar } from '../src/rotas.js';
 
 export default async function handler(req, res) {
-  const params = new URL(req.url, 'http://x').searchParams;
-  res.setHeader('content-type', 'application/json; charset=utf-8');
-  res.setHeader('cache-control', 's-maxage=300, stale-while-revalidate');
-  res.status(200).send(JSON.stringify(await listarProdutos(params.get('q') || '', params.get('ordem') || 'nome')));
+  const url = new URL(req.url, 'http://x');
+  const r = await tratar({ metodo: req.method, caminho: '/api/produtos', query: url.searchParams, corpo: req.body });
+  res.setHeader('content-type', r.tipo);
+  if (r.cache) res.setHeader('cache-control', r.cache);
+  res.status(r.status).send(r.corpo);
 }

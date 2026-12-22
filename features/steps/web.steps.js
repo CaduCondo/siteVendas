@@ -73,3 +73,113 @@ Then('vejo o preço por litro {string} no produto {string}', async ({ page }, te
 Then('o primeiro produto é {string}', async ({ page }, nome) => {
   await expect(page.getByTestId('produto').first()).toContainText(nome);
 });
+
+// ---- detalhe, carrinho e checkout ----
+When('eu abro o produto {string}', async ({ page }, nome) => {
+  await page.getByTestId('produto').filter({ hasText: nome }).first().getByTestId('abrir-produto').click();
+});
+
+When('eu abro o endereço do produto {string}', async ({ page }, chave) => {
+  await page.goto('/produto/' + encodeURIComponent(chave));
+});
+
+Then('vejo o detalhe do produto {string} com o preço {string}', async ({ page }, nome, preco) => {
+  await expect(page.getByTestId('detalhe-nome')).toHaveText(nome);
+  await expect(page.getByTestId('detalhe-preco')).toHaveText(preco);
+  await expect(page.getByTestId('informacoes')).toBeVisible();
+});
+
+Then('vejo a comparação de preços com pelo menos {int} fontes', async ({ page }, n) => {
+  await expect(page.getByTestId('comparacao')).toBeVisible();
+  expect(await page.getByTestId('linha-comparacao').count()).toBeGreaterThanOrEqual(n);
+});
+
+Then('vejo uma imagem do produto', async ({ page }) => {
+  await expect(page.getByTestId('imagem-principal')).toBeVisible();
+});
+
+When('eu abro o carrinho', async ({ page }) => {
+  await page.getByTestId('carrinho-link').click();
+  await expect(page.getByTestId('linha-carrinho').first()).toBeVisible();
+});
+
+When('eu aumento a quantidade do primeiro item', async ({ page }) => {
+  await page.getByTestId('mais').first().click();
+  await expect(page.getByTestId('quantidade').first()).toHaveText('2');
+});
+
+Then('o total do carrinho é {string}', async ({ page }, texto) => {
+  // O frete é uma estimativa: aqui confere só o valor dos itens.
+  await expect(page.getByTestId('subtotal')).toHaveText(texto.replace(' + frete', ''));
+});
+
+When('eu removo o primeiro item', async ({ page }) => {
+  await page.getByTestId('remover').first().click();
+});
+
+Then('vejo que o carrinho está vazio', async ({ page }) => {
+  await expect(page.getByTestId('carrinho-vazio')).toBeVisible();
+});
+
+Given('que eu tenho {string} no carrinho', async ({ page }, nome) => {
+  await page.goto('/');
+  await page.getByTestId('busca').fill(nome.replace('Refrigerante ', ''));
+  const card = page.getByTestId('produto').filter({ hasText: nome }).first();
+  await card.getByTestId('adicionar').click();
+  await expect(page.getByTestId('item-da-lista')).toHaveCount(1);
+});
+
+When('eu vou para o pagamento', async ({ page }) => {
+  await page.getByTestId('carrinho-link').click();
+  await page.getByTestId('ir-checkout').click();
+  await expect(page.getByTestId('form-checkout')).toBeVisible();
+});
+
+When('eu preencho meus dados e o endereço', async ({ page }) => {
+  const dados = { nome: 'Ana Teste', email: 'ana@exemplo.com', cep: '01310-100', rua: 'Av. Paulista', numeroCasa: '1000', cidade: 'São Paulo', uf: 'SP' };
+  for (const [campo, valor] of Object.entries(dados)) await page.getByTestId('campo-' + campo).fill(valor);
+});
+
+When('eu pago com o cartão {string}', async ({ page }, numero) => {
+  await page.getByTestId('campo-numero').fill(numero);
+  await page.getByTestId('campo-titular').fill('ANA TESTE');
+  await page.getByTestId('campo-validade').fill('12/30');
+  await page.getByTestId('campo-cvv').fill('123');
+  await page.getByTestId('pagar').click();
+});
+
+When('eu pago com Pix', async ({ page }) => {
+  await page.getByTestId('tipo-pix').check();
+  await page.getByTestId('pagar').click();
+});
+
+Then('vejo o pedido confirmado com um número', async ({ page }) => {
+  await expect(page.getByTestId('titulo-pedido')).toHaveText('Pedido confirmado!');
+  await expect(page.getByTestId('numero-pedido')).toHaveText(/^SV-[A-Z0-9]+$/);
+});
+
+Then('vejo pelo menos {int} entrega com status', async ({ page }, n) => {
+  expect(await page.getByTestId('entrega-pedido').count()).toBeGreaterThanOrEqual(n);
+  await expect(page.getByTestId('status-entrega').first()).not.toBeEmpty();
+});
+
+Then('o carrinho fica vazio', async ({ page }) => {
+  await expect(page.getByTestId('carrinho-link')).toContainText('(0)');
+});
+
+Then('vejo a mensagem de pagamento recusado', async ({ page }) => {
+  await expect(page.getByTestId('pagamento-recusado')).toContainText('recusado');
+});
+
+Then('o carrinho continua com {int} item', async ({ page }, n) => {
+  await expect(page.getByTestId('carrinho-link')).toContainText(`(${n})`);
+});
+
+Then('vejo o pedido aguardando pagamento com um código Pix', async ({ page }) => {
+  await expect(page.getByTestId('titulo-pedido')).toHaveText('Pedido aguardando pagamento');
+  await expect(page.getByTestId('codigo-pix')).toContainText('PIX-SIMULADO');
+});
+
+Then('vejo o erro {string} no campo {string}', async ({ page }, msg, campo) => {
+  await expect(page.locator(`[data-erro="${campo}"]`)).toHaveText(msg);
+});

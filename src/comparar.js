@@ -61,17 +61,38 @@ export function comparar(ofertas, { usarPrecoCondicional = false } = {}) {
       quantidadeMinima: vencedora.qtd,
       precoDoPack: round2(unitario * vencedora.qtd),
       economia: round2(maisCara.unitario - vencedora.unitario),
+      marca: id.marca || null,
+      descricao: lista.map((o) => o.descricao).filter(Boolean).sort((a, b) => b.length - a.length)[0] || null,
+      comparacao: comparacaoAnonima(comUnidade),
       lojasComparadas: new Set(lista.map((o) => o.loja)).size,
       // Uso interno (compra/entrega). NUNCA vai para o cliente: ver paraCliente().
       _interno: {
         loja: vencedora.oferta.loja,
         url: vencedora.oferta.url,
+        imagens: imagensDoGrupo(lista),
         todas: comUnidade.map((c) => ({ ...c.oferta, unitario: round2(c.unitario) })),
       },
     });
   }
 
   return resultado.sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+}
+
+/** Menor preço de cada fonte, do mais barato ao mais caro, SEM dizer qual é a fonte (regra do negócio nº 1). */
+function comparacaoAnonima(comUnidade) {
+  const porLoja = new Map();
+  for (const c of comUnidade) {
+    const atual = porLoja.get(c.oferta.loja);
+    if (!atual || c.unitario < atual) porLoja.set(c.oferta.loja, c.unitario);
+  }
+  const precos = [...porLoja.values()].sort((a, b) => a - b).map(round2);
+  return precos.map((preco, i) => ({ rotulo: `Fonte ${i + 1}`, preco, diferenca: round2(preco - precos[0]) }));
+}
+
+/** Todas as imagens das ofertas do grupo (sem repetir). Ficam só no uso interno: o cliente recebe /api/imagem. */
+function imagensDoGrupo(lista) {
+  const urls = lista.flatMap((o) => [...(Array.isArray(o.imagens) ? o.imagens : []), o.imagem]).filter((u) => typeof u === 'string' && /^https:\/\//.test(u));
+  return [...new Set(urls)];
 }
 
 export function precoValido(valor) {
@@ -99,7 +120,12 @@ export function ordenar(itens, ordem = 'nome') {
 
 /** Versão que pode ir para o site: sem loja, sem link da loja. */
 export function paraCliente(itens) {
-  return itens.map(({ _interno, ...publico }) => publico);
+  return itens.map(({ _interno, ...publico }) => ({
+    ...publico,
+    // Imagens passam pelo nosso endereço: o cliente não vê o endereço da loja. Sem imagem: imagem padrão.
+    imagens: (_interno?.imagens || []).map((_, n) => `/api/imagem?c=${encodeURIComponent(publico.chave)}&n=${n}`),
+    semImagem: !(_interno?.imagens || []).length,
+  }));
 }
 
 /** Deixa "2 litros", "2 Lt", "2L" e "2,5 l" iguais ("2l", "2,5l") para a busca achar a mesma medida. */
