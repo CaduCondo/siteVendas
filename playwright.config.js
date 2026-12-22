@@ -11,7 +11,7 @@ const comum = { steps: 'features/steps/*.js' };
 
 export default defineConfig({
   testDir: '.',
-  reporter: [['list'], ['html', { open: 'never' }]],
+  reporter: [['list'], ['html', { open: 'never' }], ['json', { outputFile: 'resultado-bdd.json' }]],
   fullyParallel: true,
   use: { baseURL: BASE_URL, trace: 'retain-on-failure', screenshot: 'only-on-failure', video: process.env.VIDEO ? 'retain-on-failure' : 'off' },
   // Sobe o servidor só se BASE_URL não foi informado (ex.: para testar o ambiente publicado).
