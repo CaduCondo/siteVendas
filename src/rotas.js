@@ -5,12 +5,15 @@ import { comparar, paraCliente, buscar, ordenar } from './comparar.js';
 import { conferirCarrinho, criarPedido } from './pedido.js';
 import { buscarImagem, IMAGEM_PADRAO } from './imagens.js';
 
-const ARQUIVO_PADRAO = path.join(process.cwd(), 'data', 'ofertas-amostra.json');
+// Amostra de refrigerantes (15/12) + listas coletadas em 22/12 (arroz, feijão, leite, óleo, açúcar...).
+const ARQUIVOS_PADRAO = ['ofertas-amostra.json', 'ofertas-coleta.json'].map((a) => path.join(process.cwd(), 'data', a));
 const JSON_UTF8 = 'application/json; charset=utf-8';
 
 /** Todos os produtos comparados, com o uso interno (loja, imagens). NUNCA sair daqui sem passar por paraCliente(). */
-export async function produtosInternos(arquivo = process.env.OFERTAS || ARQUIVO_PADRAO) {
-  const { ofertas } = JSON.parse(await readFile(arquivo, 'utf8'));
+export async function produtosInternos(arquivo = process.env.OFERTAS) {
+  const arquivos = arquivo ? [arquivo] : ARQUIVOS_PADRAO;
+  const ofertas = [];
+  for (const a of arquivos) ofertas.push(...JSON.parse(await readFile(a, 'utf8')).ofertas);
   return comparar(ofertas);
 }
 

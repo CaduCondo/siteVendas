@@ -1,0 +1,70 @@
+Arroz Tipo 1 Select 1Kg;4,09
+Arroz Tipo 1 Select 5Kg;20,29
+Arroz Tipo 1 Solito 5kg;19,99
+Arroz Tipo 1 Camil 2kg;10,29
+Arroz Tipo 1 Pateko 5kg;22,09
+Arroz Tipo 1 Albaruska 5kg;29,89
+Arroz Branco Camil Tipo 1 5kg;23,49
+Arroz Integral Albaruska 1kg;5,59
+Arroz Integral Camil 1kg;7,39
+Arroz Tipo 1 Prato Fino 5kg;30,79
+Arroz Tipo 1 Empório São João 5kg;28,59
+Arroz Branco Namorado Tipo 1 1kg;4,79
+Arroz Parboilizado Select 5kg;21,99
+Arroz Parboilizado Prato Fino 5kg;31,79
+Arroz de Pilão Tipo 1 Albaruska 1Kg;6,19
+Arroz Parboilizado Tipo 1 Integral Solito 1kg;5,39
+Arroz Namorado Branco Tipo 1 5kg;21,69
+Arroz Momiji Camil 5kg;48,90
+Arroz Integral Urbano 1Kg;5,19
+Arroz Tipo 1 Kicaldo 5kg;22,09
+Feijão Rajado Kicaldo 1Kg;12,59
+Feijão Branco Kicaldo 1kg;12,59
+Feijão Fradinho Kicaldo 1Kg;7,69
+Feijão Vermelho Kicaldo 1kg;12,59
+Feijão Rosinha Tipo 1 Camil 500g;8,89
+Feijão Branco Tipo 1 Camil 500g;10,59
+Feijão Preto Camil 1kg;7,89
+Feijão Carioca da Casa 1kg;6,89
+Feijão Carioca Tipo 1 Camil 1kg;8,49
+Feijão Preto Tipo 1 Kicaldo 1kg;7,99
+Feijão Carioca Tipo 1 Kicaldo 1kg;8,59
+Feijão Carioca Broto Legal 1kg;9,29
+Feijão Preto Tipo 1 5 Estrelas 1Kg;6,39
+Feijão Carioca Orgânico Kicaldo 500g;7,59
+Feijão Preto Tipo 1 Select 1kg;7,29
+Feijão Carioca Tipo 1 Select 1kg;7,89
+Leite Longa Vida Integral com Tampa Jussara 1L;5,09
+Leite Longa Vida Integral com Tampa Italac 1L;5,39
+Leite Longa Vida Semidesnatado com Tampa Italac 1L;5,39
+Leite Longa Vida Desnatado Molico 1L;6,39
+Leite Longa Vida Desnatado Piracanjuba 1L;5,29
+Leite Longa Vida Desnatado com Tampa Italac 1L;5,39
+Leite Longa Vida Semidesnatado Levinho Ninho 1L;6,39
+Leite UHT Semidesnatado Zero Lactose +Protein Piracanjuba 1L;9,69
+Leite Desnatado Zero Lactose Italac 1L;5,79
+Leite Semidesnatado Piracanjuba 1L;5,29
+Leite em Pó Integral Piracanjuba 400g;17,09
+Leite de Coco Sococo 200ml;7,39
+Leite De Coco Sococo 500ml;17,19
+Óleo De Soja Liza 900ml;7,89
+Óleo de Soja Soya Pet 900ml;7,89
+Óleo de Soja Vitaliv 900ml;7,69
+Óleo de Soja Select 900ml;7,69
+Óleo de Soja Coamo 900ml;7,59
+Óleo de Soja Cocamar 900ml;7,40
+Maionese Hellmann's Tradicional 800g;19,49
+Açúcar Cristal Select 1kg;3,49
+Açúcar Refinado Select 1kg;3,59
+Açúcar Demerara União 1kg;7,79
+Açúcar Refinado União 1kg;4,09
+Açúcar Cristal Caravelas 1kg;3,49
+Açúcar Extra Fino Patéko 1Kg;3,39
+Açúcar Cristal Patéko 5Kg;16,59
+Açúcar Orgânico Claro Native 5kg;30,39
+Açúcar Demerara Caravelas Pacote 1kg;5,29
+Açúcar Refinado Caravelas 1kg;3,59
+Açúcar Cristal Colombo 5 kg;17,49
+Açúcar Cristal União 5kg;16,99
+Açúcar Cristal União 1kg;3,39
+Açúcar Cristal Select 5kg;16,59

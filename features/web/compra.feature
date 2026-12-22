@@ -79,3 +79,12 @@ Funcionalidade: Do produto ao pedido confirmado
     Então o valor unitário é "R$ 10,99" e o valor total é "R$ 21,98"
     Quando eu removo o primeiro item
     Então vejo que o carrinho está vazio
+
+  Cenário: Escolher produtos de categorias diferentes, não só Coca-Cola (#65)
+    Dado que eu abro a página inicial
+    Quando eu busco por "arroz camil integral"
+    E eu adiciono "Arroz Camil Integral 1kg" à lista
+    E eu busco por "feijao carioca camil"
+    E eu adiciono "Feijão Carioca Camil Tipo 1 1kg" à lista
+    E eu abro o carrinho
+    Então o carrinho tem 2 linhas

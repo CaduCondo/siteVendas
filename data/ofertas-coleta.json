@@ -1,0 +1,859 @@
+{
+ "_sobre": "Preços normais copiados das buscas públicas (sem login) em 22/12/2026 pelo navegador do CaDu, CEP padrão de cada site. Veja docs/fontes.md.",
+ "ofertas": [
+  {
+   "loja": "atacadao",
+   "nome": "Arroz Branco Camil Tipo 1 5kg",
+   "preco": 21.49,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "atacadao",
+   "nome": "Arroz Branco Namorado Tipo 1 5kg",
+   "preco": 21.99,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "atacadao",
+   "nome": "Arroz Solito Agulhinha - Tipo 1 5kg",
+   "preco": 21.79,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "atacadao",
+   "nome": "Arroz Prato Fino Agulhinha Tipo 1 5kg",
+   "preco": 28.99,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "atacadao",
+   "nome": "Arroz Biguá Longo Fino - Tipo 1 5kg",
+   "preco": 18.89,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "atacadao",
+   "nome": "Arroz Tio João Agulhinha - Tipo 1 5kg",
+   "preco": 31.9,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "atacadao",
+   "nome": "Arroz Blue Ville Agulhinha Tipo 1 5kg",
+   "preco": 19.99,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "atacadao",
+   "nome": "Arroz Meu Biju Agulhinha Tipo 1 5kg",
+   "preco": 21.99,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "atacadao",
+   "nome": "Arroz Albaruska Agulhinha Tipo 1 5kg",
+   "preco": 30.49,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "atacadao",
+   "nome": "Arroz Kicaldo Agulhinha Tipo 1 5kg",
+   "preco": 21.49,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "atacadao",
+   "nome": "Arroz Patéko Agulhinha- Tipo 1 5kg",
+   "preco": 20.79,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "atacadao",
+   "nome": "Arroz Camil Integral 1kg",
+   "preco": 6.35,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "atacadao",
+   "nome": "Arroz Extremo Sul Agulhinha - Tipo 1 5kg",
+   "preco": 18.99,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "atacadao",
+   "nome": "Arroz Sabor Máximo Agulhinha Tipo 1 5kg",
+   "preco": 21.79,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "atacadao",
+   "nome": "Arroz Camil Parboilizado Tipo 1 1kg",
+   "preco": 4.79,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "atacadao",
+   "nome": "Arroz Solito Agulhinha Tipo 1 1kg",
+   "preco": 4.65,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "atacadao",
+   "nome": "Arroz Integral Meu Biju 8 Grãos com Quinoa 500g",
+   "preco": 9.29,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "atacadao",
+   "nome": "Arroz Camil Seleções Fronteira Oeste Tipo 1 5kg",
+   "preco": 28.89,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "atacadao",
+   "nome": "Feijão Carioca Kicaldo Tipo 1 1kg",
+   "preco": 8.49,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "atacadao",
+   "nome": "Feijão Preto Kicaldo Tipo 1 1kg",
+   "preco": 8.19,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "atacadao",
+   "nome": "Feijão Carioca Da Casa Tipo 1 1kg",
+   "preco": 7.79,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "atacadao",
+   "nome": "Feijão Preto Sabor Máximo Tipo 1 1kg",
+   "preco": 7.49,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "atacadao",
+   "nome": "Feijão Kicaldo Vermelho 1kg",
+   "preco": 13.2,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "atacadao",
+   "nome": "Feijão Carioca Sabor Máximo Tipo 1 1kg",
+   "preco": 8.29,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "atacadao",
+   "nome": "Feijão Rajado Kicaldo Tipo 1 1kg",
+   "preco": 11.2,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "atacadao",
+   "nome": "Feijão Camil Branco 500g",
+   "preco": 10.5,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "atacadao",
+   "nome": "Feijão Carioca Namorado Tipo 1 1kg",
+   "preco": 7.95,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "atacadao",
+   "nome": "Feijão Carioca Camil Tipo 1 1kg",
+   "preco": 7.95,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "atacadao",
+   "nome": "Feijão Carioca Pantera Tipo 1 1kg",
+   "preco": 9.75,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "atacadao",
+   "nome": "Feijão Carioca 5 Estrelas Tipo 1 1kg",
+   "preco": 7.29,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "atacadao",
+   "nome": "Feijão Carioca Broto Legal Tipo1 1kg",
+   "preco": 9.59,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "atacadao",
+   "nome": "Feijão Fradinho Kicaldo Tipo 1 1kg",
+   "preco": 7.59,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "atacadao",
+   "nome": "Feijão Carioca Bulnez Tipo 1 1kg",
+   "preco": 8.09,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "atacadao",
+   "nome": "Feijão Branco Kicaldo Tipo 1 1kg",
+   "preco": 12.19,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "atacadao",
+   "nome": "Feijão Preto Bulnez Tipo 1 1kg",
+   "preco": 7.79,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "atacadao",
+   "nome": "Feijão Carioca Kicaldo Orgânico - Tipo 1 500g",
+   "preco": 6.89,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "atacadao",
+   "nome": "Feijão Carioca Empório São João Tipo 1 1kg",
+   "preco": 8.79,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "atacadao",
+   "nome": "Açúcar Caravelas Refinado 1kg",
+   "preco": 3.55,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "atacadao",
+   "nome": "Açúcar União Refinado 1kg",
+   "preco": 3.65,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "atacadao",
+   "nome": "Açúcar Da Barra Refinado 1kg",
+   "preco": 3.59,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "atacadao",
+   "nome": "Açúcar Santa Isabel Cristal 1kg",
+   "preco": 3.09,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "atacadao",
+   "nome": "Açúcar Refinado Bulnez 1kg",
+   "preco": 3.49,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "atacadao",
+   "nome": "Açúcar DaColônia Mascavo 500g",
+   "preco": 8.9,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "atacadao",
+   "nome": "Açúcar Demerara Naturale União 1kg",
+   "preco": 7.15,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "atacadao",
+   "nome": "Açúcar Orgânico Itajá Demerara 1kg",
+   "preco": 5.89,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "atacadao",
+   "nome": "Açúcar Kodilar Mascavo 500g",
+   "preco": 9.39,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "atacadao",
+   "nome": "Óleo de Soja Liza 900ml",
+   "preco": 7.29,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "atacadao",
+   "nome": "Óleo de Soja Vitaliv 900ml",
+   "preco": 7.59,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "atacadao",
+   "nome": "Óleo Misto de Soja e Oliva St. Isabel 500ml",
+   "preco": 7.99,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "atacadao",
+   "nome": "Óleo Misto de Soja e Oliva Faisão 500ml",
+   "preco": 9.9,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "atacadao",
+   "nome": "Óleo de Girassol Soya 900ml",
+   "preco": 12.59,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "atacadao",
+   "nome": "Óleo de Canola Soya 900ml",
+   "preco": 12.29,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Arroz Tipo 1 Select 1Kg",
+   "preco": 4.09,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Arroz Tipo 1 Select 5Kg",
+   "preco": 20.29,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Arroz Tipo 1 Solito 5kg",
+   "preco": 19.99,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Arroz Tipo 1 Camil 2kg",
+   "preco": 10.29,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Arroz Tipo 1 Pateko 5kg",
+   "preco": 22.09,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Arroz Tipo 1 Albaruska 5kg",
+   "preco": 29.89,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Arroz Branco Camil Tipo 1 5kg",
+   "preco": 23.49,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Arroz Integral Albaruska 1kg",
+   "preco": 5.59,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Arroz Integral Camil 1kg",
+   "preco": 7.39,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Arroz Tipo 1 Prato Fino 5kg",
+   "preco": 30.79,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Arroz Tipo 1 Empório São João 5kg",
+   "preco": 28.59,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Arroz Branco Namorado Tipo 1 1kg",
+   "preco": 4.79,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Arroz Parboilizado Select 5kg",
+   "preco": 21.99,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Arroz Parboilizado Prato Fino 5kg",
+   "preco": 31.79,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Arroz de Pilão Tipo 1 Albaruska 1Kg",
+   "preco": 6.19,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Arroz Parboilizado Tipo 1 Integral Solito 1kg",
+   "preco": 5.39,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Arroz Namorado Branco Tipo 1 5kg",
+   "preco": 21.69,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Arroz Momiji Camil 5kg",
+   "preco": 48.9,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Arroz Integral Urbano 1Kg",
+   "preco": 5.19,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Arroz Tipo 1 Kicaldo 5kg",
+   "preco": 22.09,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Feijão Rajado Kicaldo 1Kg",
+   "preco": 12.59,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Feijão Branco Kicaldo 1kg",
+   "preco": 12.59,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Feijão Fradinho Kicaldo 1Kg",
+   "preco": 7.69,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Feijão Vermelho Kicaldo 1kg",
+   "preco": 12.59,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Feijão Rosinha Tipo 1 Camil 500g",
+   "preco": 8.89,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Feijão Branco Tipo 1 Camil 500g",
+   "preco": 10.59,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Feijão Preto Camil 1kg",
+   "preco": 7.89,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Feijão Carioca da Casa 1kg",
+   "preco": 6.89,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Feijão Carioca Tipo 1 Camil 1kg",
+   "preco": 8.49,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Feijão Preto Tipo 1 Kicaldo 1kg",
+   "preco": 7.99,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Feijão Carioca Tipo 1 Kicaldo 1kg",
+   "preco": 8.59,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Feijão Carioca Broto Legal 1kg",
+   "preco": 9.29,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Feijão Preto Tipo 1 5 Estrelas 1Kg",
+   "preco": 6.39,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Feijão Carioca Orgânico Kicaldo 500g",
+   "preco": 7.59,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Feijão Preto Tipo 1 Select 1kg",
+   "preco": 7.29,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Feijão Carioca Tipo 1 Select 1kg",
+   "preco": 7.89,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Leite Longa Vida Integral com Tampa Jussara 1L",
+   "preco": 5.09,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Leite Longa Vida Integral com Tampa Italac 1L",
+   "preco": 5.39,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Leite Longa Vida Semidesnatado com Tampa Italac 1L",
+   "preco": 5.39,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Leite Longa Vida Desnatado Molico 1L",
+   "preco": 6.39,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Leite Longa Vida Desnatado Piracanjuba 1L",
+   "preco": 5.29,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Leite Longa Vida Desnatado com Tampa Italac 1L",
+   "preco": 5.39,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Leite Longa Vida Semidesnatado Levinho Ninho 1L",
+   "preco": 6.39,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Leite UHT Semidesnatado Zero Lactose +Protein Piracanjuba 1L",
+   "preco": 9.69,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Leite Desnatado Zero Lactose Italac 1L",
+   "preco": 5.79,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Leite Semidesnatado Piracanjuba 1L",
+   "preco": 5.29,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Leite em Pó Integral Piracanjuba 400g",
+   "preco": 17.09,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Leite de Coco Sococo 200ml",
+   "preco": 7.39,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Leite De Coco Sococo 500ml",
+   "preco": 17.19,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Óleo De Soja Liza 900ml",
+   "preco": 7.89,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Óleo de Soja Soya Pet 900ml",
+   "preco": 7.89,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Óleo de Soja Vitaliv 900ml",
+   "preco": 7.69,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Óleo de Soja Select 900ml",
+   "preco": 7.69,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Óleo de Soja Coamo 900ml",
+   "preco": 7.59,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Óleo de Soja Cocamar 900ml",
+   "preco": 7.4,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Maionese Hellmann's Tradicional 800g",
+   "preco": 19.49,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Açúcar Cristal Select 1kg",
+   "preco": 3.49,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Açúcar Refinado Select 1kg",
+   "preco": 3.59,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Açúcar Demerara União 1kg",
+   "preco": 7.79,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Açúcar Refinado União 1kg",
+   "preco": 4.09,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Açúcar Cristal Caravelas 1kg",
+   "preco": 3.49,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Açúcar Extra Fino Patéko 1Kg",
+   "preco": 3.39,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Açúcar Cristal Patéko 5Kg",
+   "preco": 16.59,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Açúcar Orgânico Claro Native 5kg",
+   "preco": 30.39,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Açúcar Demerara Caravelas Pacote 1kg",
+   "preco": 5.29,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Açúcar Refinado Caravelas 1kg",
+   "preco": 3.59,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Açúcar Cristal Colombo 5 kg",
+   "preco": 17.49,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Açúcar Cristal União 5kg",
+   "preco": 16.99,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Açúcar Cristal União 1kg",
+   "preco": 3.39,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  },
+  {
+   "loja": "tenda",
+   "nome": "Açúcar Cristal Select 5kg",
+   "preco": 16.59,
+   "url": "",
+   "coletadoEm": "2026-12-22T20:30:00Z"
+  }
+ ]
+}
