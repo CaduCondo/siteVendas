@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/api/produtos/:chave", "destination": "/api/produto?chave=:chave" },
+    { "source": "/produto/:chave", "destination": "/index.html" }
+  ]
+}

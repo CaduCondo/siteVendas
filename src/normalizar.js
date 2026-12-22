@@ -87,6 +87,11 @@ function palavrasDesconhecidas(texto, marca) {
  * Devolve { chave, marca, linha, sabor, medida, quantidade } ou null quando não dá
  * para identificar o produto com segurança (aí ele não entra na comparação).
  */
+export function ehMarcaConhecida(nome) {
+  const t = semAcento(nome);
+  return MARCAS.some((m) => t.includes(m));
+}
+
 export function identificar(nome) {
   if (ehKit(nome)) return null;
   const t = semAcento(nome);

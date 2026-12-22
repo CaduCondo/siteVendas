@@ -15,3 +15,8 @@ Funcionalidade: Comprar pelo celular
     Dado que eu abro a página inicial
     Quando eu toco na sugestão "Pepsi"
     Então vejo o produto "Refrigerante Pepsi Original 2L" com o preço "R$ 9,59"
+
+  Cenário: Detalhe do produto e checkout cabem na tela do celular
+    Dado que eu tenho "Refrigerante Coca-Cola Original 2L" no carrinho
+    Quando eu vou para o pagamento
+    Então a página não rola para os lados

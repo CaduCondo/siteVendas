@@ -1,26 +1,112 @@
 name: CI
+# A cada execução: roda os testes, gera o relatório (sucesso/falha) no resumo da execução e, em develop/main,
+# grava o tempo de cada etapa e cenário na branch `ci-historico` (últimas 5 execuções de cada ambiente),
+# comparando com a execução anterior (mais rápido / mais lento). Ver tools/ci/relatar.js e docs/testes.md.
 on:
   pull_request:
     branches: [develop, main]
   push:
     branches: [develop, main]
 
+permissions:
+  contents: read
+
 jobs:
   testes:
     runs-on: ubuntu-latest
+    outputs:
+      unitarios: ${{ steps.unit.outcome }}
+      bdd: ${{ steps.bdd.outcome }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - run: npm test            # testes unitários (regras do comparador)
-      - run: npm run bdd         # BDD: API + web + mobile (celular simulado)
+      - name: Testes unitários (regras do comparador)
+        id: unit
+        continue-on-error: true
+        run: |
+          set +e; t=$(date +%s); npm test; r=$?
+          echo "{\"unitarios\": $(( $(date +%s) - t ))," > etapas.parte
+          exit $r
+      - name: BDD (API + web + mobile)
+        id: bdd
+        continue-on-error: true
         env: { CI: 'true' }
+        run: |
+          set +e; t=$(date +%s); npm run bdd; r=$?
+          echo "\"bdd\": $(( $(date +%s) - t ))}" >> etapas.parte
+          exit $r
+      - name: Juntar tempos das etapas
+        if: always()
+        run: |
+          [ -f etapas.parte ] && tr -d '\n' < etapas.parte > etapas.json || echo '{}' > etapas.json
+          cat etapas.json
       - uses: actions/upload-artifact@v4
-        if: failure()
+        if: always()
         with:
-          name: relatorio-playwright
+          name: resultado-testes
           path: |
+            resultado-bdd.json
+            etapas.json
             playwright-report/
             test-results/
+          if-no-files-found: ignore
+      - name: Falhar se algum teste falhou
+        if: steps.unit.outcome == 'failure' || steps.bdd.outcome == 'failure'
+        run: exit 1
+
+  relatorio:
+    name: Relatório e histórico de tempos
+    needs: testes
+    if: ${{ always() && needs.testes.result != 'cancelled' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write       # grava o histórico na branch ci-historico
+    env:
+      GRAVAR: ${{ github.event_name == 'push' && '1' || '0' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { name: resultado-testes, path: . }
+      - name: Abrir o histórico (branch ci-historico; criada na primeira vez)
+        run: |
+          if git fetch --depth=50 origin ci-historico; then git worktree add -B ci-historico ci-historico FETCH_HEAD
+          else git worktree add --orphan -b ci-historico ci-historico; fi
+      - name: Montar o relatório
+        env:
+          BRANCH: ${{ github.event_name == 'pull_request' && github.base_ref || github.ref_name }}
+          SHA: ${{ github.sha }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_NUMBER: ${{ github.run_number }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          R_UNITARIOS: ${{ needs.testes.outputs.unitarios || 'failure' }}
+          R_BDD: ${{ needs.testes.outputs.bdd || 'failure' }}
+          GRAVAR_HISTORICO: ${{ env.GRAVAR }}
+          HISTORICO_DIR: ci-historico
+        run: node tools/ci/relatar.js
+      - name: Guardar o histórico
+        if: env.GRAVAR == '1'
+        continue-on-error: true
+        working-directory: ci-historico
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Histórico do CI: execução ${{ github.run_id }}" || exit 0
+          for i in 1 2 3 4; do
+            git push origin HEAD:ci-historico && exit 0
+            git pull -q --rebase origin ci-historico || true; sleep $((i * 3))
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: relatorio-ci
+          path: relatorio-ci/
+          if-no-files-found: ignore
+          retention-days: 14
