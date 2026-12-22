@@ -3,3 +3,7 @@ node_modules/
 .features-gen/
 test-results/
 playwright-report/
+resultado-bdd.json
+etapas.json
+relatorio-ci/
+ci-historico/

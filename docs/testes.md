@@ -24,3 +24,13 @@ No Windows (PowerShell): `$env:BASE_URL="https://..."; npm run bdd:api`.
 
 Escrever teste novo: veja `.claude/skills/escrever-teste-bdd/SKILL.md`.
 Variáveis úteis: `SLOWMO` (ms entre ações), `VIDEO=1` (grava vídeo nas falhas), `CHROMIUM_PATH` (navegador próprio).
+
+## Relatório do CI e histórico de tempos (issue #61)
+A cada execução do CI (`.github/workflows/ci.yml`) o job **Relatório e histórico de tempos** monta um relatório em
+Markdown (`tools/ci/relatar.js`), mostrado no resumo da execução no GitHub e guardado no artefato `relatorio-ci`:
+resultado (✅ passou / ❌ falhou), cenários que falharam com o erro, os 10 cenários mais lentos, os que ficaram
+**mais lentos** ou **mais rápidos** que na execução anterior (diferença menor que 0,5 s ou 5% conta como igual) e as últimas 3 execuções.
+
+Em `develop` (DEV) e `main` (PROD) o tempo de cada etapa e de cada cenário é gravado na branch **`ci-historico`**
+(`dev.json` e `prod.json`, só as últimas 5 execuções de cada). É a base da comparação e serve como teste de performance.
+Padrão copiado do projetoOrcamento. Ainda não faz: e-mail do resultado e abertura automática de issues das falhas (próximas histórias).
