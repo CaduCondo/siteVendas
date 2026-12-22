@@ -5,23 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>siteVendas · Demonstração</title>
 <style>
-  :root { --verde: #1f7a4d; --verde-claro: #e7f4ed; --texto: #1d2433; --cinza: #667; }
+  :root { --azul: #1b2a4a; --azul-2: #2f4a85; --laranja: #c2410c; --laranja-2: #9a3412; --verde: #15803d; --verde-claro: #e8f5ec; --texto: #1d2433; --cinza: #5b6475; --fundo: #f3f5f9; }
   * { box-sizing: border-box; }
-  body { font-family: system-ui, sans-serif; margin: 0; background: #f6f7f9; color: var(--texto); }
-  header { background: var(--verde); color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  body { font-family: system-ui, sans-serif; margin: 0; background: var(--fundo); color: var(--texto); }
+  header { background: var(--azul); color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
   header h1 { margin: 0; font-size: 20px; }
   .selo { background: #ffffff33; padding: 4px 10px; border-radius: 99px; font-size: 12px; }
   main { max-width: 1040px; margin: 20px auto; padding: 0 16px; display: grid; grid-template-columns: 1fr 300px; gap: 20px; align-items: start; }
   @media (max-width: 800px) { main { grid-template-columns: 1fr; } }
   input { width: 100%; padding: 12px; font-size: 16px; border: 1px solid #ccd; border-radius: 8px; }
   .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
-  .chip { border: 1px solid var(--verde); background: #fff; color: var(--verde); padding: 6px 12px; border-radius: 99px; cursor: pointer; font-size: 14px; }
+  .chip { border: 1px solid var(--azul-2); background: #fff; color: var(--azul-2); padding: 6px 12px; border-radius: 99px; cursor: pointer; font-size: 14px; }
   .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin-top: 8px; }
   .card { background: #fff; border-radius: 10px; padding: 14px; box-shadow: 0 1px 3px #0001; display: flex; flex-direction: column; }
   .nome { font-size: 14px; min-height: 40px; }
-  .preco { font-size: 22px; font-weight: 700; color: var(--verde); margin-top: 8px; }
+  .preco { font-size: 22px; font-weight: 700; color: var(--azul); margin-top: 8px; }
   .info { font-size: 12px; color: var(--cinza); margin: 4px 0 10px; flex: 1; }
-  button.add { background: var(--verde); color: #fff; border: 0; padding: 10px; border-radius: 8px; font-size: 14px; cursor: pointer; }
+  button.add { background: var(--laranja); color: #fff; border: 0; padding: 10px; border-radius: 8px; font-size: 14px; cursor: pointer; }
   aside { background: #fff; border-radius: 10px; padding: 14px; box-shadow: 0 1px 3px #0001; position: sticky; top: 12px; }
   aside h2 { margin: 0 0 8px; font-size: 16px; }
   aside ul { list-style: none; padding: 0; margin: 0; }
@@ -32,13 +32,17 @@
   .ordem select { padding: 6px; font-size: 14px; margin-left: 6px; }
   .medida { font-size: 12px; color: var(--cinza); }
   .vazio { color: var(--cinza); font-size: 14px; }
-  a { color: var(--verde); }
+  a { color: var(--azul-2); }
+  button.add:hover, .botao:hover { background: var(--laranja-2); }
+  .botao.sec:hover { background: var(--fundo); }
+  input:focus, select:focus, button:focus-visible, a:focus-visible { outline: 3px solid #f59e0b88; outline-offset: 1px; }
+  .economia { color: var(--verde); font-weight: 600; }
   header a.marca { color: #fff; text-decoration: none; }
   .nav { display: flex; gap: 10px; align-items: center; }
-  .botao { background: var(--verde); color: #fff; border: 0; padding: 12px 16px; border-radius: 8px; font-size: 15px; cursor: pointer; text-decoration: none; display: inline-block; }
-  .botao.sec { background: #fff; color: var(--verde); border: 1px solid var(--verde); }
+  .botao { background: var(--laranja); color: #fff; border: 0; padding: 12px 16px; border-radius: 8px; font-size: 15px; cursor: pointer; text-decoration: none; display: inline-block; }
+  .botao.sec { background: #fff; color: var(--azul-2); border: 1px solid var(--azul-2); }
   .botao[disabled] { opacity: .5; cursor: not-allowed; }
-  header .botao { background: #ffffff26; padding: 6px 12px; font-size: 14px; }
+  header .botao { background: var(--laranja); border: 1px solid #ffffff55; padding: 6px 12px; font-size: 14px; }
   .img { width: 100%; aspect-ratio: 1; object-fit: contain; background: #fff; border-radius: 8px; }
   .pagina { max-width: 1040px; margin: 20px auto; padding: 0 16px; }
   .painel { background: #fff; border-radius: 10px; padding: 18px; box-shadow: 0 1px 3px #0001; margin-bottom: 16px; }
@@ -46,7 +50,7 @@
   @media (max-width: 800px) { .detalhe { grid-template-columns: 1fr; } }
   .galeria { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
   .galeria img { width: 64px; height: 64px; object-fit: contain; border: 2px solid #ddd; border-radius: 6px; cursor: pointer; background: #fff; }
-  .galeria img.ativa { border-color: var(--verde); }
+  .galeria img.ativa { border-color: var(--laranja); }
   table { width: 100%; border-collapse: collapse; font-size: 14px; }
   th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #eee; }
   td.num, th.num { text-align: right; }
@@ -165,7 +169,7 @@
         h('a', { class: 'nome', href: '#/produto/' + encodeURIComponent(i.chave) }, i.nome),
         h('div', { class: 'preco', 'data-testid': 'preco' }, fmt(i.preco)),
         h('div', { class: 'medida', 'data-testid': 'preco-medida' }, infoMedida(i)),
-        h('div', { class: 'info' }, `Comparado em ${i.lojasComparadas} fonte(s)` + (i.economia > 0 ? ` · economia de até ${fmt(i.economia)}` : '') + (i.quantidadeMinima > 1 ? ` · vendido em pack com ${i.quantidadeMinima} (${fmt(i.precoDoPack)})` : '')),
+        h('div', { class: 'info' }, `Comparado em ${i.lojasComparadas} fonte(s)`, i.economia > 0 ? h('span', { class: 'economia' }, ` · economia de até ${fmt(i.economia)}`) : null, (i.quantidadeMinima > 1 ? ` · vendido em pack com ${i.quantidadeMinima} (${fmt(i.precoDoPack)})` : null)),
         h('button', { class: 'add', 'data-testid': 'adicionar', onclick: () => { carrinho.adicionar(i); desenhar(); } }, 'Adicionar ao carrinho'))));
       if (!produtos.length) lista.append(h('p', { class: 'vazio', 'data-testid': 'sem-resultado' }, 'Nenhum produto encontrado.'));
     }

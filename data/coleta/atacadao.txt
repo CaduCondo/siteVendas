@@ -1,0 +1,52 @@
+Arroz Branco Camil Tipo 1 5kg;21,49
+Arroz Branco Namorado Tipo 1 5kg;21,99
+Arroz Solito Agulhinha - Tipo 1 5kg;21,79
+Arroz Prato Fino Agulhinha Tipo 1 5kg;28,99
+Arroz Biguá Longo Fino - Tipo 1 5kg;18,89
+Arroz Tio João Agulhinha - Tipo 1 5kg;31,90
+Arroz Blue Ville Agulhinha Tipo 1 5kg;19,99
+Arroz Meu Biju Agulhinha Tipo 1 5kg;21,99
+Arroz Albaruska Agulhinha Tipo 1 5kg;30,49
+Arroz Kicaldo Agulhinha Tipo 1 5kg;21,49
+Arroz Patéko Agulhinha- Tipo 1 5kg;20,79
+Arroz Camil Integral 1kg;6,35
+Arroz Extremo Sul Agulhinha - Tipo 1 5kg;18,99
+Arroz Sabor Máximo Agulhinha Tipo 1 5kg;21,79
+Arroz Camil Parboilizado Tipo 1 1kg;4,79
+Arroz Solito Agulhinha Tipo 1 1kg;4,65
+Arroz Integral Meu Biju 8 Grãos com Quinoa 500g;9,29
+Arroz Camil Seleções Fronteira Oeste Tipo 1 5kg;28,89
+Feijão Carioca Kicaldo Tipo 1 1kg;8,49
+Feijão Preto Kicaldo Tipo 1 1kg;8,19
+Feijão Carioca Da Casa Tipo 1 1kg;7,79
+Feijão Preto Sabor Máximo Tipo 1 1kg;7,49
+Feijão Kicaldo Vermelho 1kg;13,20
+Feijão Carioca Sabor Máximo Tipo 1 1kg;8,29
+Feijão Rajado Kicaldo Tipo 1 1kg;11,20
+Feijão Camil Branco 500g;10,50
+Feijão Carioca Namorado Tipo 1 1kg;7,95
+Feijão Carioca Camil Tipo 1 1kg;7,95
+Feijão Carioca Pantera Tipo 1 1kg;9,75
+Feijão Carioca 5 Estrelas Tipo 1 1kg;7,29
+Feijão Carioca Broto Legal Tipo1 1kg;9,59
+Feijão Fradinho Kicaldo Tipo 1 1kg;7,59
+Feijão Carioca Bulnez Tipo 1 1kg;8,09
+Feijão Branco Kicaldo Tipo 1 1kg;12,19
+Feijão Preto Bulnez Tipo 1 1kg;7,79
+Feijão Carioca Kicaldo Orgânico - Tipo 1 500g;6,89
+Feijão Carioca Empório São João Tipo 1 1kg;8,79
+Açúcar Caravelas Refinado 1kg;3,55
+Açúcar União Refinado 1kg;3,65
+Açúcar Da Barra Refinado 1kg;3,59
+Açúcar Santa Isabel Cristal 1kg;3,09
+Açúcar Refinado Bulnez 1kg;3,49
+Açúcar DaColônia Mascavo 500g;8,90
+Açúcar Demerara Naturale União 1kg;7,15
+Açúcar Orgânico Itajá Demerara 1kg;5,89
+Açúcar Kodilar Mascavo 500g;9,39
+Óleo de Soja Liza 900ml;7,29
+Óleo de Soja Vitaliv 900ml;7,59
+Óleo Misto de Soja e Oliva St. Isabel 500ml;7,99
+Óleo Misto de Soja e Oliva Faisão 500ml;9,90
+Óleo de Girassol Soya 900ml;12,59
+Óleo de Canola Soya 900ml;12,29
