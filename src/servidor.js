@@ -7,7 +7,7 @@ import { tratar } from './rotas.js';
 
 const raiz = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const PORTA = Number(process.env.PORT) || 3000;
-const ARQUIVO_OFERTAS = process.env.OFERTAS || path.join(raiz, 'data', 'ofertas-amostra.json');
+const ARQUIVO_OFERTAS = process.env.OFERTAS; // sem OFERTAS usa os arquivos padrão de data/
 
 async function lerCorpo(req) {
   const partes = [];

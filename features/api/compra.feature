@@ -33,3 +33,8 @@ Funcionalidade: Detalhe do produto, carrinho e pedido na API
   Cenário: Pedido com dados faltando é rejeitado
     Quando eu faço um pedido sem endereço
     Então a resposta é "400"
+
+  Cenário: Catálogo tem produtos além de refrigerantes (#65)
+    Quando eu consulto a API de produtos com a busca "arroz"
+    Então existe pelo menos 10 produto na resposta
+    E a resposta não revela nenhuma loja

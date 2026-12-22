@@ -18,3 +18,10 @@ Teste feito em 15/12/2026, abrindo a busca pública de cada site ("coca cola 2l"
 - **Três tipos de preço:** normal, condicional (app, cartão da loja, leve N) e promoção do dia. Por padrão o comparador usa só o preço normal, que qualquer cliente consegue. O condicional pode ser ligado com `usarPrecoCondicional`.
 - **Termos de uso:** copiar preços públicos em pequena escala é comum, mas coleta automática em volume pode violar os termos dos sites e levar a bloqueio. Antes de rodar coleta frequente, vale ler os termos de cada loja ou buscar parceria/afiliação (Amazon e Mercado Livre têm programas oficiais).
 - **Kits e combos** ("Kit Coca + Fanta", "Pack 2x2L misto") ficam fora da comparação, porque não têm equivalente direto.
+
+## Coleta de 22/12/2026 (catálogo além de refrigerantes)
+Lida pelo navegador do CaDu (Chrome conectado), só nas buscas públicas, sem login, ritmo baixo, CEP padrão de cada site:
+- **Tenda Atacado** (`/busca?q=`): arroz, feijão, leite, óleo, açúcar. Preço normal = primeiro preço do cartão; ignorado "No Cartão Tenda" e "a partir de N unidades".
+- **Atacadão** (`/s?q=`): arroz, feijão, açúcar, óleo. Preço normal = o preço depois de "ou" quando o cartão mostra "A partir de N unid." (preço de atacado ignorado).
+- Pendente: Pão de Açúcar, Giga e Carrefour para as mesmas categorias, imagens dos produtos (os endereços de imagem trazem parâmetros que a ferramenta do navegador bloqueia) e mais categorias (limpeza, higiene, bebidas, hortifrúti).
+- As listas ficam em `data/coleta/<loja>.txt` e viram `data/ofertas-coleta.json` com `node tools/importar-coleta.mjs`.
