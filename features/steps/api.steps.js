@@ -92,8 +92,8 @@ Then('a comparação mostra {string} por {float} em {int} loja', async ({}, nome
 });
 
 // ---- detalhe, carrinho e pedido ----
-const enderecoOk = { cep: '01310-100', rua: 'Av. Paulista', numero: '1000', cidade: 'São Paulo', uf: 'SP' };
-const clienteOk = { nome: 'Ana Teste', email: 'ana@exemplo.com' };
+const enderecoOk = { cep: '01310-100', rua: 'Av. Paulista', numero: '1000', bairro: 'Bela Vista', cidade: 'São Paulo', uf: 'SP' };
+const clienteOk = { nome: 'Ana Teste', cpf: '529.982.247-25', email: 'ana@exemplo.com', celular: '55 (11) 98765-4321' };
 
 When('eu consulto o detalhe do produto {string}', async ({ request }, chave) => {
   resposta = await request.get('/api/produtos/' + encodeURIComponent(chave));

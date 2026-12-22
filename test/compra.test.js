@@ -58,14 +58,14 @@ test('#53 frete grátis acima de R$ 150 por entrega', () => {
   assert.equal(c.frete, 0);
 });
 
-const cliente = { nome: 'Ana', email: 'ana@exemplo.com' };
-const endereco = { cep: '01310-100', rua: 'Av. Paulista', numero: '1000', cidade: 'São Paulo', uf: 'sp' };
+const cliente = { nome: 'Ana Teste', cpf: '529.982.247-25', email: 'ana@exemplo.com', celular: '55 (11) 98765-4321' };
+const endereco = { cep: '01310-100', rua: 'Av. Paulista', numero: '1000', bairro: 'Bela Vista', cidade: 'São Paulo', uf: 'sp' };
 const cartao = (numero) => ({ tipo: 'cartao', numero, validade: '12/30', cvv: '123', titular: 'ANA TESTE' });
 
 test('#54 checkout valida dados e carrinho vazio', async () => {
   const r = await criarPedido({ itens: [], cliente: { nome: '', email: 'x' }, endereco: { cep: '123' }, pagamento: { tipo: 'cartao' } }, produtos);
   assert.equal(r.status, 400);
-  for (const campo of ['nome', 'email', 'cep', 'rua', 'carrinho', 'numeroCasa', 'numero']) assert.ok(r.corpo.erros[campo], campo);
+  for (const campo of ['nome', 'cpf', 'email', 'celular', 'cep', 'rua', 'bairro', 'carrinho', 'numeroCasa', 'numero']) assert.ok(r.corpo.erros[campo], campo);
 });
 
 test('#55 pagamento aprovado confirma o pedido e não devolve o número do cartão', async () => {
@@ -99,4 +99,14 @@ test('#56 pedido com 2 fontes vira 2 entregas, cada uma com status', async () =>
   const r = await criarPedido({ itens: [{ chave: arroz.chave, qtd: 1 }, { chave: feijao.chave, qtd: 1 }], cliente, endereco, pagamento: cartao(CARTOES_TESTE.aprovado) }, produtos);
   assert.equal(r.corpo.pedido.entregas.length, 2);
   assert.ok(r.corpo.pedido.entregas.every((e) => e.status));
+});
+
+test('#68 #70 servidor valida CPF, celular, cartão vencido e CVV', async () => {
+  const r = await criarPedido({ itens: [{ chave: arroz.chave, qtd: 1 }], cliente: { ...cliente, cpf: '111.111.111-11', celular: '123' }, endereco,
+    pagamento: { tipo: 'cartao', numero: CARTOES_TESTE.aprovado, validade: '01/20', cvv: '12', titular: 'ANA' } }, produtos);
+  assert.equal(r.status, 400);
+  assert.equal(r.corpo.erros.cpf, 'CPF inválido.');
+  assert.match(r.corpo.erros.celular, /inválido/);
+  assert.equal(r.corpo.erros.validade, 'Cartão vencido.');
+  assert.match(r.corpo.erros.cvv, /3 números/);
 });

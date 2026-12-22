@@ -2,6 +2,7 @@
 // e devolve o pedido, que a tela guarda. O preço que vale é sempre o que o servidor calcula agora.
 import { comparar } from './comparar.js';
 import { cobrar, validarPagamento } from './pagamento.js';
+import { erroCpf, erroEmail, erroCelular, erroCep, erroObrigatorio, erroUf, soDigitos } from '../public/validacao.js';
 
 export const FRETE_SIMULADO = 9.9;
 export const FRETE_GRATIS_ACIMA = 150;
@@ -58,17 +59,19 @@ export function conferirCarrinho(entrada, produtos) {
   };
 }
 
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
 export function validarPedido({ cliente, endereco }) {
   const erros = {};
-  if (!String(cliente?.nome ?? '').trim()) erros.nome = 'Informe seu nome.';
-  if (!EMAIL.test(String(cliente?.email ?? ''))) erros.email = 'E-mail inválido.';
-  if (!/^\d{8}$/.test(String(endereco?.cep ?? '').replace(/\D/g, ''))) erros.cep = 'CEP inválido: use 8 números.';
-  for (const [campo, chave, msg] of [['rua', 'rua', 'Informe a rua.'], ['numero', 'numeroCasa', 'Informe o número da casa.'], ['cidade', 'cidade', 'Informe a cidade.']]) {
-    if (!String(endereco?.[campo] ?? '').trim()) erros[chave] = msg;
-  }
-  if (!/^[A-Za-z]{2}$/.test(String(endereco?.uf ?? ''))) erros.uf = 'Informe o estado (UF).';
+  const poe = (campo, msg) => { if (msg) erros[campo] = msg; };
+  poe('nome', erroObrigatorio(cliente?.nome, 'Informe seu nome completo.'));
+  poe('cpf', erroCpf(cliente?.cpf));
+  poe('email', erroEmail(cliente?.email));
+  poe('celular', erroCelular(cliente?.celular));
+  poe('cep', erroCep(endereco?.cep));
+  poe('rua', erroObrigatorio(endereco?.rua, 'Informe a rua.'));
+  poe('numeroCasa', erroObrigatorio(endereco?.numero, 'Informe o número.'));
+  poe('bairro', erroObrigatorio(endereco?.bairro, 'Informe o bairro.'));
+  poe('cidade', erroObrigatorio(endereco?.cidade, 'Informe a cidade.'));
+  poe('uf', erroUf(endereco?.uf));
   return erros;
 }
 
@@ -90,8 +93,11 @@ export async function criarPedido(corpo, produtos) {
   const base = {
     numero: numeroDoPedido(),
     criadoEm: new Date().toISOString(),
-    cliente: { nome: corpo.cliente.nome.trim(), email: corpo.cliente.email.trim() },
-    endereco: { cep: String(corpo.endereco.cep).replace(/\D/g, ''), rua: corpo.endereco.rua, numero: corpo.endereco.numero, cidade: corpo.endereco.cidade, uf: corpo.endereco.uf.toUpperCase() },
+    cliente: { nome: corpo.cliente.nome.trim(), email: corpo.cliente.email.trim(), cpf: soDigitos(corpo.cliente.cpf), celular: soDigitos(corpo.cliente.celular) },
+    endereco: {
+      cep: soDigitos(corpo.endereco.cep), rua: corpo.endereco.rua, numero: corpo.endereco.numero, complemento: corpo.endereco.complemento || '',
+      bairro: corpo.endereco.bairro, cidade: corpo.endereco.cidade, uf: corpo.endereco.uf.toUpperCase(), pais: corpo.endereco.pais || 'Brasil',
+    },
     itens: carrinho.itens, subtotal: carrinho.subtotal, frete: carrinho.frete, total: carrinho.total, freteSimulado: true,
     pagamento: { tipo: pg.tipo, status: cobranca.status, final: cobranca.final ?? null, codigoPix: cobranca.codigo ?? null },
   };
