@@ -1,4 +1,4 @@
-import { identificar } from './normalizar.js';
+import { identificarOferta } from './produto.js';
 import { LOJAS } from './lojas.js';
 
 /**
@@ -23,7 +23,7 @@ export function comparar(ofertas, { usarPrecoCondicional = false } = {}) {
     // Erro de coleta (preço 0, vazio, negativo, texto) nunca pode virar "menor preço".
     if (!precoValido(oferta.preco)) continue;
     if (!LOJAS[oferta.loja]) continue;
-    const id = identificar(oferta.nome);
+    const id = identificarOferta(oferta);
     if (!id) continue;
     if (!grupos.has(id.chave)) grupos.set(id.chave, { id: { ...id, quantidadeDe: new Map() }, ofertas: [] });
     const grupo = grupos.get(id.chave);
@@ -56,7 +56,7 @@ export function comparar(ofertas, { usarPrecoCondicional = false } = {}) {
       nome: nomeExibicao(id, lista.map((o) => o.nome)),
       medida: id.medida,
       preco: unitario,
-      ...precoPorMedida(unitario, id.medida),
+      ...(id.medida ? precoPorMedida(unitario, id.medida) : {}),
       // Se o menor preço vem de um pack, o cliente precisa comprar o pack inteiro.
       quantidadeMinima: vencedora.qtd,
       precoDoPack: round2(unitario * vencedora.qtd),
@@ -126,6 +126,11 @@ export function buscar(itens, termo) {
 
 // O nome mostrado não pode depender de qual loja ganhou; usa o conjunto de nomes do grupo.
 function nomeExibicao(id, nomesOriginais) {
+  if (id.origem !== 'refrigerante') {
+    // Produto genérico/EAN: usa o nome mais curto e limpo entre as lojas (sem depender de qual ganhou).
+    const nomes = [...nomesOriginais].map((n) => n.trim().replace(/\s+/g, ' ')).sort((a, b) => a.length - b.length || a.localeCompare(b, 'pt-BR'));
+    return nomes[0];
+  }
   const marca = id.marca.replace(/\b\w/g, (c) => c.toUpperCase());
   const linha = id.linha === 'zero' ? 'Zero Açúcar' : 'Original';
   const sabor = id.sabor ? ` ${id.sabor[0].toUpperCase()}${id.sabor.slice(1)}` : '';
