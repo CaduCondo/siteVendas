@@ -55,4 +55,27 @@ Funcionalidade: Do produto ao pedido confirmado
     Dado que eu tenho "Refrigerante Coca-Cola Original 2L" no carrinho
     Quando eu vou para o pagamento
     E eu pago com o cartão "4242 4242 4242 4242"
-    Então vejo o erro "CEP inválido: use 8 números." no campo "cep"
+    Então vejo o erro "Informe o CPF." no campo "cpf"
+    E vejo o erro "Inclua um endereço de entrega." no campo "endereco"
+
+  Cenário: Incluir produtos diferentes e continuar comprando (#66)
+    Dado que eu abro a página inicial
+    Quando eu busco por "coca original 2l"
+    E eu adiciono "Refrigerante Coca-Cola Original 2L" à lista
+    E eu abro o carrinho
+    E eu clico em continuar comprando
+    E eu busco por "pepsi"
+    E eu adiciono "Refrigerante Pepsi Original 2L" à lista
+    E eu abro o carrinho
+    Então o carrinho tem 2 linhas
+
+  Cenário: Carrinho mostra foto, valor unitário, valor total e lixeira (#67)
+    Dado que eu tenho "Refrigerante Coca-Cola Original 2L" no carrinho
+    Quando eu abro o carrinho
+    Então vejo a foto do primeiro item
+    E o valor unitário é "R$ 10,99" e o valor total é "R$ 10,99"
+    E a lixeira fica à esquerda do botão de diminuir
+    Quando eu aumento a quantidade do primeiro item
+    Então o valor unitário é "R$ 10,99" e o valor total é "R$ 21,98"
+    Quando eu removo o primeiro item
+    Então vejo que o carrinho está vazio

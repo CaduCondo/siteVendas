@@ -7,20 +7,20 @@ export const CARTOES_TESTE = {
   recusado: '4000000000000002',
 };
 
-const soDigitos = (v) => String(v ?? '').replace(/\D/g, '');
+import { soDigitos, erroCartao, erroValidade, erroCvv, erroObrigatorio } from '../public/validacao.js';
 
-export function validarPagamento(pagamento) {
+export function validarPagamento(pagamento, agora = new Date()) {
   const erros = {};
   if (!pagamento || !['cartao', 'pix'].includes(pagamento.tipo)) {
     erros.pagamento = 'Escolha cartão ou Pix.';
     return erros;
   }
   if (pagamento.tipo === 'cartao') {
-    const numero = soDigitos(pagamento.numero);
-    if (!Object.values(CARTOES_TESTE).includes(numero)) erros.numero = 'Cartão inválido. Neste ambiente de teste use um cartão de teste.';
-    if (!/^(0[1-9]|1[0-2])\/?\d{2}$/.test(String(pagamento.validade ?? '').replace(/\s/g, ''))) erros.validade = 'Validade inválida (MM/AA).';
-    if (!/^\d{3,4}$/.test(soDigitos(pagamento.cvv))) erros.cvv = 'CVV inválido.';
-    if (!String(pagamento.titular ?? '').trim()) erros.titular = 'Informe o nome impresso no cartão.';
+    const poe = (campo, msg) => { if (msg) erros[campo] = msg; };
+    poe('numero', erroCartao(pagamento.numero) || (Object.values(CARTOES_TESTE).includes(soDigitos(pagamento.numero)) ? '' : 'Neste ambiente de teste use um cartão de teste.'));
+    poe('titular', erroObrigatorio(pagamento.titular, 'Informe o nome impresso no cartão.'));
+    poe('validade', erroValidade(pagamento.validade, agora));
+    poe('cvv', erroCvv(pagamento.cvv));
   }
   return erros;
 }

@@ -62,6 +62,23 @@
   .erro-caixa { background: #fdecea; border: 1px solid #f3b8b3; padding: 10px; border-radius: 8px; margin-bottom: 10px; }
   .pagamentos label { margin-right: 16px; font-size: 15px; }
   .pagamentos input[type=radio] { width: auto; }
+  .linha-carrinho, .cab-carrinho { display: grid; grid-template-columns: minmax(0, 3fr) auto 100px 100px; gap: 10px; align-items: center; }
+  .cab-carrinho { font-size: 12px; color: var(--cinza); font-weight: 600; }
+  .col-val { text-align: right; }
+  .col-prod { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  img.mini { width: 56px; height: 56px; object-fit: contain; background: #fff; border: 1px solid #eee; border-radius: 6px; flex: none; }
+  button.lixeira { border: 0 !important; background: transparent !important; font-size: 18px; }
+  @media (max-width: 800px) { .linha-carrinho, .cab-carrinho { grid-template-columns: 1fr 1fr; } .cab-carrinho { display: none; } .col-val { text-align: left; } .col-prod { grid-column: 1 / -1; } }
+  [hidden] { display: none !important; }
+  .erro { font-size: 12px; min-height: 0; }
+  input.invalido { border-color: #b3261e; }
+  .campos2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; }
+  @media (max-width: 800px) { .campos2 { grid-template-columns: 1fr; } }
+  .sobreposicao { position: fixed; inset: 0; background: #0006; display: flex; align-items: flex-start; justify-content: center; padding: 20px 12px; overflow: auto; z-index: 10; }
+  .janela { width: min(760px, 100%); }
+  .endereco-item { font-size: 14px; }
+  .selo-padrao { color: var(--verde); }
+  h3.sec2 { font-size: 15px; margin: 16px 0 6px; }
   h2.sec { font-size: 18px; margin: 0 0 10px; }
 </style>
 </head>
@@ -74,7 +91,8 @@
   </span>
 </header>
 <div id="app"></div>
-<script>
+<script type="module">
+  import { soDigitos, mascaraCpf, erroCpf, erroEmail, mascaraCelular, erroCelular, mascaraCep, erroCep, mascaraCartao, erroCartao, mascaraValidade, erroValidade, erroCvv, erroObrigatorio, erroUf } from '/validacao.js';
   const fmt = (n) => Number(n).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
   const app = document.getElementById('app');
   const $ = (id) => document.getElementById(id);
@@ -208,14 +226,18 @@
     if (!c.entregas.length) {
       pagina.append(h('div', { class: 'painel', 'data-testid': 'carrinho-vazio' }, 'Seu carrinho está vazio. ', h('a', { href: '#/' }, 'Buscar produtos')));
     } else {
-      pagina.append(h('div', { class: 'painel' }, carrinho.itens.map((i) => h('div', { class: 'linha', 'data-testid': 'linha-carrinho' },
-        h('a', { href: '#/produto/' + encodeURIComponent(i.chave) }, i.nome),
-        h('span', { class: 'qtd' },
-          h('button', { 'aria-label': 'Diminuir', 'data-testid': 'menos', onclick: () => { carrinho.mudar(i.chave, i.qtd - (i.minimo || 1) < 1 ? 0 : i.qtd - 1); redesenhar(); } }, '−'),
-          h('span', { 'data-testid': 'quantidade' }, String(i.qtd)),
-          h('button', { 'aria-label': 'Aumentar', 'data-testid': 'mais', onclick: () => { carrinho.mudar(i.chave, i.qtd + 1); redesenhar(); } }, '+')),
-        h('strong', { 'data-testid': 'subtotal-item' }, fmt(i.preco * i.qtd)),
-        h('button', { class: 'botao sec', 'data-testid': 'remover', onclick: () => { carrinho.remover(i.chave); redesenhar(); } }, 'Remover')))));
+      pagina.append(h('div', { class: 'painel' },
+        h('div', { class: 'linha cab-carrinho' }, h('span', { class: 'col-prod' }, 'Produto'), h('span', { class: 'col-qtd' }, 'Quantidade'), h('span', { class: 'col-val' }, 'Valor unitário'), h('span', { class: 'col-val' }, 'Valor total')),
+        carrinho.itens.map((i) => h('div', { class: 'linha linha-carrinho', 'data-testid': 'linha-carrinho' },
+          h('span', { class: 'col-prod' }, h('img', { class: 'mini', alt: i.nome, src: i.imagem || '/api/imagem?c=sem', 'data-testid': 'foto-carrinho' }), h('a', { href: '#/produto/' + encodeURIComponent(i.chave) }, i.nome)),
+          h('span', { class: 'qtd col-qtd' },
+            h('button', { class: 'lixeira', 'aria-label': 'Remover item do carrinho', title: 'Remover item', 'data-testid': 'remover', onclick: () => { carrinho.remover(i.chave); redesenhar(); } }, '🗑️'),
+            h('button', { 'aria-label': 'Diminuir', 'data-testid': 'menos', onclick: () => { carrinho.mudar(i.chave, i.qtd - (i.minimo || 1) < 1 ? 0 : i.qtd - 1); redesenhar(); } }, '−'),
+            h('span', { 'data-testid': 'quantidade' }, String(i.qtd)),
+            h('button', { 'aria-label': 'Aumentar', 'data-testid': 'mais', onclick: () => { carrinho.mudar(i.chave, i.qtd + 1); redesenhar(); } }, '+')),
+          h('span', { class: 'col-val', 'data-testid': 'valor-unitario' }, fmt(i.preco)),
+          h('strong', { class: 'col-val', 'data-testid': 'subtotal-item' }, fmt(i.preco * i.qtd)))),
+        h('p', {}, h('a', { class: 'botao sec', href: '#/', 'data-testid': 'continuar-comprando' }, '+ Continuar comprando'))));
       pagina.append(h('div', { class: 'painel', 'data-testid': 'resumo' }, h('h2', { class: 'sec' }, `Suas compras chegam em ${c.entregas.length} entrega(s)`),
         c.entregas.map((e) => h('div', { class: 'linha', 'data-testid': 'entrega' }, h('span', {}, h('strong', {}, e.rotulo), ` · ${e.itens.map((x) => `${x.qtd}× ${x.nome}`).join(', ')}`), h('span', {}, `Frete ${e.frete ? fmt(e.frete) : 'grátis'} · ${e.prazo}`))),
         h('div', { class: 'linha' }, h('span', {}, 'Itens'), h('span', { 'data-testid': 'subtotal' }, fmt(c.subtotal))),
@@ -227,50 +249,148 @@
     app.replaceChildren(pagina);
   }
 
+  // ---------- checkout: cadastro do cliente, endereços de entrega e pagamento ----------
+  const lerJsonLocal = (k, padrao) => { try { return JSON.parse(localStorage.getItem(k)) ?? padrao; } catch { return padrao; } };
+  const enderecos = { lista: lerJsonLocal('sv_enderecos', []),
+    salvar() { localStorage.setItem('sv_enderecos', JSON.stringify(this.lista)); },
+    padrao() { return this.lista.find((e) => e.padrao) || null; },
+    incluir(e) { this.lista.push({ ...e, id: Date.now() + '' + Math.floor(Math.random() * 1000), padrao: this.lista.length === 0 }); this.salvar(); },
+    definirPadrao(id) { this.lista.forEach((e) => (e.padrao = e.id === id)); this.salvar(); },
+    excluir(id) { const era = this.padrao()?.id === id; this.lista = this.lista.filter((e) => e.id !== id); if (era && this.lista[0]) this.lista[0].padrao = true; this.salvar(); },
+  };
+  const textoEndereco = (e) => `${e.rua}, ${e.numero}${e.complemento ? ' ' + e.complemento : ''} · ${e.bairro} · ${e.cidade}/${e.uf} · CEP ${e.cep} · ${e.pais || 'Brasil'}`;
+
+  // Cria um campo com máscara, validação ao sair do campo e mensagem vermelha pequena abaixo.
+  function criarCampo(registro, nome, rotulo, { mascara, validar, ...atributos } = {}) {
+    const input = h('input', { name: nome, 'data-testid': 'campo-' + nome, autocomplete: 'off', ...atributos });
+    const erro = h('div', { class: 'erro', 'data-erro': nome, role: 'alert' });
+    const checar = () => { const msg = validar ? validar(input.value) : ''; erro.textContent = msg; input.classList.toggle('invalido', !!msg); return !msg; };
+    if (mascara) input.addEventListener('input', () => { input.value = mascara(input.value); if (erro.textContent) checar(); });
+    input.addEventListener('blur', checar);
+    registro[nome] = { input, erro, checar };
+    return h('label', { class: 'campo' }, rotulo, input, erro);
+  }
+  const validarCampos = (registro, nomes) => nomes.map((n) => [n, registro[n].checar()]).filter(([, ok]) => !ok).map(([n]) => n);
+
+  function abrirEnderecos(aoFechar) {
+    const reg = {};
+    const aviso = h('div', { class: 'aviso', 'data-testid': 'aviso-cep' });
+    const lista = h('div', { 'data-testid': 'lista-enderecos' });
+    const f = (n, r, o) => criarCampo(reg, n, r, o);
+    const campoCep = f('cep', 'CEP', { mascara: mascaraCep, validar: erroCep, inputmode: 'numeric', placeholder: '00000-000', maxlength: 9 });
+    reg.cep.input.addEventListener('input', async () => {
+      aviso.textContent = '';
+      if (soDigitos(reg.cep.input.value).length !== 8) return;
+      try {
+        const r = await fetch(`https://viacep.com.br/ws/${soDigitos(reg.cep.input.value)}/json/`);
+        const d = await r.json();
+        if (d.erro) { reg.cep.erro.textContent = 'CEP não encontrado.'; return; }
+        reg.cep.erro.textContent = '';
+        reg.rua.input.value = d.logradouro || ''; reg.bairro.input.value = d.bairro || ''; reg.cidade.input.value = d.localidade || ''; reg.uf.input.value = d.uf || ''; reg.pais.input.value = 'Brasil';
+        for (const n of ['rua', 'bairro', 'cidade', 'uf']) reg[n].erro.textContent = '';
+        reg.numeroCasa.input.focus();
+      } catch { aviso.textContent = 'Não foi possível buscar o CEP agora. Preencha os campos abaixo.'; }
+    });
+    const form = h('form', { novalidate: true, 'data-testid': 'form-endereco' },
+      h('div', { class: 'campos' }, campoCep),
+      h('div', { class: 'campos' }, f('rua', 'Rua', { validar: (v) => erroObrigatorio(v, 'Informe a rua.') }), f('numeroCasa', 'Número', { validar: (v) => erroObrigatorio(v, 'Informe o número.') }), f('complemento', 'Complemento')),
+      h('div', { class: 'campos' }, f('bairro', 'Bairro', { validar: (v) => erroObrigatorio(v, 'Informe o bairro.') }), f('cidade', 'Cidade', { validar: (v) => erroObrigatorio(v, 'Informe a cidade.') }), f('uf', 'Estado', { validar: erroUf, maxlength: 2, placeholder: 'SP' }), f('pais', 'País', { value: 'Brasil' })),
+      aviso, h('button', { class: 'botao', type: 'submit', 'data-testid': 'salvar-endereco' }, 'Salvar endereço'));
+    reg.pais.input.value = 'Brasil';
+    form.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      if (validarCampos(reg, ['cep', 'rua', 'numeroCasa', 'bairro', 'cidade', 'uf']).length) return;
+      const v = (n) => reg[n].input.value.trim();
+      enderecos.incluir({ cep: v('cep'), rua: v('rua'), numero: v('numeroCasa'), complemento: v('complemento'), bairro: v('bairro'), cidade: v('cidade'), uf: v('uf').toUpperCase(), pais: v('pais') || 'Brasil' });
+      form.reset(); reg.pais.input.value = 'Brasil';
+      desenharLista();
+    });
+    function desenharLista() {
+      lista.replaceChildren(...[h('h3', { class: 'sec2' }, 'Endereços incluídos'),
+        enderecos.lista.length ? null : h('p', { class: 'vazio', 'data-testid': 'sem-enderecos' }, 'Nenhum endereço incluído ainda.'),
+        ...enderecos.lista.map((e) => h('label', { class: 'linha endereco-item', 'data-testid': 'endereco-item' },
+          h('span', {}, h('input', { type: 'checkbox', checked: e.padrao, 'data-testid': 'endereco-padrao-check', 'aria-label': 'Endereço padrão', onchange: () => { enderecos.definirPadrao(e.id); desenharLista(); } }), ' ', textoEndereco(e), e.padrao ? h('strong', { class: 'selo-padrao' }, ' · padrão') : null),
+          h('button', { type: 'button', class: 'botao sec', 'data-testid': 'excluir-endereco', onclick: (ev) => { ev.preventDefault(); enderecos.excluir(e.id); desenharLista(); } }, 'Excluir')))].filter(Boolean));
+    }
+    desenharLista();
+    const fundo = h('div', { class: 'sobreposicao', role: 'dialog', 'aria-label': 'Endereços de entrega', 'data-testid': 'telinha-enderecos' },
+      h('div', { class: 'painel janela' }, h('h2', { class: 'sec' }, 'Cadastro de endereço de entrega'), form, lista,
+        h('p', {}, h('button', { class: 'botao sec', type: 'button', 'data-testid': 'fechar-enderecos', onclick: () => { fundo.remove(); aoFechar(); } }, 'Fechar'))));
+    document.body.append(fundo);
+    reg.cep.input.focus();
+  }
+
   async function telaCheckout() {
     if (!carrinho.itens.length) { location.hash = '#/carrinho'; return; }
     app.replaceChildren(h('div', { class: 'pagina' }, h('p', { class: 'vazio' }, 'Conferindo preços...')));
     const c = await conferir();
     aplicarConferencia(c);
     if (!c.entregas.length) { location.hash = '#/carrinho'; return; }
-    const campo = (nome, rotulo, extra = {}) => h('label', { class: 'campo' }, rotulo, h('input', { name: nome, 'data-testid': 'campo-' + nome, autocomplete: 'off', ...extra }), h('div', { class: 'erro', 'data-erro': nome }));
+
+    const reg = {};
+    const salvo = lerJsonLocal('sv_cliente', {});
+    const f = (n, r, o) => criarCampo(reg, n, r, o);
     const form = h('form', { novalidate: true, 'data-testid': 'form-checkout' });
-    const cartaoBox = h('div', { class: 'campos', id: 'cartao-box' }, campo('numero', 'Número do cartão', { inputmode: 'numeric' }), campo('titular', 'Nome impresso no cartão'), campo('validade', 'Validade (MM/AA)'), campo('cvv', 'CVV', { inputmode: 'numeric' }));
-    const pixBox = h('div', { id: 'pix-box', hidden: true }, h('p', { class: 'aviso' }, 'Você recebe um código Pix de teste depois de confirmar.'));
+    const cadastro = h('div', { class: 'painel', 'data-testid': 'cadastro-cliente' }, h('h2', { class: 'sec' }, 'Cadastro do cliente'), h('div', { class: 'campos2' },
+      f('nome', 'Nome completo', { validar: (v) => erroObrigatorio(v, 'Informe seu nome completo.') }),
+      f('cpf', 'CPF', { mascara: mascaraCpf, validar: erroCpf, inputmode: 'numeric', placeholder: '000.000.000-00', maxlength: 14 }),
+      f('email', 'E-mail', { type: 'email', validar: erroEmail, placeholder: 'nome@exemplo.com' }),
+      f('celular', 'Número Celular/WhatsApp', { mascara: mascaraCelular, validar: erroCelular, inputmode: 'tel', placeholder: '55 (XX) XXXXX-XXXX', maxlength: 19 })));
+    for (const n of ['nome', 'cpf', 'email', 'celular']) if (salvo[n]) reg[n].input.value = salvo[n];
+
+    const resumoEndereco = h('div', { 'data-testid': 'endereco-padrao' });
+    const erroEndereco = h('div', { class: 'erro', 'data-erro': 'endereco', role: 'alert' });
+    const desenharEndereco = () => {
+      const e = enderecos.padrao();
+      resumoEndereco.replaceChildren(e ? h('p', {}, h('strong', {}, 'Entregar em: '), textoEndereco(e)) : h('p', { class: 'vazio' }, 'Nenhum endereço de entrega incluído.'));
+      if (e) erroEndereco.textContent = '';
+    };
+    desenharEndereco();
+    const blocoEndereco = h('div', { class: 'painel', 'data-testid': 'cadastro-endereco' }, h('h2', { class: 'sec' }, 'Cadastro de endereço de entrega'), resumoEndereco, erroEndereco,
+      h('button', { class: 'botao sec', type: 'button', 'data-testid': 'incluir-endereco', onclick: () => abrirEnderecos(desenharEndereco) }, 'INCLUIR ENDEREÇO DE ENTREGA'));
+
+    const cartaoBox = h('div', { class: 'campos', 'data-testid': 'campos-cartao' },
+      f('numero', 'Número do cartão', { mascara: mascaraCartao, validar: erroCartao, inputmode: 'numeric', placeholder: '0000 0000 0000 0000', maxlength: 19 }),
+      f('titular', 'Nome impresso no cartão', { validar: (v) => erroObrigatorio(v, 'Informe o nome impresso no cartão.') }),
+      f('validade', 'Validade', { mascara: mascaraValidade, validar: (v) => erroValidade(v), inputmode: 'numeric', placeholder: 'MM/AA', maxlength: 5 }),
+      f('cvv', 'CVV', { mascara: (v) => soDigitos(v).slice(0, 3), validar: erroCvv, inputmode: 'numeric', placeholder: '000', maxlength: 3 }));
+    const pixBox = h('div', { id: 'pix-box', 'data-testid': 'aviso-pix', hidden: true }, h('p', { class: 'aviso' }, 'Você recebe um código Pix de teste depois de confirmar.'));
     const caixaMsg = h('div', { 'data-testid': 'mensagem-pagamento' });
     const botao = h('button', { class: 'botao', type: 'submit', 'data-testid': 'pagar' }, `Confirmar e pagar ${fmt(c.total)}`);
     const trocar = () => { const pix = form.elements.tipo.value === 'pix'; cartaoBox.hidden = pix; pixBox.hidden = !pix; };
-    form.append(
-      h('div', { class: 'painel' }, h('h2', { class: 'sec' }, 'Seus dados e endereço de entrega'), h('div', { class: 'campos' },
-        campo('nome', 'Nome completo'), campo('email', 'E-mail', { type: 'email' }), campo('cep', 'CEP', { inputmode: 'numeric', placeholder: '00000-000' }), campo('rua', 'Rua'), campo('numeroCasa', 'Número'), campo('cidade', 'Cidade'), campo('uf', 'UF', { maxlength: 2 }))),
+    form.append(cadastro, blocoEndereco,
       h('div', { class: 'painel' }, h('h2', { class: 'sec' }, 'Pagamento'),
         h('div', { class: 'pagamentos' }, h('label', {}, h('input', { type: 'radio', name: 'tipo', value: 'cartao', checked: true, 'data-testid': 'tipo-cartao', onchange: trocar }), ' Cartão'), h('label', {}, h('input', { type: 'radio', name: 'tipo', value: 'pix', 'data-testid': 'tipo-pix', onchange: trocar }), ' Pix')),
         cartaoBox, pixBox,
-        h('p', { class: 'aviso' }, 'Pagamento SIMULADO. Cartão aprovado: 4242 4242 4242 4242 · Cartão recusado: 4000 0000 0000 0002 · qualquer validade futura e CVV. Nenhum dado de cartão é guardado.')),
+        h('p', { class: 'aviso' }, 'Pagamento SIMULADO. Cartão aprovado: 4242 4242 4242 4242 · Cartão recusado: 4000 0000 0000 0002 · qualquer validade futura e CVV de 3 números. Nenhum dado de cartão é guardado.')),
       h('div', { class: 'painel', 'data-testid': 'resumo-checkout' }, h('h2', { class: 'sec' }, 'Resumo'),
         c.entregas.map((e) => h('div', { class: 'linha', 'data-testid': 'entrega' }, h('span', {}, h('strong', {}, e.rotulo), ` · ${e.itens.map((x) => `${x.qtd}× ${x.nome}`).join(', ')}`), h('span', {}, `${fmt(e.subtotal)} + frete ${e.frete ? fmt(e.frete) : 'grátis'}`))),
         h('div', { class: 'linha' }, h('strong', {}, 'Total'), h('strong', { 'data-testid': 'total-checkout' }, fmt(c.total))), caixaMsg, botao));
+
     form.addEventListener('submit', async (ev) => {
       ev.preventDefault();
-      form.querySelectorAll('[data-erro]').forEach((e) => (e.textContent = ''));
       caixaMsg.replaceChildren();
-      const v = (n) => form.elements[n]?.value ?? '';
       const tipo = form.elements.tipo.value;
+      const nomes = ['nome', 'cpf', 'email', 'celular', ...(tipo === 'cartao' ? ['numero', 'titular', 'validade', 'cvv'] : [])];
+      const invalidos = validarCampos(reg, nomes);
+      const end = enderecos.padrao();
+      if (!end) erroEndereco.textContent = 'Inclua um endereço de entrega.';
+      if (invalidos.length || !end) { (invalidos.length ? reg[invalidos[0]].input : blocoEndereco.querySelector('button')).focus(); return; }
+      const v = (n) => reg[n].input.value;
       botao.disabled = true;
       const r = await fetch('/api/pedidos', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({
-        itens: entradaApi(), cliente: { nome: v('nome'), email: v('email') },
-        endereco: { cep: v('cep'), rua: v('rua'), numero: v('numeroCasa'), cidade: v('cidade'), uf: v('uf') },
+        itens: entradaApi(), cliente: { nome: v('nome'), cpf: v('cpf'), email: v('email'), celular: v('celular') }, endereco: end,
         pagamento: tipo === 'pix' ? { tipo } : { tipo, numero: v('numero'), validade: v('validade'), cvv: v('cvv'), titular: v('titular') } }) });
       const d = await r.json();
       botao.disabled = false;
       if (r.status === 201) {
+        localStorage.setItem('sv_cliente', JSON.stringify({ nome: v('nome'), cpf: v('cpf'), email: v('email'), celular: v('celular') }));
         localStorage.setItem('sv_pedido_' + d.pedido.numero, JSON.stringify(d.pedido));
         carrinho.limpar();
         location.hash = '#/pedido/' + d.pedido.numero;
       } else if (r.status === 400) {
         for (const [k, msg] of Object.entries(d.erros)) {
-          const el = form.querySelector(`[data-erro="${k}"]`);
-          if (el) el.textContent = msg; else caixaMsg.append(h('div', { class: 'erro-caixa', 'data-testid': 'erro-geral' }, msg));
+          if (reg[k]) reg[k].erro.textContent = msg; else caixaMsg.append(h('div', { class: 'erro-caixa', 'data-testid': 'erro-geral' }, msg));
         }
       } else if (r.status === 409) {
         aplicarConferencia(d.carrinho);

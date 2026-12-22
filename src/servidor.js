@@ -36,6 +36,10 @@ const servidor = http.createServer(async (req, res) => {
       res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
       return res.end(await readFile(path.join(raiz, 'public', 'index.html')));
     }
+    if (caminho === '/validacao.js') {
+      res.writeHead(200, { 'content-type': 'text/javascript; charset=utf-8' });
+      return res.end(await readFile(path.join(raiz, 'public', 'validacao.js')));
+    }
     res.writeHead(404).end('não encontrado');
   } catch (erro) {
     console.error(erro);
