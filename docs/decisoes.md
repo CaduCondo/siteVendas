@@ -36,3 +36,17 @@ Pagamento, compra automática nas lojas, rastreio de entrega e carrinho 3D (ver 
 - **Frete e prazo são estimativas** (R$ 9,90 por entrega, grátis a partir de R$ 150): o valor real depende das lojas (issue #23).
 - **Imagens passam pelo nosso endereço** (`/api/imagem`) para o cliente não ver o endereço da loja; sem imagem aparece uma imagem padrão.
 - **Compra de verdade nas lojas** (nosso sistema comprando no site de cada mercado) continua sem implementação: precisa de parceria ou API autorizada (issue #23).
+
+## 22/12/2026 · Paleta de cores do site (issue #74)
+O branco e verde foi trocado. Escolha: **azul-marinho + laranja de destaque + fundo cinza-azulado claro**, verde só para economia/sucesso e vermelho só para erro.
+
+| Uso | Cor | Por quê |
+|---|---|---|
+| Cabeçalho, preços, textos fortes | azul-marinho `#1b2a4a` | Azul passa confiança e segurança, que é o que a pessoa precisa sentir antes de pagar. |
+| Botões de comprar/pagar, carrinho no topo | laranja `#c2410c` | O laranja é a cor oposta ao azul: o botão "salta" da página. O que mais ajuda a converter é o botão se destacar do resto, não uma cor mágica; por isso o laranja é usado SÓ em ações de compra. |
+| Links e botões secundários | azul médio `#2f4a85` | Fica na mesma família do cabeçalho e não compete com o botão de comprar. |
+| Economia, "padrão", pedido confirmado | verde `#15803d` | Verde é associado a ganho/ok; guardado para o que é economia e sucesso, não para a identidade do site. |
+| Erro | vermelho `#b3261e` | Convenção universal de alerta. |
+| Fundo | `#f3f5f9` com cartões brancos | Fundo neutro e limpo deixa as cores de ação aparecerem e descansa a vista numa lista grande de produtos. |
+
+Todas as combinações de texto têm contraste mínimo 4,5:1 (padrão de acessibilidade AA), conferido por teste (`test/contraste.test.js`). Leituras de apoio sobre cor e conversão: [CXL](https://cxl.com/blog/which-color-converts-the-best/), [Adobe](https://blog.adobe.com/en/publish/2017/03/29/the-impact-of-color-on-conversion-rates), [Shopify](https://www.shopify.com/partners/blog/color-psychology). Dá para testar variações (A/B) quando houver tráfego real.
