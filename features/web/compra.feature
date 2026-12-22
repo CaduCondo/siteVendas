@@ -55,7 +55,8 @@ Funcionalidade: Do produto ao pedido confirmado
     Dado que eu tenho "Refrigerante Coca-Cola Original 2L" no carrinho
     Quando eu vou para o pagamento
     E eu pago com o cartão "4242 4242 4242 4242"
-    Então vejo o erro "CEP inválido: use 8 números." no campo "cep"
+    Então vejo o erro "Informe o CPF." no campo "cpf"
+    E vejo o erro "Inclua um endereço de entrega." no campo "endereco"
 
   Cenário: Incluir produtos diferentes e continuar comprando (#66)
     Dado que eu abro a página inicial

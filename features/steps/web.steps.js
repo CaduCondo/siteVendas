@@ -135,9 +135,93 @@ When('eu vou para o pagamento', async ({ page }) => {
   await expect(page.getByTestId('form-checkout')).toBeVisible();
 });
 
+const CEPS = {
+  '05396220': { logradouro: 'Rua Teste da Silva', bairro: 'Jardim Teste', localidade: 'São Paulo', uf: 'SP' },
+  '01310100': { logradouro: 'Avenida Paulista', bairro: 'Bela Vista', localidade: 'São Paulo', uf: 'SP' },
+  '99999999': { erro: true },
+};
+async function simularServicoDeCep(page) {
+  await page.route('https://viacep.com.br/ws/*/json/', (rota) => {
+    const cep = rota.request().url().match(/ws\/(\d+)\//)[1];
+    rota.fulfill({ contentType: 'application/json', body: JSON.stringify(CEPS[cep] ?? { erro: true }) });
+  });
+}
+
+When('eu abro o cadastro de endereços', async ({ page }) => {
+  await simularServicoDeCep(page);
+  await page.getByTestId('incluir-endereco').click();
+  await expect(page.getByTestId('telinha-enderecos')).toBeVisible();
+});
+
+When('eu incluo o endereço do CEP {string} com número {string}', async ({ page }, cep, numero) => {
+  await page.getByTestId('campo-cep').fill(cep);
+  await expect(page.getByTestId('campo-rua')).not.toHaveValue('');
+  await page.getByTestId('campo-numeroCasa').fill(numero);
+  await page.getByTestId('salvar-endereco').click();
+});
+
+When('eu fecho o cadastro de endereços', async ({ page }) => {
+  await page.getByTestId('fechar-enderecos').click();
+});
+
 When('eu preencho meus dados e o endereço', async ({ page }) => {
-  const dados = { nome: 'Ana Teste', email: 'ana@exemplo.com', cep: '01310-100', rua: 'Av. Paulista', numeroCasa: '1000', cidade: 'São Paulo', uf: 'SP' };
+  const dados = { nome: 'Ana Teste', cpf: '529.982.247-25', email: 'ana@exemplo.com', celular: '5511987654321' };
   for (const [campo, valor] of Object.entries(dados)) await page.getByTestId('campo-' + campo).fill(valor);
+  await simularServicoDeCep(page);
+  await page.getByTestId('incluir-endereco').click();
+  await page.getByTestId('campo-cep').fill('01310100');
+  await expect(page.getByTestId('campo-rua')).not.toHaveValue('');
+  await page.getByTestId('campo-numeroCasa').fill('1000');
+  await page.getByTestId('salvar-endereco').click();
+  await page.getByTestId('fechar-enderecos').click();
+});
+
+When('eu digito {string} no campo {string}', async ({ page }, texto, campo) => {
+  const input = page.getByTestId('campo-' + campo);
+  await input.fill(texto);
+  await input.blur();
+});
+
+When('eu digito aos poucos {string} no campo {string}', async ({ page }, texto, campo) => {
+  const input = page.getByTestId('campo-' + campo);
+  await input.click();
+  await input.pressSequentially(texto);
+});
+
+Then('o campo {string} mostra {string}', async ({ page }, campo, valor) => {
+  await expect(page.getByTestId('campo-' + campo)).toHaveValue(valor);
+});
+
+Then('o campo {string} tem o placeholder {string}', async ({ page }, campo, ph) => {
+  await expect(page.getByTestId('campo-' + campo)).toHaveAttribute('placeholder', ph);
+});
+
+Then('o endereço padrão mostra {string}', async ({ page }, texto) => {
+  await expect(page.getByTestId('endereco-padrao')).toContainText(texto);
+});
+
+Then('a lista de endereços tem {int} endereços', async ({ page }, n) => {
+  await expect(page.getByTestId('endereco-item')).toHaveCount(n);
+});
+
+When('eu marco o endereço {int} como padrão', async ({ page }, n) => {
+  await page.getByTestId('endereco-padrao-check').nth(n - 1).check();
+});
+
+Then('os campos do cartão não aparecem', async ({ page }) => {
+  await expect(page.getByTestId('campos-cartao')).toBeHidden();
+});
+
+Then('os campos do cartão aparecem', async ({ page }) => {
+  await expect(page.getByTestId('campos-cartao')).toBeVisible();
+});
+
+When('eu escolho pagar com Pix', async ({ page }) => {
+  await page.getByTestId('tipo-pix').check();
+});
+
+When('eu escolho pagar com cartão', async ({ page }) => {
+  await page.getByTestId('tipo-cartao').check();
 });
 
 When('eu pago com o cartão {string}', async ({ page }, numero) => {
@@ -181,7 +265,7 @@ Then('vejo o pedido aguardando pagamento com um código Pix', async ({ page }) =
 });
 
 Then('vejo o erro {string} no campo {string}', async ({ page }, msg, campo) => {
-  await expect(page.locator(`[data-erro="${campo}"]`)).toHaveText(msg);
+  await expect(page.locator(`[data-erro="${campo}"]`).first()).toHaveText(msg);
 });
 
 // ---- carrinho: foto, valores e lixeira (#66, #67) ----
