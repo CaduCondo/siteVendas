@@ -1,0 +1,42 @@
+[
+ {
+  "run": "50992888356",
+  "numero": 17,
+  "sha": "4d5baec04e8a77ae212d40eabf3103c45a1b1a1c",
+  "data": "2026-12-22T06:43:32.353Z",
+  "passou": true,
+  "total": 5,
+  "etapas": {
+   "unitarios": 0,
+   "bdd": 5
+  },
+  "aprovados": 24,
+  "cenarios": 24,
+  "tempos": {
+   "api|Listar produtos traz o menor preço": 67,
+   "api|Coca-Cola Original 2L aparece pelo menor preço entre as lojas": 62,
+   "api|O cliente nunca vê de qual loja veio o preço": 24,
+   "api|Busca sem resultado devolve lista vazia": 21,
+   "api|Kits e combos não entram na comparação": 12,
+   "api|Preço por litro para comparar tamanhos diferentes": 24,
+   "api|Ordenar pelo menor preço por litro": 19,
+   "api|Quando só o pack é mais barato, a API avisa o tamanho do pack": 13,
+   "api|Pepsi Black e Pepsi Cola não são misturadas (#37)": 15,
+   "api|Produto com característica desconhecida fica fora da comparação (#38)": 15,
+   "api|Ordem inválida não quebra a API (#42)": 15,
+   "api|Busca por \"2 litros\" acha os produtos de 2L (#43)": 10,
+   "api|Preço zero vindo de um erro de coleta nunca vence (#41)": 13,
+   "api|Pack de 12 latas compete pelo preço de cada lata (#40)": 3,
+   "web|A página inicial mostra produtos com preço": 342,
+   "web|Buscar por um produto": 352,
+   "web|Busca sem resultado": 581,
+   "web|Adicionar dois itens e ver o total": 471,
+   "web|A página não revela a loja": 182,
+   "web|Preço por litro aparece no produto": 215,
+   "web|Ordenar pelo menor preço por litro": 252,
+   "web|Busca por \"2 litros\" encontra o produto de 2L (#43)": 212,
+   "mobile|Buscar e adicionar um produto na tela do celular": 527,
+   "mobile|Sugestão rápida funciona com toque": 417
+  }
+ }
+]
