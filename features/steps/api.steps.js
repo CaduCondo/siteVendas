@@ -90,3 +90,54 @@ Then('a comparação mostra {string} por {float} em {int} loja', async ({}, nome
   expect(item.preco).toBe(preco);
   expect(item.lojasComparadas).toBe(lojas);
 });
+
+// ---- detalhe, carrinho e pedido ----
+const enderecoOk = { cep: '01310-100', rua: 'Av. Paulista', numero: '1000', cidade: 'São Paulo', uf: 'SP' };
+const clienteOk = { nome: 'Ana Teste', email: 'ana@exemplo.com' };
+
+When('eu consulto o detalhe do produto {string}', async ({ request }, chave) => {
+  resposta = await request.get('/api/produtos/' + encodeURIComponent(chave));
+  corpo = await resposta.json();
+});
+
+Then('o detalhe traz a comparação com as fontes {string} e {string}', async ({}, a, b) => {
+  const rotulos = corpo.comparacao.map((c) => c.rotulo);
+  expect(rotulos).toContain(a);
+  expect(rotulos).toContain(b);
+  const precos = corpo.comparacao.map((c) => c.preco);
+  expect(precos).toEqual([...precos].sort((x, y) => x - y));
+});
+
+Then('o detalhe tem uma imagem padrão', async ({}) => {
+  expect(corpo.imagens.length + (corpo.semImagem ? 1 : 0)).toBeGreaterThan(0);
+});
+
+Then('a resposta é {string}', async ({}, status) => {
+  expect(String(resposta.status())).toBe(status);
+});
+
+When('eu confiro um carrinho com {int} unidades de {string}', async ({ request }, qtd, chave) => {
+  resposta = await request.post('/api/carrinho', { data: { itens: [{ chave, qtd }] } });
+  corpo = await resposta.json();
+});
+
+Then('o subtotal do carrinho é {float}', async ({}, valor) => {
+  expect(corpo.subtotal).toBe(valor);
+});
+
+When('eu faço um pedido de {int} unidade de {string} pagando com o cartão {string}', async ({ request }, qtd, chave, numero) => {
+  resposta = await request.post('/api/pedidos', { data: {
+    itens: [{ chave, qtd }], cliente: clienteOk, endereco: enderecoOk,
+    pagamento: { tipo: 'cartao', numero, validade: '12/30', cvv: '123', titular: 'ANA TESTE' },
+  } });
+  corpo = await resposta.json();
+});
+
+When('eu faço um pedido sem endereço', async ({ request }) => {
+  resposta = await request.post('/api/pedidos', { data: { itens: [{ chave: 'coca-cola|original|2000ml', qtd: 1 }], cliente: clienteOk, endereco: {}, pagamento: { tipo: 'pix' } } });
+  corpo = await resposta.json();
+});
+
+Then('o pedido está {string}', async ({}, status) => {
+  expect(corpo.pedido.status).toBe(status);
+});

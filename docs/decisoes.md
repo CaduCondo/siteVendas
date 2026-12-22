@@ -27,3 +27,12 @@
 
 ## 4. Fora de escopo por enquanto
 Pagamento, compra automática nas lojas, rastreio de entrega e carrinho 3D (ver backlog, fases 2 e 3). Preço condicional (app/cartão/atacado) fica fora até decisão registrada.
+
+## 22/12/2026 · A fase 1 passa a incluir carrinho, checkout e pagamento (simulado)
+- **Mudança de escopo (pedido do CaDu):** a fase 1 deixa de ser só comparador. Agora tem catálogo completo (todo produto de pelo menos 1 mercado), imagens, tela de detalhe com comparação, carrinho e checkout até a confirmação do pagamento.
+- **Comparação na tela do produto: anônima** ("Fonte 1, 2, 3"), sem nome nem link de loja. Mantém a regra nº 1. O nome real só existe no uso interno (`_interno`).
+- **Pagamento: simulador por enquanto.** `src/pagamento.js` tem a interface de um gateway (`cobrar`); cartões de teste aprovado (4242…) e recusado (4000…0002) e Pix de teste. Trocar por Mercado Pago/Pagar.me é criar outro módulo. Nenhum dado de cartão é guardado nem registrado. Provedor real: issue #60.
+- **Pedido sem banco:** o servidor confere preços na hora e devolve o pedido; a tela guarda no navegador. Guardar pedidos de verdade depende da issue #8 (banco).
+- **Frete e prazo são estimativas** (R$ 9,90 por entrega, grátis a partir de R$ 150): o valor real depende das lojas (issue #23).
+- **Imagens passam pelo nosso endereço** (`/api/imagem`) para o cliente não ver o endereço da loja; sem imagem aparece uma imagem padrão.
+- **Compra de verdade nas lojas** (nosso sistema comprando no site de cada mercado) continua sem implementação: precisa de parceria ou API autorizada (issue #23).
