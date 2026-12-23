@@ -24,7 +24,8 @@ Funcionalidade: Do produto ao pedido confirmado
     E eu abro o carrinho
     E eu aumento a quantidade do primeiro item
     Então o total do carrinho é "R$ 21,98 + frete"
-    Quando eu removo o primeiro item
+    Quando eu diminuo a quantidade do primeiro item
+    E eu removo o primeiro item
     Então vejo que o carrinho está vazio
 
   Cenário: Pagamento aprovado até a confirmação
@@ -74,10 +75,12 @@ Funcionalidade: Do produto ao pedido confirmado
     Quando eu abro o carrinho
     Então vejo a foto do primeiro item
     E o valor unitário é "R$ 10,99" e o valor total é "R$ 10,99"
-    E a lixeira fica à esquerda do botão de diminuir
+    E com 1 unidade o botão de diminuir vira lixeira
     Quando eu aumento a quantidade do primeiro item
     Então o valor unitário é "R$ 10,99" e o valor total é "R$ 21,98"
-    Quando eu removo o primeiro item
+    E com mais de 1 unidade aparece o botão de diminuir e não a lixeira
+    Quando eu diminuo a quantidade do primeiro item
+    E eu removo o primeiro item
     Então vejo que o carrinho está vazio
 
   Cenário: Escolher produtos de categorias diferentes, não só Coca-Cola (#65)

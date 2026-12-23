@@ -50,3 +50,11 @@ O branco e verde foi trocado. Escolha: **azul-marinho + laranja de destaque + fu
 | Fundo | `#f3f5f9` com cartões brancos | Fundo neutro e limpo deixa as cores de ação aparecerem e descansa a vista numa lista grande de produtos. |
 
 Todas as combinações de texto têm contraste mínimo 4,5:1 (padrão de acessibilidade AA), conferido por teste (`test/contraste.test.js`). Leituras de apoio sobre cor e conversão: [CXL](https://cxl.com/blog/which-color-converts-the-best/), [Adobe](https://blog.adobe.com/en/publish/2017/03/29/the-impact-of-color-on-conversion-rates), [Shopify](https://www.shopify.com/partners/blog/color-psychology). Dá para testar variações (A/B) quando houver tráfego real.
+
+## 23/12 — Endereços, quantidade, cartão salvo, menu e promoções (#77 a #81)
+- **Endereço** tem nome obrigatório; a linha inteira é clicável e vira o padrão (sem checkbox); editar e excluir. O modal trava a rolagem da página (só uma barra).
+- **Quantidade** é um controle único (− campo digitável +) na tela do produto, no carrinho lateral e no carrinho. Sem o botão de lixeira separado: com 1 unidade o − vira lixeira.
+- **Cartão salvo (simulador):** guardado só no aparelho (localStorage `sv_cartoes`: número, nome, validade). **CVV nunca é guardado.** Escolher um cartão salvo preenche só os campos do cartão. Com o gateway real (#60) isso vira um token do gateway e o número completo deixa de ser guardado.
+- **Celular preenchido pelo navegador:** os campos do cartão ficam num `<form>` próprio (atributo `form`) com `autocomplete` de cartão (`cc-*`), para o autopreenchimento do cartão não tocar nos dados do cliente.
+- **Menu hambúrguer** com 8 seções (`src/categorias.js`, classificação por palavras do nome). Seção sem produto mostra "em breve". Os botões de sugestão abaixo da busca saíram.
+- **Promoções** (`src/promocoes.js`): produto com 2+ fontes em que o menor preço está pelo menos 8% abaixo do maior; os 6 maiores descontos viram banners na home. Nunca mostra a loja.
