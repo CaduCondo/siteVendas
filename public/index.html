@@ -84,11 +84,54 @@
   .selo-padrao { color: var(--verde); }
   h3.sec2 { font-size: 15px; margin: 16px 0 6px; }
   h2.sec { font-size: 18px; margin: 0 0 10px; }
+  .qtd-campo { width: 60px !important; text-align: center; padding: 6px !important; font-size: 15px !important; -moz-appearance: textfield; }
+  .qtd-campo::-webkit-outer-spin-button, .qtd-campo::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .qtd button.lixeira { width: 32px; border: 1px solid #ccd !important; background: #fff !important; }
+  .qtd-produto { display: flex; align-items: center; gap: 10px; margin: 12px 0 8px; }
+  aside li { flex-direction: column; }
+  aside li .li-topo { display: flex; justify-content: space-between; gap: 8px; }
+  aside li .qtd { margin-top: 4px; }
+  .hamb { background: transparent; border: 1px solid #ffffff55; color: #fff; font-size: 22px; line-height: 1; padding: 6px 10px; border-radius: 8px; cursor: pointer; }
+  .topo-esq { display: flex; align-items: center; gap: 12px; }
+  .menu-fundo { position: fixed; inset: 0; background: #0006; z-index: 20; }
+  .menu { position: fixed; top: 0; bottom: 0; left: 0; width: min(300px, 86vw); background: #fff; z-index: 21; padding: 16px; overflow-y: auto; box-shadow: 4px 0 18px #0004; }
+  .menu h2 { font-size: 16px; margin: 0 0 8px; color: var(--azul); }
+  .menu a { display: flex; justify-content: space-between; padding: 12px 8px; border-bottom: 1px solid #eee; color: var(--texto); text-decoration: none; font-size: 15px; }
+  .menu a:hover, .menu a:focus-visible { background: var(--fundo); }
+  .menu a small { color: var(--cinza); }
+  .promos { margin-bottom: 14px; }
+  .promos h2 { font-size: 18px; margin: 0 0 8px; color: var(--azul); }
+  .faixa-promos { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+  .banner { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 14px; border-radius: 12px; color: #fff; text-decoration: none; background: linear-gradient(135deg, var(--azul), var(--azul-2)); }
+  .banner:hover { filter: brightness(1.1); }
+  .banner .selo-desc { position: absolute; top: 10px; right: 10px; background: var(--laranja); border-radius: 99px; padding: 3px 9px; font-size: 13px; font-weight: 700; }
+  .banner .b-nome { font-size: 14px; padding-right: 54px; min-height: 38px; }
+  .banner .b-preco { font-size: 24px; font-weight: 800; }
+  .banner s { opacity: .75; font-size: 13px; }
+  .titulo-secao { display: flex; justify-content: space-between; align-items: baseline; margin: 4px 0 8px; }
+  .titulo-secao h2 { margin: 0; font-size: 18px; color: var(--azul); }
+  .sobreposicao { align-items: center; overflow: hidden; }
+  .janela { max-height: calc(100vh - 24px); overflow-y: auto; margin-bottom: 0; }
+  .endereco-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px; border: 1px solid #dde; border-radius: 10px; margin-bottom: 8px; cursor: pointer; background: #fff; }
+  .endereco-item:hover { background: var(--fundo); }
+  .endereco-item.padrao { background: #e3ebfb; border-color: var(--azul-2); }
+  .endereco-item .acoes { display: flex; gap: 8px; flex: none; }
+  .endereco-item .acoes .botao { padding: 6px 12px; font-size: 14px; }
+  .endereco-nome { font-weight: 700; display: block; }
+  .cartoes-salvos { margin-bottom: 10px; }
+  .cartao-salvo { display: flex; align-items: center; gap: 10px; padding: 10px; border: 1px solid #dde; border-radius: 8px; margin-bottom: 6px; cursor: pointer; }
+  .cartao-salvo.ativo { background: #e3ebfb; border-color: var(--azul-2); }
+  .cartao-salvo input { width: auto; }
+  .guardar { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 14px; }
+  .guardar input { width: auto; }
 </style>
 </head>
 <body>
 <header>
-  <a class="marca" href="#/"><h1>siteVendas · sempre o menor preço</h1></a>
+  <span class="topo-esq">
+    <button class="hamb" id="abrir-menu" type="button" aria-label="Abrir menu de seções" aria-expanded="false" data-testid="menu-hamburguer">☰</button>
+    <a class="marca" href="#/"><h1>siteVendas · sempre o menor preço</h1></a>
+  </span>
   <span class="nav">
     <span class="selo">Demonstração · preços de amostra · pagamento simulado</span>
     <a class="botao" href="#/carrinho" data-testid="carrinho-link">Carrinho (<span id="qtd-carrinho">0</span>)</a>
@@ -148,21 +191,68 @@
   const infoMedida = (i) => (i.precoPorLitro != null ? `${fmt(i.precoPorLitro)} / litro` : i.precoPorQuilo != null ? `${fmt(i.precoPorQuilo)} / kg` : '');
   const imagem = (i, n = 0, extra = {}) => h('img', { class: 'img', alt: i.nome, src: i.imagens?.[n] || '/api/imagem?c=sem', 'data-testid': 'imagem-produto', ...extra });
 
+  // Controle de quantidade: − campo digitável +. Com lixeira=true, quando a quantidade é 1 o − vira uma lixeira.
+  function controleQtd(valor, { aoMudar, lixeira = false }) {
+    const campo = h('input', { type: 'number', class: 'qtd-campo', min: '1', max: '99', step: '1', value: String(valor), inputmode: 'numeric', 'aria-label': 'Quantidade', 'data-testid': 'quantidade' });
+    const ler = () => Math.max(1, Math.min(99, parseInt(campo.value, 10) || 1));
+    const menos = lixeira && valor <= 1
+      ? h('button', { type: 'button', class: 'lixeira', 'aria-label': 'Remover item do carrinho', title: 'Remover item', 'data-testid': 'remover', onclick: () => aoMudar(0) }, '🗑️')
+      : h('button', { type: 'button', 'aria-label': 'Diminuir', 'data-testid': 'menos', onclick: () => { campo.value = Math.max(1, ler() - 1); aoMudar(ler()); } }, '−');
+    const mais = h('button', { type: 'button', 'aria-label': 'Aumentar', 'data-testid': 'mais', onclick: () => { campo.value = Math.min(99, ler() + 1); aoMudar(ler()); } }, '+');
+    campo.addEventListener('change', () => { campo.value = ler(); aoMudar(ler()); });
+    const el = h('span', { class: 'qtd col-qtd' }, menos, campo, mais);
+    el.valor = ler;
+    return el;
+  }
+
+  // ---------- menu hambúrguer (seções do mercado) ----------
+  let secoes = [];
+  const menuEl = h('nav', { class: 'menu', hidden: true, id: 'menu', 'aria-label': 'Seções do mercado', 'data-testid': 'menu-secoes' });
+  const menuFundo = h('div', { class: 'menu-fundo', hidden: true });
+  document.body.append(menuFundo, menuEl);
+  function menu(abrir) {
+    menuEl.hidden = menuFundo.hidden = !abrir;
+    $('abrir-menu').setAttribute('aria-expanded', String(abrir));
+    if (abrir) menuEl.querySelector('a')?.focus();
+  }
+  $('abrir-menu').addEventListener('click', () => menu(menuEl.hidden));
+  menuFundo.addEventListener('click', () => menu(false));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') menu(false); });
+  async function carregarSecoes() {
+    try { secoes = await (await fetch('/api/secoes')).json(); } catch { secoes = []; }
+    menuEl.replaceChildren(h('h2', {}, 'Seções do mercado'),
+      h('a', { href: '#/', 'data-testid': 'secao-todas', onclick: () => menu(false) }, 'Todos os produtos'),
+      ...secoes.map((x) => h('a', { href: '#/secao/' + x.id, 'data-testid': 'secao-' + x.id, onclick: () => menu(false) }, x.nome, h('small', {}, x.produtos ? `${x.produtos}` : 'em breve'))));
+  }
+  const prontoMenu = carregarSecoes();
+
   // ---------- telas ----------
   let t;
-  async function telaInicio() {
+  async function telaInicio(secao = '') {
+    await prontoMenu;
     const busca = h('input', { id: 'busca', 'data-testid': 'busca', placeholder: 'Busque um produto (ex.: arroz, coca zero 2l)', autofocus: true });
     const ordem = h('select', { id: 'ordem', 'data-testid': 'ordem' },
       h('option', { value: 'nome' }, 'Nome'), h('option', { value: 'preco' }, 'Menor preço'), h('option', { value: 'preco-medida' }, 'Menor preço por litro/kg'));
     const lista = h('div', { class: 'grade', 'data-testid': 'resultados' });
-    const chips = [['Coca-Cola 2L', 'coca 2l'], ['Zero açúcar', 'zero'], ['2,5L', '2,5l'], ['Pepsi', 'pepsi'], ['Arroz', 'arroz'], ['Feijão', 'feijao']]
-      .map(([rot, q]) => h('button', { class: 'chip', onclick: () => { busca.value = q; carregar(); } }, rot));
+    const promos = h('section', { class: 'promos', 'data-testid': 'promocoes', hidden: true });
+    const secaoAtual = secoes.find((x) => x.id === secao);
+    const tituloSecao = secao ? h('div', { class: 'titulo-secao' }, h('h2', { 'data-testid': 'titulo-secao' }, secaoAtual ? secaoAtual.nome : 'Seção'), h('a', { href: '#/' }, 'Ver todos os produtos')) : null;
+    async function carregarPromos() {
+      if (secao) return;
+      try {
+        const ps = await (await fetch('/api/promocoes')).json();
+        if (!ps.length) return;
+        promos.replaceChildren(h('h2', {}, 'Ofertas: preço bem abaixo dos outros'), h('div', { class: 'faixa-promos' }, ps.map((p) => h('a', { class: 'banner', href: '#/produto/' + encodeURIComponent(p.chave), 'data-testid': 'banner-promocao' },
+          h('span', { class: 'selo-desc' }, `-${p.descontoPct}%`), h('span', { class: 'b-nome' }, p.nome), h('span', { class: 'b-preco' }, fmt(p.preco)), h('s', {}, `até ${fmt(p.precoCheio)} em outras fontes`)))));
+        promos.hidden = !!busca.value.trim();
+      } catch { /* sem promoções: segue sem banner */ }
+    }
     const itens = h('ul', { id: 'itens' });
     const vazia = h('p', { class: 'vazio', id: 'lista-vazia' }, 'Seu carrinho está vazio.');
     const total = h('span', { id: 'total', 'data-testid': 'total' });
 
     async function carregar() {
-      const r = await fetch('/api/produtos?q=' + encodeURIComponent(busca.value) + '&ordem=' + ordem.value);
+      const r = await fetch('/api/produtos?q=' + encodeURIComponent(busca.value) + '&ordem=' + ordem.value + (secao ? '&secao=' + encodeURIComponent(secao) : ''));
       const produtos = await r.json();
       lista.replaceChildren(...produtos.map((i) => h('article', { class: 'card', 'data-testid': 'produto' },
         h('a', { href: '#/produto/' + encodeURIComponent(i.chave), 'data-testid': 'abrir-produto' }, imagem(i)),
@@ -171,23 +261,27 @@
         h('div', { class: 'medida', 'data-testid': 'preco-medida' }, infoMedida(i)),
         h('div', { class: 'info' }, `Comparado em ${i.lojasComparadas} fonte(s)`, i.economia > 0 ? h('span', { class: 'economia' }, ` · economia de até ${fmt(i.economia)}`) : null, (i.quantidadeMinima > 1 ? ` · vendido em pack com ${i.quantidadeMinima} (${fmt(i.precoDoPack)})` : null)),
         h('button', { class: 'add', 'data-testid': 'adicionar', onclick: () => { carrinho.adicionar(i); desenhar(); } }, 'Adicionar ao carrinho'))));
-      if (!produtos.length) lista.append(h('p', { class: 'vazio', 'data-testid': 'sem-resultado' }, 'Nenhum produto encontrado.'));
+      if (!produtos.length) lista.append(h('p', { class: 'vazio', 'data-testid': 'sem-resultado' }, secao && !busca.value.trim() ? 'Ainda não temos produtos nesta seção. Em breve!' : 'Nenhum produto encontrado.'));
+      promos.hidden = !!busca.value.trim() || !promos.firstChild;
     }
     function desenhar() {
-      itens.replaceChildren(...carrinho.itens.map((i) => h('li', { 'data-testid': 'item-da-lista' }, h('span', {}, `${i.qtd}× ${i.nome}`), h('span', {}, fmt(i.preco * i.qtd)))));
+      itens.replaceChildren(...carrinho.itens.map((i) => h('li', { 'data-testid': 'item-da-lista' },
+        h('div', { class: 'li-topo' }, h('span', {}, i.nome), h('span', {}, fmt(i.preco * i.qtd))),
+        controleQtd(i.qtd, { lixeira: true, aoMudar: (q) => { carrinho.mudar(i.chave, q); desenhar(); } }))));
       vazia.hidden = carrinho.itens.length > 0;
       total.textContent = fmt(carrinho.total());
     }
     busca.addEventListener('input', () => { clearTimeout(t); t = setTimeout(carregar, 150); });
     ordem.addEventListener('change', carregar);
     app.replaceChildren(h('main', {},
-      h('section', {}, busca, h('div', { class: 'chips', 'aria-label': 'Sugestões' }, chips), h('label', { class: 'ordem' }, 'Ordenar por', ordem), lista),
+      h('section', {}, busca, promos, tituloSecao, h('label', { class: 'ordem' }, 'Ordenar por', ordem), lista),
       h('aside', { 'data-testid': 'minha-lista' }, h('h2', {}, 'Meu carrinho'), itens, vazia,
         h('div', { class: 'total' }, h('span', {}, 'Total dos itens'), total),
         h('a', { class: 'botao', href: '#/carrinho', style: 'margin-top:10px;display:block;text-align:center' }, 'Ver carrinho e finalizar'),
         h('p', { class: 'aviso' }, 'Cada fonte entrega, cobra frete e emite a própria nota. Mostramos o menor preço encontrado.'))));
     desenhar();
     carregar();
+    carregarPromos();
   }
 
   async function telaProduto(chave) {
@@ -198,6 +292,7 @@
     const principal = imagem(p, 0, { 'data-testid': 'imagem-principal' });
     const miniaturas = (p.imagens || []).length > 1 ? h('div', { class: 'galeria', 'data-testid': 'galeria' }, p.imagens.map((u, n) =>
       h('img', { src: u, alt: `${p.nome} (${n + 1})`, class: n === 0 ? 'ativa' : '', onclick: (e) => { principal.src = u; miniaturas.querySelectorAll('img').forEach((m) => m.classList.remove('ativa')); e.target.classList.add('ativa'); } }))) : null;
+    const qtdProduto = controleQtd(1, { aoMudar: () => {} });
     app.replaceChildren(h('div', { class: 'pagina' }, h('p', {}, h('a', { href: '#/' }, '← Voltar aos produtos')),
       h('div', { class: 'painel detalhe' },
         h('div', {}, principal, miniaturas, p.semImagem ? h('p', { class: 'aviso', 'data-testid': 'sem-imagem' }, 'Imagem ilustrativa: ainda não temos foto deste produto.') : null),
@@ -212,7 +307,8 @@
             h('tr', {}, h('th', {}, 'Fontes comparadas'), h('td', {}, String(p.lojasComparadas))),
             h('tr', {}, h('th', {}, 'Economia'), h('td', {}, p.economia > 0 ? `até ${fmt(p.economia)}` : '—')))),
           p.descricao ? h('p', { 'data-testid': 'descricao' }, p.descricao) : null,
-          h('button', { class: 'botao', 'data-testid': 'adicionar-detalhe', onclick: () => { carrinho.adicionar(p); location.hash = '#/carrinho'; } }, 'Adicionar ao carrinho'))),
+          h('div', { class: 'qtd-produto' }, h('span', {}, 'Quantidade'), qtdProduto),
+          h('button', { class: 'botao', 'data-testid': 'adicionar-detalhe', onclick: () => { carrinho.adicionar(p, qtdProduto.valor() * (p.quantidadeMinima || 1)); location.hash = '#/carrinho'; } }, 'Adicionar ao carrinho'))),
       h('div', { class: 'painel', 'data-testid': 'comparacao' }, h('h2', { class: 'sec' }, 'Comparação de preços'),
         h('p', { class: 'aviso' }, 'Preço de uma unidade em cada fonte pesquisada. Você sempre leva o menor.'),
         h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Fonte'), h('th', { class: 'num' }, 'Preço'), h('th', { class: 'num' }, 'Diferença'))),
@@ -234,11 +330,7 @@
         h('div', { class: 'linha cab-carrinho' }, h('span', { class: 'col-prod' }, 'Produto'), h('span', { class: 'col-qtd' }, 'Quantidade'), h('span', { class: 'col-val' }, 'Valor unitário'), h('span', { class: 'col-val' }, 'Valor total')),
         carrinho.itens.map((i) => h('div', { class: 'linha linha-carrinho', 'data-testid': 'linha-carrinho' },
           h('span', { class: 'col-prod' }, h('img', { class: 'mini', alt: i.nome, src: i.imagem || '/api/imagem?c=sem', 'data-testid': 'foto-carrinho' }), h('a', { href: '#/produto/' + encodeURIComponent(i.chave) }, i.nome)),
-          h('span', { class: 'qtd col-qtd' },
-            h('button', { class: 'lixeira', 'aria-label': 'Remover item do carrinho', title: 'Remover item', 'data-testid': 'remover', onclick: () => { carrinho.remover(i.chave); redesenhar(); } }, '🗑️'),
-            h('button', { 'aria-label': 'Diminuir', 'data-testid': 'menos', onclick: () => { carrinho.mudar(i.chave, i.qtd - (i.minimo || 1) < 1 ? 0 : i.qtd - 1); redesenhar(); } }, '−'),
-            h('span', { 'data-testid': 'quantidade' }, String(i.qtd)),
-            h('button', { 'aria-label': 'Aumentar', 'data-testid': 'mais', onclick: () => { carrinho.mudar(i.chave, i.qtd + 1); redesenhar(); } }, '+')),
+          controleQtd(i.qtd, { lixeira: true, aoMudar: (q) => { carrinho.mudar(i.chave, q); redesenhar(); } }),
           h('span', { class: 'col-val', 'data-testid': 'valor-unitario' }, fmt(i.preco)),
           h('strong', { class: 'col-val', 'data-testid': 'subtotal-item' }, fmt(i.preco * i.qtd)))),
         h('p', {}, h('a', { class: 'botao sec', href: '#/', 'data-testid': 'continuar-comprando' }, '+ Continuar comprando'))));
@@ -260,8 +352,16 @@
     padrao() { return this.lista.find((e) => e.padrao) || null; },
     incluir(e) { this.lista.push({ ...e, id: Date.now() + '' + Math.floor(Math.random() * 1000), padrao: this.lista.length === 0 }); this.salvar(); },
     definirPadrao(id) { this.lista.forEach((e) => (e.padrao = e.id === id)); this.salvar(); },
+    editar(id, dados) { const e = this.lista.find((x) => x.id === id); if (e) Object.assign(e, dados); this.salvar(); },
     excluir(id) { const era = this.padrao()?.id === id; this.lista = this.lista.filter((e) => e.id !== id); if (era && this.lista[0]) this.lista[0].padrao = true; this.salvar(); },
   };
+  // Cartões salvos (SIMULADOR). Ficam só neste aparelho; o CVV nunca é guardado. Com o gateway real (#60) isso vira um token.
+  const cartoes = { lista: lerJsonLocal('sv_cartoes', []),
+    salvar() { localStorage.setItem('sv_cartoes', JSON.stringify(this.lista)); },
+    guardar(c) { const n = soDigitos(c.numero); if (this.lista.some((x) => soDigitos(x.numero) === n)) return; this.lista.push({ id: Date.now() + '', numero: c.numero, titular: c.titular, validade: c.validade, final: n.slice(-4) }); this.salvar(); },
+    excluir(id) { this.lista = this.lista.filter((x) => x.id !== id); this.salvar(); },
+  };
+  const nomeEnd = (e) => e.nome || 'Endereço';
   const textoEndereco = (e) => `${e.rua}, ${e.numero}${e.complemento ? ' ' + e.complemento : ''} · ${e.bairro} · ${e.cidade}/${e.uf} · CEP ${e.cep} · ${e.pais || 'Brasil'}`;
 
   // Cria um campo com máscara, validação ao sair do campo e mensagem vermelha pequena abaixo.
@@ -296,32 +396,51 @@
       } catch { aviso.textContent = 'Não foi possível buscar o CEP agora. Preencha os campos abaixo.'; }
     });
     const form = h('form', { novalidate: true, 'data-testid': 'form-endereco' },
+      h('div', { class: 'campos' }, f('nomeEndereco', 'Nome do endereço (ex.: Casa, Trabalho)', { validar: (v) => erroObrigatorio(v, 'Dê um nome ao endereço.'), maxlength: 30, placeholder: 'Casa' })),
       h('div', { class: 'campos' }, campoCep),
       h('div', { class: 'campos' }, f('rua', 'Rua', { validar: (v) => erroObrigatorio(v, 'Informe a rua.') }), f('numeroCasa', 'Número', { validar: (v) => erroObrigatorio(v, 'Informe o número.') }), f('complemento', 'Complemento')),
       h('div', { class: 'campos' }, f('bairro', 'Bairro', { validar: (v) => erroObrigatorio(v, 'Informe o bairro.') }), f('cidade', 'Cidade', { validar: (v) => erroObrigatorio(v, 'Informe a cidade.') }), f('uf', 'Estado', { validar: erroUf, maxlength: 2, placeholder: 'SP' }), f('pais', 'País', { value: 'Brasil' })),
-      aviso, h('button', { class: 'botao', type: 'submit', 'data-testid': 'salvar-endereco' }, 'Salvar endereço'));
+      aviso, h('button', { class: 'botao', type: 'submit', 'data-testid': 'salvar-endereco' }, 'Salvar endereço'), ' ',
+      h('button', { class: 'botao sec', type: 'button', hidden: true, 'data-testid': 'cancelar-edicao', onclick: () => sairEdicao() }, 'Cancelar edição'));
+    let editandoId = null;
+    const botaoSalvar = () => form.querySelector('[data-testid=salvar-endereco]');
+    const botaoCancelar = () => form.querySelector('[data-testid=cancelar-edicao]');
+    function sairEdicao() { editandoId = null; form.reset(); reg.pais.input.value = 'Brasil'; botaoSalvar().textContent = 'Salvar endereço'; botaoCancelar().hidden = true; for (const k of Object.keys(reg)) { reg[k].erro.textContent = ''; reg[k].input.classList.remove('invalido'); } }
+    function editar(e) {
+      editandoId = e.id;
+      reg.nomeEndereco.input.value = e.nome || ''; reg.cep.input.value = e.cep; reg.rua.input.value = e.rua; reg.numeroCasa.input.value = e.numero; reg.complemento.input.value = e.complemento || '';
+      reg.bairro.input.value = e.bairro; reg.cidade.input.value = e.cidade; reg.uf.input.value = e.uf; reg.pais.input.value = e.pais || 'Brasil';
+      botaoSalvar().textContent = 'Salvar alterações'; botaoCancelar().hidden = false; reg.nomeEndereco.input.focus();
+    }
     reg.pais.input.value = 'Brasil';
     form.addEventListener('submit', (ev) => {
       ev.preventDefault();
-      if (validarCampos(reg, ['cep', 'rua', 'numeroCasa', 'bairro', 'cidade', 'uf']).length) return;
+      if (validarCampos(reg, ['nomeEndereco', 'cep', 'rua', 'numeroCasa', 'bairro', 'cidade', 'uf']).length) return;
       const v = (n) => reg[n].input.value.trim();
-      enderecos.incluir({ cep: v('cep'), rua: v('rua'), numero: v('numeroCasa'), complemento: v('complemento'), bairro: v('bairro'), cidade: v('cidade'), uf: v('uf').toUpperCase(), pais: v('pais') || 'Brasil' });
-      form.reset(); reg.pais.input.value = 'Brasil';
+      const dados = { nome: v('nomeEndereco'), cep: v('cep'), rua: v('rua'), numero: v('numeroCasa'), complemento: v('complemento'), bairro: v('bairro'), cidade: v('cidade'), uf: v('uf').toUpperCase(), pais: v('pais') || 'Brasil' };
+      if (editandoId) enderecos.editar(editandoId, dados); else enderecos.incluir(dados);
+      sairEdicao();
       desenharLista();
     });
     function desenharLista() {
       lista.replaceChildren(...[h('h3', { class: 'sec2' }, 'Endereços incluídos'),
         enderecos.lista.length ? null : h('p', { class: 'vazio', 'data-testid': 'sem-enderecos' }, 'Nenhum endereço incluído ainda.'),
-        ...enderecos.lista.map((e) => h('label', { class: 'linha endereco-item', 'data-testid': 'endereco-item' },
-          h('span', {}, h('input', { type: 'checkbox', checked: e.padrao, 'data-testid': 'endereco-padrao-check', 'aria-label': 'Endereço padrão', onchange: () => { enderecos.definirPadrao(e.id); desenharLista(); } }), ' ', textoEndereco(e), e.padrao ? h('strong', { class: 'selo-padrao' }, ' · padrão') : null),
-          h('button', { type: 'button', class: 'botao sec', 'data-testid': 'excluir-endereco', onclick: (ev) => { ev.preventDefault(); enderecos.excluir(e.id); desenharLista(); } }, 'Excluir')))].filter(Boolean));
+        ...enderecos.lista.map((e) => {
+          const escolher = () => { enderecos.definirPadrao(e.id); desenharLista(); };
+          return h('div', { class: 'endereco-item' + (e.padrao ? ' padrao' : ''), role: 'button', tabindex: '0', 'aria-pressed': String(!!e.padrao), 'data-testid': 'endereco-item', 'data-padrao': String(!!e.padrao), onclick: escolher, onkeydown: (ev) => { if (ev.target === ev.currentTarget && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); escolher(); } } },
+            h('span', {}, h('span', { class: 'endereco-nome', 'data-testid': 'endereco-nome' }, nomeEnd(e), e.padrao ? h('span', { class: 'selo-padrao' }, ' · padrão') : null), textoEndereco(e)),
+            h('span', { class: 'acoes' },
+              h('button', { type: 'button', class: 'botao sec', 'data-testid': 'editar-endereco', onclick: (ev) => { ev.stopPropagation(); editar(e); } }, 'Editar'),
+              h('button', { type: 'button', class: 'botao sec', 'data-testid': 'excluir-endereco', onclick: (ev) => { ev.stopPropagation(); if (editandoId === e.id) sairEdicao(); enderecos.excluir(e.id); desenharLista(); } }, 'Excluir')));
+        })].filter(Boolean));
     }
     desenharLista();
     const fundo = h('div', { class: 'sobreposicao', role: 'dialog', 'aria-label': 'Endereços de entrega', 'data-testid': 'telinha-enderecos' },
       h('div', { class: 'painel janela' }, h('h2', { class: 'sec' }, 'Cadastro de endereço de entrega'), form, lista,
-        h('p', {}, h('button', { class: 'botao sec', type: 'button', 'data-testid': 'fechar-enderecos', onclick: () => { fundo.remove(); aoFechar(); } }, 'Fechar'))));
+        h('p', {}, h('button', { class: 'botao sec', type: 'button', 'data-testid': 'fechar-enderecos', onclick: () => { fundo.remove(); document.body.style.overflow = ''; aoFechar(); } }, 'Fechar'))));
     document.body.append(fundo);
-    reg.cep.input.focus();
+    document.body.style.overflow = 'hidden'; // só o modal rola (evita 2 barras de rolagem)
+    reg.nomeEndereco.input.focus();
   }
 
   async function telaCheckout() {
@@ -346,7 +465,7 @@
     const erroEndereco = h('div', { class: 'erro', 'data-erro': 'endereco', role: 'alert' });
     const desenharEndereco = () => {
       const e = enderecos.padrao();
-      resumoEndereco.replaceChildren(e ? h('p', {}, h('strong', {}, 'Entregar em: '), textoEndereco(e)) : h('p', { class: 'vazio' }, 'Nenhum endereço de entrega incluído.'));
+      resumoEndereco.replaceChildren(e ? h('p', {}, h('strong', {}, 'Entregar em: '), h('strong', { 'data-testid': 'endereco-padrao-nome' }, nomeEnd(e) + ' — '), textoEndereco(e)) : h('p', { class: 'vazio' }, 'Nenhum endereço de entrega incluído.'));
       if (e) erroEndereco.textContent = '';
     };
     desenharEndereco();
@@ -354,19 +473,42 @@
       h('button', { class: 'botao sec', type: 'button', 'data-testid': 'incluir-endereco', onclick: () => abrirEnderecos(desenharEndereco) }, 'INCLUIR ENDEREÇO DE ENTREGA'));
 
     const cartaoBox = h('div', { class: 'campos', 'data-testid': 'campos-cartao' },
-      f('numero', 'Número do cartão', { mascara: mascaraCartao, validar: erroCartao, inputmode: 'numeric', placeholder: '0000 0000 0000 0000', maxlength: 19 }),
-      f('titular', 'Nome impresso no cartão', { validar: (v) => erroObrigatorio(v, 'Informe o nome impresso no cartão.') }),
-      f('validade', 'Validade', { mascara: mascaraValidade, validar: (v) => erroValidade(v), inputmode: 'numeric', placeholder: 'MM/AA', maxlength: 5 }),
-      f('cvv', 'CVV', { mascara: (v) => soDigitos(v).slice(0, 3), validar: erroCvv, inputmode: 'numeric', placeholder: '000', maxlength: 3 }));
+      f('numero', 'Número do cartão', { form: 'form-cartao', autocomplete: 'cc-number', mascara: mascaraCartao, validar: erroCartao, inputmode: 'numeric', placeholder: '0000 0000 0000 0000', maxlength: 19 }),
+      f('titular', 'Nome impresso no cartão', { form: 'form-cartao', autocomplete: 'cc-name', validar: (v) => erroObrigatorio(v, 'Informe o nome impresso no cartão.') }),
+      f('validade', 'Validade', { form: 'form-cartao', autocomplete: 'cc-exp', mascara: mascaraValidade, validar: (v) => erroValidade(v), inputmode: 'numeric', placeholder: 'MM/AA', maxlength: 5 }),
+      f('cvv', 'CVV', { form: 'form-cartao', autocomplete: 'cc-csc', mascara: (v) => soDigitos(v).slice(0, 3), validar: erroCvv, inputmode: 'numeric', placeholder: '000', maxlength: 3 }));
+    // Os campos do cartão ficam num formulário próprio (atributo form): o autopreenchimento do navegador não mistura cartão com o celular do cliente.
+    const formCartao = h('form', { id: 'form-cartao', novalidate: true, onsubmit: (ev) => { ev.preventDefault(); form.requestSubmit(); } });
+    // Cartões salvos: escolher um preenche só número, nome e validade do cartão (nunca dados do cliente nem CVV).
+    const guardarCheck = h('input', { type: 'checkbox', 'data-testid': 'guardar-cartao', id: 'guardar-cartao' });
+    const guardarBox = h('label', { class: 'guardar', for: 'guardar-cartao' }, guardarCheck, 'Guardar os dados deste cartão para as próximas compras? (o CVV nunca é guardado)');
+    const salvosBox = h('div', { class: 'cartoes-salvos', 'data-testid': 'cartoes-salvos' });
+    let cartaoEscolhido = null;
+    function usarCartao(c) {
+      cartaoEscolhido = c;
+      reg.numero.input.value = c ? c.numero : ''; reg.titular.input.value = c ? c.titular : ''; reg.validade.input.value = c ? c.validade : ''; reg.cvv.input.value = '';
+      for (const n of ['numero', 'titular', 'validade', 'cvv']) { reg[n].erro.textContent = ''; reg[n].input.classList.remove('invalido'); }
+      guardarBox.hidden = !!c; guardarCheck.checked = false;
+      desenharSalvos(); (c ? reg.cvv : reg.numero).input.focus();
+    }
+    function desenharSalvos() {
+      salvosBox.hidden = !cartoes.lista.length;
+      salvosBox.replaceChildren(...(cartoes.lista.length ? [h('strong', {}, 'Seus cartões salvos'),
+        ...cartoes.lista.map((c) => h('label', { class: 'cartao-salvo' + (cartaoEscolhido?.id === c.id ? ' ativo' : ''), 'data-testid': 'cartao-salvo' },
+          h('input', { type: 'radio', name: 'cartao-salvo', checked: cartaoEscolhido?.id === c.id, onchange: () => usarCartao(c) }), h('span', { style: 'flex:1' }, `Cartão final ${c.final} · ${c.titular} · ${c.validade}`),
+          h('button', { type: 'button', class: 'botao sec', style: 'padding:4px 10px;font-size:13px', 'data-testid': 'excluir-cartao', onclick: (ev) => { ev.preventDefault(); if (cartaoEscolhido?.id === c.id) usarCartao(null); cartoes.excluir(c.id); desenharSalvos(); } }, 'Excluir'))),
+        h('label', { class: 'cartao-salvo' + (!cartaoEscolhido ? ' ativo' : '') }, h('input', { type: 'radio', name: 'cartao-salvo', checked: !cartaoEscolhido, 'data-testid': 'outro-cartao', onchange: () => usarCartao(null) }), 'Usar outro cartão')] : []));
+    }
+    desenharSalvos();
     const pixBox = h('div', { id: 'pix-box', 'data-testid': 'aviso-pix', hidden: true }, h('p', { class: 'aviso' }, 'Você recebe um código Pix de teste depois de confirmar.'));
     const caixaMsg = h('div', { 'data-testid': 'mensagem-pagamento' });
     const botao = h('button', { class: 'botao', type: 'submit', 'data-testid': 'pagar' }, `Confirmar e pagar ${fmt(c.total)}`);
-    const trocar = () => { const pix = form.elements.tipo.value === 'pix'; cartaoBox.hidden = pix; pixBox.hidden = !pix; };
+    const trocar = () => { const pix = form.elements.tipo.value === 'pix'; cartaoBox.hidden = pix; salvosBox.hidden = pix || !cartoes.lista.length; guardarBox.hidden = pix || !!cartaoEscolhido; pixBox.hidden = !pix; };
     form.append(cadastro, blocoEndereco,
       h('div', { class: 'painel' }, h('h2', { class: 'sec' }, 'Pagamento'),
         h('div', { class: 'pagamentos' }, h('label', {}, h('input', { type: 'radio', name: 'tipo', value: 'cartao', checked: true, 'data-testid': 'tipo-cartao', onchange: trocar }), ' Cartão'), h('label', {}, h('input', { type: 'radio', name: 'tipo', value: 'pix', 'data-testid': 'tipo-pix', onchange: trocar }), ' Pix')),
-        cartaoBox, pixBox,
-        h('p', { class: 'aviso' }, 'Pagamento SIMULADO. Cartão aprovado: 4242 4242 4242 4242 · Cartão recusado: 4000 0000 0000 0002 · qualquer validade futura e CVV de 3 números. Nenhum dado de cartão é guardado.')),
+        formCartao, salvosBox, cartaoBox, guardarBox, pixBox,
+        h('p', { class: 'aviso' }, 'Pagamento SIMULADO. Cartão aprovado: 4242 4242 4242 4242 · Cartão recusado: 4000 0000 0000 0002 · qualquer validade futura e CVV de 3 números. O CVV nunca é guardado.')),
       h('div', { class: 'painel', 'data-testid': 'resumo-checkout' }, h('h2', { class: 'sec' }, 'Resumo'),
         c.entregas.map((e) => h('div', { class: 'linha', 'data-testid': 'entrega' }, h('span', {}, h('strong', {}, e.rotulo), ` · ${e.itens.map((x) => `${x.qtd}× ${x.nome}`).join(', ')}`), h('span', {}, `${fmt(e.subtotal)} + frete ${e.frete ? fmt(e.frete) : 'grátis'}`))),
         h('div', { class: 'linha' }, h('strong', {}, 'Total'), h('strong', { 'data-testid': 'total-checkout' }, fmt(c.total))), caixaMsg, botao));
@@ -389,6 +531,7 @@
       botao.disabled = false;
       if (r.status === 201) {
         localStorage.setItem('sv_cliente', JSON.stringify({ nome: v('nome'), cpf: v('cpf'), email: v('email'), celular: v('celular') }));
+        if (tipo === 'cartao' && guardarCheck.checked && !cartaoEscolhido) cartoes.guardar({ numero: v('numero'), titular: v('titular'), validade: v('validade') });
         localStorage.setItem('sv_pedido_' + d.pedido.numero, JSON.stringify(d.pedido));
         carrinho.limpar();
         location.hash = '#/pedido/' + d.pedido.numero;
@@ -430,6 +573,7 @@
     if (location.pathname.startsWith('/produto/') && !location.hash) { location.replace('/#/produto/' + location.pathname.slice('/produto/'.length)); return; }
     const [, tela, arg] = (location.hash.replace(/^#/, '') || '/').split('/');
     const x = arg ? decodeURIComponent(location.hash.replace(/^#\/[^/]+\//, '')) : '';
+    if (tela === 'secao') return telaInicio(x);
     if (tela === 'produto') return telaProduto(x);
     if (tela === 'carrinho') return telaCarrinho();
     if (tela === 'checkout') return telaCheckout();

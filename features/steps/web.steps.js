@@ -17,9 +17,6 @@ When('eu adiciono {string} à lista', async ({ page }, nome) => {
   await card.getByTestId('adicionar').click();
 });
 
-When('eu toco na sugestão {string}', async ({ page }, nome) => {
-  await page.getByRole('button', { name: nome, exact: true }).tap();
-});
 
 Then('vejo produtos na lista de resultados', async ({ page }) => {
   expect(await page.getByTestId('produto').count()).toBeGreaterThan(0);
@@ -105,7 +102,12 @@ When('eu abro o carrinho', async ({ page }) => {
 
 When('eu aumento a quantidade do primeiro item', async ({ page }) => {
   await page.getByTestId('mais').first().click();
-  await expect(page.getByTestId('quantidade').first()).toHaveText('2');
+  await expect(page.getByTestId('quantidade').first()).toHaveValue('2');
+});
+
+When('eu diminuo a quantidade do primeiro item', async ({ page }) => {
+  await page.getByTestId('menos').first().click();
+  await expect(page.getByTestId('quantidade').first()).toHaveValue('1');
 });
 
 Then('o total do carrinho é {string}', async ({ page }, texto) => {
@@ -154,6 +156,7 @@ When('eu abro o cadastro de endereços', async ({ page }) => {
 });
 
 When('eu incluo o endereço do CEP {string} com número {string}', async ({ page }, cep, numero) => {
+  await page.getByTestId('campo-nomeEndereco').fill('Casa');
   await page.getByTestId('campo-cep').fill(cep);
   await expect(page.getByTestId('campo-rua')).not.toHaveValue('');
   await page.getByTestId('campo-numeroCasa').fill(numero);
@@ -169,6 +172,7 @@ When('eu preencho meus dados e o endereço', async ({ page }) => {
   for (const [campo, valor] of Object.entries(dados)) await page.getByTestId('campo-' + campo).fill(valor);
   await simularServicoDeCep(page);
   await page.getByTestId('incluir-endereco').click();
+  await page.getByTestId('campo-nomeEndereco').fill('Casa');
   await page.getByTestId('campo-cep').fill('01310100');
   await expect(page.getByTestId('campo-rua')).not.toHaveValue('');
   await page.getByTestId('campo-numeroCasa').fill('1000');
@@ -205,7 +209,7 @@ Then('a lista de endereços tem {int} endereços', async ({ page }, n) => {
 });
 
 When('eu marco o endereço {int} como padrão', async ({ page }, n) => {
-  await page.getByTestId('endereco-padrao-check').nth(n - 1).check();
+  await page.getByTestId('endereco-item').nth(n - 1).click();
 });
 
 Then('os campos do cartão não aparecem', async ({ page }) => {
@@ -229,6 +233,15 @@ When('eu pago com o cartão {string}', async ({ page }, numero) => {
   await page.getByTestId('campo-titular').fill('ANA TESTE');
   await page.getByTestId('campo-validade').fill('12/30');
   await page.getByTestId('campo-cvv').fill('123');
+  await page.getByTestId('pagar').click();
+});
+
+When('eu pago com o cartão {string} e peço para guardar os dados', async ({ page }, numero) => {
+  await page.getByTestId('campo-numero').fill(numero);
+  await page.getByTestId('campo-titular').fill('ANA TESTE');
+  await page.getByTestId('campo-validade').fill('12/30');
+  await page.getByTestId('campo-cvv').fill('123');
+  await page.getByTestId('guardar-cartao').check();
   await page.getByTestId('pagar').click();
 });
 
@@ -287,8 +300,158 @@ Then('o valor unitário é {string} e o valor total é {string}', async ({ page 
   await expect(page.getByTestId('subtotal-item').first()).toHaveText(total);
 });
 
-Then('a lixeira fica à esquerda do botão de diminuir', async ({ page }) => {
-  const lixeira = await page.getByTestId('remover').first().boundingBox();
-  const menos = await page.getByTestId('menos').first().boundingBox();
-  expect(lixeira.x + lixeira.width).toBeLessThanOrEqual(menos.x + 1);
+Then('com 1 unidade o botão de diminuir vira lixeira', async ({ page }) => {
+  await expect(page.getByTestId('remover').first()).toBeVisible();
+  await expect(page.getByTestId('menos')).toHaveCount(0);
+});
+
+Then('com mais de 1 unidade aparece o botão de diminuir e não a lixeira', async ({ page }) => {
+  await expect(page.getByTestId('menos').first()).toBeVisible();
+  await expect(page.getByTestId('remover')).toHaveCount(0);
+});
+
+// ---------- endereços (#77) ----------
+When('eu incluo o endereço {string} do CEP {string} com número {string}', async ({ page }, nome, cep, numero) => {
+  await page.getByTestId('campo-nomeEndereco').fill(nome);
+  await page.getByTestId('campo-cep').fill(cep);
+  await expect(page.getByTestId('campo-rua')).not.toHaveValue('');
+  await page.getByTestId('campo-numeroCasa').fill(numero);
+  await page.getByTestId('salvar-endereco').click();
+});
+
+When('eu tento salvar um endereço do CEP {string} com número {string} sem nome', async ({ page }, cep, numero) => {
+  await page.getByTestId('campo-cep').fill(cep);
+  await expect(page.getByTestId('campo-rua')).not.toHaveValue('');
+  await page.getByTestId('campo-numeroCasa').fill(numero);
+  await page.getByTestId('salvar-endereco').click();
+});
+
+const linhaEndereco = (page, nome) => page.getByTestId('endereco-item').filter({ has: page.getByTestId('endereco-nome').filter({ hasText: nome }) });
+
+When('eu clico no endereço {string}', async ({ page }, nome) => {
+  await linhaEndereco(page, nome).click();
+});
+Then('o endereço {string} é o padrão', async ({ page }, nome) => {
+  await expect(linhaEndereco(page, nome)).toHaveAttribute('data-padrao', 'true');
+});
+Then('o endereço {string} não é o padrão', async ({ page }, nome) => {
+  await expect(linhaEndereco(page, nome)).toHaveAttribute('data-padrao', 'false');
+});
+Then('a cor do endereço {string} é diferente da cor do endereço {string}', async ({ page }, a, b) => {
+  const cor = (n) => linhaEndereco(page, n).evaluate((el) => getComputedStyle(el).backgroundColor);
+  expect(await cor(a)).not.toBe(await cor(b));
+});
+When('eu clico em editar no endereço {string}', async ({ page }, nome) => {
+  await linhaEndereco(page, nome).getByTestId('editar-endereco').click();
+});
+When('eu troco o nome do endereço para {string} e salvo', async ({ page }, nome) => {
+  await page.getByTestId('campo-nomeEndereco').fill(nome);
+  await page.getByTestId('salvar-endereco').click();
+});
+When('eu excluo o endereço {string}', async ({ page }, nome) => {
+  await linhaEndereco(page, nome).getByTestId('excluir-endereco').click();
+});
+Then('a lista de endereços mostra {string}', async ({ page }, nome) => {
+  await expect(linhaEndereco(page, nome)).toHaveCount(1);
+});
+Then('só o cadastro de endereços rola, a página de trás fica parada', async ({ page }) => {
+  expect(await page.evaluate(() => getComputedStyle(document.body).overflow)).toBe('hidden');
+});
+Then('a página volta a rolar normalmente', async ({ page }) => {
+  expect(await page.evaluate(() => getComputedStyle(document.body).overflow)).not.toBe('hidden');
+});
+
+// ---------- quantidade (#78) ----------
+When('eu abro o primeiro produto da lista', async ({ page }) => {
+  await page.getByTestId('produto').first().getByTestId('abrir-produto').click();
+  await expect(page.getByTestId('detalhe-nome')).toBeVisible();
+});
+Then('o campo de quantidade mostra {string}', async ({ page }, v) => {
+  await expect(page.getByTestId('quantidade').first()).toHaveValue(v);
+});
+When('eu clico em mais na quantidade', async ({ page }) => { await page.getByTestId('mais').first().click(); });
+When('eu clico em menos na quantidade', async ({ page }) => { await page.getByTestId('menos').first().click(); });
+When('eu digito {string} na quantidade', async ({ page }, v) => {
+  const c = page.getByTestId('quantidade').first();
+  await c.fill(v);
+  await c.blur();
+});
+When('eu clico em adicionar ao carrinho no detalhe', async ({ page }) => {
+  await page.getByTestId('adicionar-detalhe').click();
+  await expect(page.getByTestId('linha-carrinho').first()).toBeVisible();
+});
+When('eu clico na lixeira do primeiro item', async ({ page }) => { await page.getByTestId('remover').first().click(); });
+Then('o valor total do primeiro item é {string}', async ({ page }, v) => {
+  await expect(page.getByTestId('subtotal-item').first()).toHaveText(v);
+});
+Then('o total da lista é de {string} na lateral', async ({ page }, v) => {
+  await expect(page.getByTestId('total')).toHaveText(v);
+});
+Then('a lista lateral mostra a quantidade {string}', async ({ page }, v) => {
+  await expect(page.getByTestId('item-da-lista').first().getByTestId('quantidade')).toHaveValue(v);
+});
+
+// ---------- cartões salvos (#79) ----------
+Given('que eu tenho os cartões salvos {string} e {string}', async ({ page }, a, b) => {
+  const mk = (n, i) => ({ id: 'c' + i, numero: n, titular: i === 1 ? 'ANA TESTE' : 'BIA TESTE', validade: '12/30', final: n.replace(/\D/g, '').slice(-4) });
+  await page.addInitScript((lista) => { if (!localStorage.getItem('sv_cartoes')) localStorage.setItem('sv_cartoes', JSON.stringify(lista)); }, [mk(a, 1), mk(b, 2)]);
+});
+When('eu faço outra compra com {string}', async ({ page }, nome) => {
+  await page.goto('/');
+  await expect(page.getByTestId('produto').first()).toBeVisible();
+  await page.getByTestId('busca').fill(nome.replace('Refrigerante ', ''));
+  await page.getByTestId('produto').filter({ hasText: nome }).first().getByTestId('adicionar').click();
+  await page.getByTestId('carrinho-link').click();
+  await page.getByTestId('ir-checkout').click();
+  await expect(page.getByTestId('form-checkout')).toBeVisible();
+});
+Then('vejo {int} cartão salvo para escolher', async ({ page }, n) => {
+  await expect(page.getByTestId('cartao-salvo')).toHaveCount(n);
+});
+When('eu escolho o cartão salvo {int}', async ({ page }, n) => {
+  await page.getByTestId('cartao-salvo').nth(n - 1).locator('input[type=radio]').check();
+});
+Then('os campos do cartão não são oferecidos para guardar', async ({ page }) => {
+  await expect(page.getByTestId('cartoes-salvos')).toBeHidden();
+});
+Then('o campo {string} está vazio', async ({ page }, campo) => {
+  await expect(page.getByTestId('campo-' + campo)).toHaveValue('');
+});
+Then('os campos do cartão usam o preenchimento de cartão do navegador', async ({ page }) => {
+  await expect(page.getByTestId('campo-numero')).toHaveAttribute('autocomplete', 'cc-number');
+  await expect(page.getByTestId('campo-numero')).toHaveAttribute('form', 'form-cartao');
+  await expect(page.getByTestId('campo-celular')).not.toHaveAttribute('form', 'form-cartao');
+});
+
+// ---------- menu e promoções (#80, #81) ----------
+Then('não há botões de sugestão abaixo da busca', async ({ page }) => {
+  await expect(page.locator('.chip')).toHaveCount(0);
+});
+When('eu abro o menu de seções', async ({ page }) => {
+  await page.getByTestId('menu-hamburguer').click();
+  await expect(page.getByTestId('menu-secoes')).toBeVisible();
+});
+Then('o menu mostra as seções {string}, {string} e {string}', async ({ page }, a, b, c) => {
+  for (const n of [a, b, c]) await expect(page.getByTestId('menu-secoes')).toContainText(n);
+});
+When('eu escolho a seção {string}', async ({ page }, nome) => {
+  await page.getByTestId('menu-secoes').getByRole('link', { name: new RegExp(nome) }).click();
+});
+Then('vejo o título da seção {string}', async ({ page }, nome) => {
+  await expect(page.getByTestId('titulo-secao')).toHaveText(nome);
+});
+Then('nenhum produto da lista é um refrigerante', async ({ page }) => {
+  await expect(page.getByTestId('produto').first()).toBeVisible();
+  for (const n of await page.getByTestId('produto').locator('.nome').allTextContents()) expect(n.toLowerCase()).not.toContain('refrigerante');
+});
+Then('vejo banners de promoção com desconto', async ({ page }) => {
+  await expect(page.getByTestId('banner-promocao').first()).toBeVisible();
+  expect(await page.getByTestId('banner-promocao').first().textContent()).toMatch(/-\d+%/);
+});
+When('eu clico no primeiro banner de promoção', async ({ page }) => {
+  await page.getByTestId('banner-promocao').first().click();
+  await expect(page.getByTestId('detalhe-nome')).toBeVisible();
+});
+Then('os banners de promoção não aparecem', async ({ page }) => {
+  await expect(page.getByTestId('promocoes')).toBeHidden();
 });

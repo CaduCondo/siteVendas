@@ -3,6 +3,8 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { comparar, paraCliente, buscar, ordenar } from './comparar.js';
 import { conferirCarrinho, criarPedido } from './pedido.js';
+import { secaoDe, SECOES } from './categorias.js';
+import { promocoes } from './promocoes.js';
 import { buscarImagem, IMAGEM_PADRAO } from './imagens.js';
 
 // Amostra de refrigerantes (15/12) + listas coletadas em 22/12 (arroz, feijão, leite, óleo, açúcar...).
@@ -22,8 +24,17 @@ const json = (status, corpo, extra = {}) => ({ status, tipo: JSON_UTF8, corpo: J
 export async function tratar({ metodo, caminho, query = new URLSearchParams(), corpo, arquivo }) {
   try {
     if (caminho === '/api/produtos' && metodo === 'GET') {
-      const itens = paraCliente(ordenar(buscar(await produtosInternos(arquivo), query.get('q') || ''), query.get('ordem') || 'nome'));
+      let achados = buscar(await produtosInternos(arquivo), query.get('q') || '');
+      if (query.get('secao')) achados = achados.filter((p) => secaoDe(p.nome) === query.get('secao'));
+      const itens = paraCliente(ordenar(achados, query.get('ordem') || 'nome'));
       return json(200, itens, { cache: 's-maxage=300, stale-while-revalidate' });
+    }
+    if (caminho === '/api/secoes' && metodo === 'GET') {
+      const todos = await produtosInternos(arquivo);
+      return json(200, SECOES.map((s) => ({ ...s, produtos: todos.filter((p) => secaoDe(p.nome) === s.id).length })), { cache: 's-maxage=300, stale-while-revalidate' });
+    }
+    if (caminho === '/api/promocoes' && metodo === 'GET') {
+      return json(200, promocoes(paraCliente(await produtosInternos(arquivo))), { cache: 's-maxage=300, stale-while-revalidate' });
     }
     if (caminho === '/api/produto' && metodo === 'GET') {
       const p = (await produtosInternos(arquivo)).find((x) => x.chave === query.get('chave'));
