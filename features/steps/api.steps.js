@@ -141,3 +141,20 @@ When('eu faço um pedido sem endereço', async ({ request }) => {
 Then('o pedido está {string}', async ({}, status) => {
   expect(corpo.pedido.status).toBe(status);
 });
+
+// ---------- seções e promoções (#80, #81) ----------
+When('eu consulto a API de produtos da seção {string}', async ({ request }, secao) => {
+  resposta = await request.get('/api/produtos', { params: { secao } });
+  corpo = await resposta.json();
+});
+When('eu consulto a API de promoções', async ({ request }) => {
+  resposta = await request.get('/api/promocoes');
+  corpo = await resposta.json();
+});
+Then('a resposta traz pelo menos {int} itens', async ({}, n) => { expect(corpo.length).toBeGreaterThanOrEqual(n); });
+Then('nenhum item da resposta é um refrigerante', async ({}) => {
+  for (const p of corpo) expect(p.nome.toLowerCase()).not.toContain('refrigerante');
+});
+Then('todo item da resposta tem desconto de pelo menos {int}%', async ({}, pct) => {
+  for (const p of corpo) expect(p.descontoPct).toBeGreaterThanOrEqual(pct);
+});
