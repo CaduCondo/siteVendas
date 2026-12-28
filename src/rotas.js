@@ -34,7 +34,8 @@ export async function tratar({ metodo, caminho, query = new URLSearchParams(), c
       return json(200, SECOES.map((s) => ({ ...s, produtos: todos.filter((p) => secaoDe(p.nome) === s.id).length })), { cache: 's-maxage=300, stale-while-revalidate' });
     }
     if (caminho === '/api/promocoes' && metodo === 'GET') {
-      return json(200, promocoes(paraCliente(await produtosInternos(arquivo))), { cache: 's-maxage=300, stale-while-revalidate' });
+      const limite = Math.min(Math.max(parseInt(query.get('limite'), 10) || 8, 1), 20);
+      return json(200, promocoes(paraCliente(await produtosInternos(arquivo)), limite, query.get('ordem') === 'reais' ? 'reais' : 'pct'), { cache: 's-maxage=300, stale-while-revalidate' });
     }
     if (caminho === '/api/produto' && metodo === 'GET') {
       const p = (await produtosInternos(arquivo)).find((x) => x.chave === query.get('chave'));

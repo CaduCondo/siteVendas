@@ -101,7 +101,13 @@
   .menu a small { color: var(--cinza); }
   .promos { margin: 14px 0; }
   .promos h2 { font-size: 18px; margin: 0 0 8px; color: var(--azul); }
-  .faixa-promos { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+  .faixa-promos { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 6px; }
+  .faixa-promos .banner { flex: 0 0 220px; scroll-snap-align: start; }
+  .promos .legenda { font-size: 12px; color: var(--cinza); margin: 0 0 6px; }
+  .promos section + section { margin-top: 12px; }
+  .banner.reais { background: linear-gradient(135deg, #7c2d12, var(--laranja)); }
+  .banner.reais .selo-desc { background: #fff; color: var(--laranja-2); }
+  .ver-mais { display: block; margin: 14px auto 0; }
   .banner { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 14px; border-radius: 12px; color: #fff; text-decoration: none; background: linear-gradient(135deg, var(--azul), var(--azul-2)); }
   .banner:hover { filter: brightness(1.1); }
   .banner .selo-desc { position: absolute; top: 10px; right: 10px; background: var(--laranja); border-radius: 99px; padding: 3px 9px; font-size: 13px; font-weight: 700; }
@@ -240,20 +246,34 @@
     async function carregarPromos() {
       if (secao) return;
       try {
-        const ps = await (await fetch('/api/promocoes')).json();
-        if (!ps.length) return;
-        promos.replaceChildren(h('h2', {}, 'Ofertas: preço bem abaixo dos outros'), h('div', { class: 'faixa-promos' }, ps.map((p) => h('a', { class: 'banner', href: '#/produto/' + encodeURIComponent(p.chave), 'data-testid': 'banner-promocao' },
-          h('span', { class: 'selo-desc' }, `-${p.descontoPct}%`), h('span', { class: 'b-nome' }, p.nome), h('span', { class: 'b-preco' }, fmt(p.preco)), h('s', {}, `até ${fmt(p.precoCheio)} em outras fontes`)))));
+        const [porReais, porPct] = await Promise.all([
+          fetch('/api/promocoes?ordem=reais&limite=8').then((r) => r.json()),
+          fetch('/api/promocoes?ordem=pct&limite=8').then((r) => r.json())]);
+        const banner = (p, tipo) => h('a', { class: 'banner ' + tipo, href: '#/produto/' + encodeURIComponent(p.chave), 'data-testid': 'banner-promocao' },
+          h('span', { class: 'selo-desc' }, `-${p.descontoPct}%`), h('span', { class: 'b-nome' }, p.nome), h('span', { class: 'b-preco' }, fmt(p.preco)),
+          h('s', {}, `até ${fmt(p.precoCheio)} em outras fontes`), tipo === 'reais' ? h('strong', {}, `Economize ${fmt(p.economia)}`) : null);
+        const faixa = (titulo, lista, tipo) => lista.length ? h('section', {}, h('h2', {}, titulo), h('div', { class: 'faixa-promos', 'data-testid': 'faixa-' + tipo }, lista.map((p) => banner(p, tipo)))) : null;
+        const blocos = [faixa('Maior economia em reais', porReais, 'reais'), faixa('Maior desconto em %', porPct, 'pct')].filter(Boolean);
+        if (!blocos.length) return;
+        promos.replaceChildren(...blocos);
         promos.hidden = !!busca.value.trim();
       } catch { /* sem promoções: segue sem banner */ }
     }
+    const LIMITE_HOME = 8;
+    let verTodos = false;
+    const verMais = h('button', { class: 'botao sec ver-mais', type: 'button', hidden: true, 'data-testid': 'ver-todos', onclick: () => { verTodos = true; carregar(); } });
     const itens = h('ul', { id: 'itens' });
     const vazia = h('p', { class: 'vazio', id: 'lista-vazia' }, 'Seu carrinho está vazio.');
     const total = h('span', { id: 'total', 'data-testid': 'total' });
 
     async function carregar() {
       const r = await fetch('/api/produtos?q=' + encodeURIComponent(busca.value) + '&ordem=' + ordem.value + (secao ? '&secao=' + encodeURIComponent(secao) : ''));
-      const produtos = await r.json();
+      const todos = await r.json();
+      // Na home sem busca, mostra só os primeiros: a rolagem fica curta. "Ver todos" abre o resto.
+      const resumir = !secao && !busca.value.trim() && !verTodos && todos.length > LIMITE_HOME;
+      const produtos = resumir ? todos.slice(0, LIMITE_HOME) : todos;
+      verMais.hidden = !resumir;
+      verMais.textContent = `Ver todos os produtos (${todos.length})`;
       lista.replaceChildren(...produtos.map((i) => h('article', { class: 'card', 'data-testid': 'produto' },
         h('a', { href: '#/produto/' + encodeURIComponent(i.chave), 'data-testid': 'abrir-produto' }, imagem(i)),
         h('a', { class: 'nome', href: '#/produto/' + encodeURIComponent(i.chave) }, i.nome),
@@ -271,10 +291,10 @@
       vazia.hidden = carrinho.itens.length > 0;
       total.textContent = fmt(carrinho.total());
     }
-    busca.addEventListener('input', () => { clearTimeout(t); t = setTimeout(carregar, 150); });
+    busca.addEventListener('input', () => { verTodos = false; clearTimeout(t); t = setTimeout(carregar, 150); });
     ordem.addEventListener('change', carregar);
     app.replaceChildren(h('main', {},
-      h('section', {}, busca, promos, tituloSecao, h('label', { class: 'ordem' }, 'Ordenar por', ordem), lista),
+      h('section', {}, busca, promos, tituloSecao, h('label', { class: 'ordem' }, 'Ordenar por', ordem), lista, verMais),
       h('aside', { 'data-testid': 'minha-lista' }, h('h2', {}, 'Meu carrinho'), itens, vazia,
         h('div', { class: 'total' }, h('span', {}, 'Total dos itens'), total),
         h('a', { class: 'botao', href: '#/carrinho', style: 'margin-top:10px;display:block;text-align:center' }, 'Ver carrinho e finalizar'),
