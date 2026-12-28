@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { lerCamadas, reprova, dentroDoLimite } from './camadas.js';
 
 export const MAX_HISTORICO = 5;
 export const MOSTRAR_ULTIMAS = 3;
@@ -45,12 +46,13 @@ export function lerCenarios(resultado) {
 export const chaveCenario = (c) => `${c.projeto}|${c.nome}`;
 
 /** Entrada do histórico de uma execução. `etapas` em segundos, `total` em segundos. */
-export function entradaHistorico({ run, numero, sha, data, passou, etapas, total, cenarios }) {
+export function entradaHistorico({ run, numero, sha, data, passou, etapas, total, cenarios, camadas = [] }) {
   const tempos = {};
   for (const c of cenarios) if (c.ms != null) tempos[chaveCenario(c)] = Math.round(c.ms);
   return {
     run: String(run), numero: numero ? Number(numero) : null, sha, data, passou, total, etapas,
     aprovados: cenarios.filter((c) => c.ok).length, cenarios: cenarios.length, tempos,
+    camadas: Object.fromEntries(camadas.map((c) => [c.id, { status: c.status, metricas: Object.fromEntries((c.metricas || []).map((m) => [m.nome, m.valor])) }])),
   };
 }
 
@@ -102,8 +104,55 @@ export function assunto(branch, passou) {
   return `${passou ? '✅' : '❌'} siteVendas - ${ambienteDe(branch)} - ${passou ? 'PASSOU' : 'FALHOU'}`;
 }
 
+const ICONE_STATUS = { passou: '✅', aviso: '⚠️', falhou: '❌', pulado: '⏭️' };
+
+/** Compara as métricas de cada camada com as da execução anterior. "pior" = andou na direção errada (mais de 10%). */
+export function compararCamadas(camadas, anterior) {
+  const linhas = [];
+  for (const c of camadas) {
+    const antes = anterior?.camadas?.[c.id]?.metricas || {};
+    for (const m of c.metricas || []) {
+      const a = antes[m.nome];
+      if (a == null || a === m.valor) continue;
+      const pct = a ? ((m.valor - a) / Math.abs(a)) * 100 : 100;
+      const melhorMaior = (m.melhor || 'menor') === 'maior';
+      const piorou = melhorMaior ? m.valor < a : m.valor > a;
+      if (Math.abs(pct) < 10) continue;
+      linhas.push({ camada: c.nome, metrica: m.nome, antes: a, agora: m.valor, unidade: m.unidade || '', pct, piorou });
+    }
+  }
+  return linhas;
+}
+
+/** Seção "Camadas de teste" do relatório (formato único, ver docs/relatorio-ci.md). */
+export function secaoCamadas(camadas, anterior) {
+  if (!camadas.length) return [];
+  const L = ['', '## Camadas de teste', '| Camada | Resultado | O que foi verificado | Tempo |', '|---|---|---|---|'];
+  for (const c of camadas) L.push(`| ${c.icone} ${c.nome} | ${ICONE_STATUS[c.status]} ${c.status} | ${c.resumo || '—'} | ${c.duracaoSeg != null ? fmtDur(c.duracaoSeg) : '—'} |`);
+  const comLimite = camadas.flatMap((c) => (c.metricas || []).filter((m) => m.limite != null).map((m) => ({ ...m, camada: c.nome })));
+  if (comLimite.length) {
+    L.push('', '### Metas e limites', '| Camada | Medida | Valor | Limite | |', '|---|---|---|---|---|');
+    for (const m of comLimite) L.push(`| ${m.camada} | ${m.nome} | ${m.valor}${m.unidade || ''} | ${(m.melhor || 'menor') === 'menor' ? '≤' : '≥'} ${m.limite}${m.unidade || ''} | ${dentroDoLimite(m) ? '✅' : '❌'} |`);
+  }
+  const achados = camadas.filter((c) => c.achados?.length);
+  if (achados.length) {
+    L.push('', '### Achados');
+    for (const c of achados) {
+      L.push(`**${c.icone} ${c.nome}**`);
+      for (const a of c.achados.slice(0, 15)) L.push(`- [${a.severidade}] ${a.titulo}${a.detalhe ? ` — ${a.detalhe}` : ''}`);
+      if (c.achados.length > 15) L.push(`- … e mais ${c.achados.length - 15}`);
+    }
+  }
+  const dif = compararCamadas(camadas, anterior);
+  if (dif.length) {
+    L.push('', '### Comparado à execução anterior (mudanças de 10% ou mais)', '| Camada | Medida | Antes | Agora | |', '|---|---|---|---|---|');
+    for (const d of dif) L.push(`| ${d.camada} | ${d.metrica} | ${d.antes}${d.unidade} | ${d.agora}${d.unidade} | ${d.piorou ? '▲ piorou' : '▼ melhorou'} (${d.pct > 0 ? '+' : ''}${d.pct.toFixed(0)}%) |`);
+  }
+  return L;
+}
+
 /** Relatório em Markdown (aparece no resumo da execução no GitHub e fica no artefato `relatorio-ci`). */
-export function montarRelatorio({ branch, sha, runUrl, jobs, cenarios, historico, atual }) {
+export function montarRelatorio({ branch, sha, runUrl, jobs, cenarios, historico, atual, camadas = [] }) {
   const cmp = comparar(historico, atual);
   const passou = atual.passou;
   const falhas = cenarios.filter((c) => !c.ok);
@@ -112,8 +161,10 @@ export function montarRelatorio({ branch, sha, runUrl, jobs, cenarios, historico
   L.push('');
   L.push(`Commit \`${String(sha).slice(0, 7)}\` em \`${branch}\`${runUrl ? ` · [execução](${runUrl})` : ''}`);
   L.push('');
+  const camadasRuins = camadas.filter(reprova);
   L.push(`**${atual.aprovados} de ${atual.cenarios} cenários passaram** · tempo do CI **${fmtDur(atual.total)}** · ${cmp.anterior ? difTexto(cmp.total) + ' que a execução anterior' : 'primeira execução gravada'}`);
   L.push('');
+  if (camadas.length) L.push(`**${camadas.length - camadasRuins.length} de ${camadas.length} camadas de teste ok**${camadasRuins.length ? ` · reprovaram: ${camadasRuins.map((c) => c.nome).join(', ')}` : ''}`, '');
   L.push('## Etapas');
   L.push('| Etapa | Resultado | Tempo | Comparado à anterior |', '|---|---|---|---|');
   for (const e of cmp.etapas) L.push(`| ${e.nome} | ${jobs?.[e.nome] === 'failure' ? '❌' : jobs?.[e.nome] === 'skipped' ? '⏭️' : '✅'} | ${fmtDur(e.agora)} | ${difTexto(e.dif)} |`);
@@ -126,6 +177,7 @@ export function montarRelatorio({ branch, sha, runUrl, jobs, cenarios, historico
   L.push('', '## 🐢 10 cenários mais lentos', ...tabela(cmp.lentos, '_sem cenários_'));
   if (cmp.ficaramLentos.length) L.push('', '## ▲ Ficaram mais lentos (possível perda de performance)', ...tabela(cmp.ficaramLentos));
   if (cmp.ficaramRapidos.length) L.push('', '## ▼ Ficaram mais rápidos', ...tabela(cmp.ficaramRapidos));
+  L.push(...secaoCamadas(camadas, cmp.anterior));
   const ultimas = historico.slice(-MOSTRAR_ULTIMAS).reverse();
   L.push('', `## Últimas ${ultimas.length} execuções`, '| # | Resultado | Cenários | Tempo |', '|---|---|---|---|');
   for (const h of ultimas) L.push(`| ${h.numero ?? '—'} | ${h.passou ? '✅' : '❌'} | ${h.aprovados ?? '—'}/${h.cenarios ?? '—'} | ${fmtDur(h.total)} |`);
@@ -145,14 +197,15 @@ function main(env = process.env) {
   const etapas = lerJson(env.ETAPAS_JSON || 'etapas.json', {});   // { unitarios: seg, bdd: seg }
   const total = Object.values(etapas).reduce((s, v) => s + (Number(v) || 0), 0);
   const jobs = { unitarios: env.R_UNITARIOS || 'success', bdd: env.R_BDD || 'success' };
-  const passou = jobs.unitarios === 'success' && jobs.bdd === 'success' && cenarios.length > 0 && cenarios.every((c) => c.ok);
+  const camadas = lerCamadas(env.DIR_CAMADAS || 'relatorio-ci/camadas');
+  const passou = jobs.unitarios === 'success' && jobs.bdd === 'success' && cenarios.length > 0 && cenarios.every((c) => c.ok) && !camadas.some(reprova);
 
   const hist = env.HISTORICO_DIR || 'ci-historico';
   const arq = path.join(hist, `${amb}.json`);
   const antes = lerJson(arq, []);
-  const atual = entradaHistorico({ run: env.RUN_ID || Date.now(), numero: env.RUN_NUMBER, sha: env.SHA || '', data: new Date().toISOString(), passou, etapas, total, cenarios });
+  const atual = entradaHistorico({ run: env.RUN_ID || Date.now(), numero: env.RUN_NUMBER, sha: env.SHA || '', data: new Date().toISOString(), passou, etapas, total, cenarios, camadas });
   const historico = guardarNoHistorico(antes, atual);
-  const md = montarRelatorio({ branch, sha: env.SHA || '', runUrl: env.RUN_URL, jobs, cenarios, historico, atual });
+  const md = montarRelatorio({ branch, sha: env.SHA || '', runUrl: env.RUN_URL, jobs, cenarios, historico, atual, camadas });
 
   fs.mkdirSync('relatorio-ci', { recursive: true });
   fs.writeFileSync('relatorio-ci/resumo.md', md);

@@ -38,6 +38,33 @@ jobs:
           set +e; t=$(date +%s); npm run bdd; r=$?
           echo "\"bdd\": $(( $(date +%s) - t ))}" >> etapas.parte
           exit $r
+      # Camadas extras (formato único em docs/relatorio-ci.md). Cada uma grava relatorio-ci/camadas/<id>.json e
+      # não derruba as outras; quem reprova o CI é o passo "Falhar se..." no fim, depois de tudo estar no relatório.
+      - name: Segurança (cabeçalhos e OWASP básico)
+        id: seguranca
+        continue-on-error: true
+        run: node tools/qualidade/rodar-teste.js seguranca "Segurança (OWASP básico)" 🛡️ test-camadas/seguranca.camada.js
+      - name: Contrato da API e regra "cliente nunca vê a loja"
+        id: contrato
+        continue-on-error: true
+        run: node tools/qualidade/rodar-teste.js contrato "Contrato da API" 📜 test-camadas/api-contrato.camada.js
+      - name: Dependências e segredos
+        id: dependencias
+        continue-on-error: true
+        run: node tools/qualidade/dependencias.js
+      - name: Acessibilidade (axe)
+        id: acessibilidade
+        continue-on-error: true
+        run: node tools/qualidade/acessibilidade.js
+      - name: Desempenho e carga
+        id: carga
+        continue-on-error: true
+        run: node tools/qualidade/carga.js
+      - name: Estabilidade (só em produção/main)
+        id: estabilidade
+        if: github.ref == 'refs/heads/main'
+        continue-on-error: true
+        run: node tools/qualidade/estabilidade.js 5
       - name: Juntar tempos das etapas
         if: always()
         run: |
@@ -50,16 +77,38 @@ jobs:
           path: |
             resultado-bdd.json
             etapas.json
+            relatorio-ci/camadas/
             playwright-report/
             test-results/
           if-no-files-found: ignore
       - name: Falhar se algum teste falhou
-        if: steps.unit.outcome == 'failure' || steps.bdd.outcome == 'failure'
+        if: steps.unit.outcome == 'failure' || steps.bdd.outcome == 'failure' || steps.seguranca.outcome == 'failure' || steps.contrato.outcome == 'failure' || steps.dependencias.outcome == 'failure' || steps.acessibilidade.outcome == 'failure' || steps.carga.outcome == 'failure' || steps.estabilidade.outcome == 'failure'
         run: exit 1
+
+  # Mutação: estraga o código de propósito e confere se os testes percebem (lento, por isso fora do caminho principal).
+  mutacao:
+    name: Mutação (os testes pegam defeitos?)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Rodar mutação
+        continue-on-error: true
+        run: node tools/qualidade/mutacao.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: camada-mutacao
+          path: |
+            relatorio-ci/camadas/mutacao.json
+            relatorio-mutacao/
+          if-no-files-found: ignore
 
   relatorio:
     name: Relatório e histórico de tempos
-    needs: testes
+    needs: [testes, mutacao]
     if: ${{ always() && needs.testes.result != 'cancelled' }}
     runs-on: ubuntu-latest
     permissions:
@@ -73,6 +122,9 @@ jobs:
       - uses: actions/download-artifact@v4
         continue-on-error: true
         with: { name: resultado-testes, path: . }
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: { name: camada-mutacao, path: . }
       - name: Abrir o histórico (branch ci-historico; criada na primeira vez)
         run: |
           if git fetch --depth=50 origin ci-historico; then git worktree add -B ci-historico ci-historico FETCH_HEAD

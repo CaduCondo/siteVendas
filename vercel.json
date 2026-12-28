@@ -1,7 +1,44 @@
 {
-  "functions": { "api/*.js": { "includeFiles": "data/*.json" } },
+  "functions": {
+    "api/*.js": {
+      "includeFiles": "data/*.json"
+    }
+  },
   "rewrites": [
-    { "source": "/api/produtos/:chave", "destination": "/api/produto?chave=:chave" },
-    { "source": "/produto/:chave", "destination": "/index.html" }
+    {
+      "source": "/api/produtos/:chave",
+      "destination": "/api/produto?chave=:chave"
+    },
+    {
+      "source": "/produto/:chave",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "x-content-type-options",
+          "value": "nosniff"
+        },
+        {
+          "key": "x-frame-options",
+          "value": "DENY"
+        },
+        {
+          "key": "referrer-policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "permissions-policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "content-security-policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://viacep.com.br; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+        }
+      ]
+    }
   ]
 }

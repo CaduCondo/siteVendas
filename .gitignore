@@ -7,3 +7,5 @@ resultado-bdd.json
 etapas.json
 relatorio-ci/
 ci-historico/
+.stryker-tmp/
+relatorio-mutacao/

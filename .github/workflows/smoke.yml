@@ -18,6 +18,21 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
-      - run: npm run smoke
+      - name: Fumaça (API responde e nenhuma loja aparece)
+        run: npm run smoke
         env:
           BASE_URL: ${{ github.event.inputs.url || github.event.deployment_status.environment_url || github.event.deployment_status.target_url }}
+      # Mesmas camadas do CI, agora contra o site publicado (só leitura): contrato, segurança e carga leve.
+      - name: Camadas contra o site publicado
+        if: always()
+        env:
+          BASE_URL: ${{ github.event.inputs.url || github.event.deployment_status.environment_url || github.event.deployment_status.target_url }}
+          CARGA_SEGUNDOS: 5
+          CARGA_USUARIOS: 5
+        run: |
+          set +e; r=0
+          node tools/qualidade/rodar-teste.js contrato "Contrato da API" 📜 test-camadas/api-contrato.camada.js || r=1
+          node tools/qualidade/rodar-teste.js seguranca "Segurança (OWASP básico)" 🛡️ test-camadas/seguranca.camada.js || r=1
+          node tools/qualidade/carga.js || r=1
+          node tools/ci/resumo-camadas.js >> "$GITHUB_STEP_SUMMARY"
+          exit $r

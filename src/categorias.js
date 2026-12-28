@@ -23,9 +23,14 @@ const PALAVRAS = {
 
 const semAcento = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
-/** Seção do produto pelo nome (ou null). Procura palavra inteira, na ordem de PALAVRAS. */
+/** Seção do produto pelo nome (ou null). Procura palavra inteira; se mais de uma seção bate, vale a palavra mais longa
+ *  (assim "água sanitária" é Limpeza e "creme dental" é Higiene, não Bebidas/Laticínios). */
 export function secaoDe(nome) {
   const texto = ' ' + semAcento(nome).replace(/[^a-z0-9]+/g, ' ') + ' ';
-  for (const [secao, palavras] of Object.entries(PALAVRAS)) if (palavras.some((p) => texto.includes(' ' + p + ' '))) return secao;
-  return null;
+  let melhor = null;
+  let tamanho = 0;
+  for (const [secao, palavras] of Object.entries(PALAVRAS)) {
+    for (const p of palavras) if (p.length > tamanho && texto.includes(' ' + p + ' ')) { melhor = secao; tamanho = p.length; }
+  }
+  return melhor;
 }
