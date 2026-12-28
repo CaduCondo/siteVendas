@@ -33,4 +33,4 @@ resultado (✅ passou / ❌ falhou), cenários que falharam com o erro, os 10 ce
 
 Em `develop` (DEV) e `main` (PROD) o tempo de cada etapa e de cada cenário é gravado na branch **`ci-historico`**
 (`dev.json` e `prod.json`, só as últimas 5 execuções de cada). É a base da comparação e serve como teste de performance.
-Padrão copiado do projetoOrcamento. Ainda não faz: e-mail do resultado e abertura automática de issues das falhas (próximas histórias).
+Padrão copiado do projetoOrcamento. **Camadas extras (segurança, contrato, carga, acessibilidade, mutação...): ver `docs/relatorio-ci.md` e `docs/auditoria-testes.md`.**

@@ -305,15 +305,15 @@
   }
 
   async function telaProduto(chave) {
-    app.replaceChildren(h('div', { class: 'pagina' }, h('p', { class: 'vazio' }, 'Carregando...')));
+    app.replaceChildren(h('main', { class: 'pagina' }, h('p', { class: 'vazio' }, 'Carregando...')));
     const r = await fetch('/api/produtos/' + encodeURIComponent(chave));
-    if (!r.ok) { app.replaceChildren(h('div', { class: 'pagina' }, h('p', { 'data-testid': 'produto-nao-encontrado' }, 'Produto não encontrado.'), h('a', { href: '#/' }, 'Voltar'))); return; }
+    if (!r.ok) { app.replaceChildren(h('main', { class: 'pagina' }, h('p', { 'data-testid': 'produto-nao-encontrado' }, 'Produto não encontrado.'), h('a', { href: '#/' }, 'Voltar'))); return; }
     const p = await r.json();
     const principal = imagem(p, 0, { 'data-testid': 'imagem-principal' });
     const miniaturas = (p.imagens || []).length > 1 ? h('div', { class: 'galeria', 'data-testid': 'galeria' }, p.imagens.map((u, n) =>
       h('img', { src: u, alt: `${p.nome} (${n + 1})`, class: n === 0 ? 'ativa' : '', onclick: (e) => { principal.src = u; miniaturas.querySelectorAll('img').forEach((m) => m.classList.remove('ativa')); e.target.classList.add('ativa'); } }))) : null;
     const qtdProduto = controleQtd(1, { aoMudar: () => {} });
-    app.replaceChildren(h('div', { class: 'pagina' }, h('p', {}, h('a', { href: '#/' }, '← Voltar aos produtos')),
+    app.replaceChildren(h('main', { class: 'pagina' }, h('p', {}, h('a', { href: '#/' }, '← Voltar aos produtos')),
       h('div', { class: 'painel detalhe' },
         h('div', {}, principal, miniaturas, p.semImagem ? h('p', { class: 'aviso', 'data-testid': 'sem-imagem' }, 'Imagem ilustrativa: ainda não temos foto deste produto.') : null),
         h('div', {},
@@ -336,12 +336,12 @@
   }
 
   async function telaCarrinho() {
-    app.replaceChildren(h('div', { class: 'pagina' }, h('p', { class: 'vazio' }, 'Conferindo preços...')));
+    app.replaceChildren(h('main', { class: 'pagina' }, h('p', { class: 'vazio' }, 'Conferindo preços...')));
     const c = carrinho.itens.length ? await conferir() : { itens: [], entregas: [], avisos: [], total: 0, subtotal: 0, frete: 0 };
     if (carrinho.itens.length) aplicarConferencia(c);
     const entradaPorChave = new Map(carrinho.itens.map((i) => [i.chave, i]));
     const redesenhar = () => telaCarrinho();
-    const pagina = h('div', { class: 'pagina' }, h('h2', { class: 'sec' }, 'Meu carrinho'));
+    const pagina = h('main', { class: 'pagina' }, h('h2', { class: 'sec' }, 'Meu carrinho'));
     for (const a of c.avisos) pagina.append(h('div', { class: 'aviso-caixa', 'data-testid': 'aviso-carrinho' }, a));
     if (!c.entregas.length) {
       pagina.append(h('div', { class: 'painel', 'data-testid': 'carrinho-vazio' }, 'Seu carrinho está vazio. ', h('a', { href: '#/' }, 'Buscar produtos')));
@@ -465,7 +465,7 @@
 
   async function telaCheckout() {
     if (!carrinho.itens.length) { location.hash = '#/carrinho'; return; }
-    app.replaceChildren(h('div', { class: 'pagina' }, h('p', { class: 'vazio' }, 'Conferindo preços...')));
+    app.replaceChildren(h('main', { class: 'pagina' }, h('p', { class: 'vazio' }, 'Conferindo preços...')));
     const c = await conferir();
     aplicarConferencia(c);
     if (!c.entregas.length) { location.hash = '#/carrinho'; return; }
@@ -566,14 +566,14 @@
         caixaMsg.append(h('div', { class: 'erro-caixa', 'data-testid': 'pagamento-recusado' }, `${d.erro || 'Não foi possível concluir.'} Seu carrinho foi mantido: tente outro cartão ou Pix.`));
       }
     });
-    app.replaceChildren(h('div', { class: 'pagina' }, h('p', {}, h('a', { href: '#/carrinho' }, '← Voltar ao carrinho')), form));
+    app.replaceChildren(h('main', { class: 'pagina' }, h('p', {}, h('a', { href: '#/carrinho' }, '← Voltar ao carrinho')), form));
   }
 
   function telaPedido(numero) {
     const pedido = JSON.parse(localStorage.getItem('sv_pedido_' + numero) || 'null');
-    if (!pedido) { app.replaceChildren(h('div', { class: 'pagina' }, h('p', { 'data-testid': 'pedido-nao-encontrado' }, 'Pedido não encontrado neste aparelho.'), h('a', { href: '#/' }, 'Voltar'))); return; }
+    if (!pedido) { app.replaceChildren(h('main', { class: 'pagina' }, h('p', { 'data-testid': 'pedido-nao-encontrado' }, 'Pedido não encontrado neste aparelho.'), h('a', { href: '#/' }, 'Voltar'))); return; }
     const confirmado = pedido.status === 'confirmado';
-    app.replaceChildren(h('div', { class: 'pagina' },
+    app.replaceChildren(h('main', { class: 'pagina' },
       h('div', { class: confirmado ? 'ok-caixa' : 'aviso-caixa', 'data-testid': 'status-pedido' },
         h('h2', { class: 'sec', 'data-testid': 'titulo-pedido' }, confirmado ? 'Pedido confirmado!' : 'Pedido aguardando pagamento'),
         h('p', {}, 'Número do pedido: ', h('strong', { 'data-testid': 'numero-pedido' }, pedido.numero)),

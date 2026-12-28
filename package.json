@@ -15,13 +15,23 @@
     "bdd:headed": "bddgen && cross-env SLOWMO=600 playwright test --headed --workers=1 --project=web --project=mobile",
     "bdd:relatorio": "playwright show-report",
     "ci": "npm test && npm run bdd",
-    "smoke": "bddgen && playwright test --project=api --grep @smoke"
+    "smoke": "bddgen && playwright test --project=api --grep @smoke",
+    "mutacao": "node tools/qualidade/mutacao.js",
+    "seguranca": "node tools/qualidade/rodar-teste.js seguranca \"Segurança (OWASP básico)\" 🛡️ test-camadas/seguranca.camada.js",
+    "contrato": "node tools/qualidade/rodar-teste.js contrato \"Contrato da API\" 📜 test-camadas/api-contrato.camada.js",
+    "dependencias": "node tools/qualidade/dependencias.js",
+    "acessibilidade": "node tools/qualidade/acessibilidade.js",
+    "carga": "node tools/qualidade/carga.js",
+    "estabilidade": "node tools/qualidade/estabilidade.js",
+    "camadas": "npm run seguranca && npm run contrato && npm run dependencias && npm run acessibilidade && npm run carga && node tools/ci/resumo-camadas.js"
   },
   "engines": {
     "node": ">=20"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.0",
+    "@stryker-mutator/core": "^10.3.0",
+    "axe-core": "^4.14.1",
     "cross-env": "^10.1.0",
     "playwright-bdd": "^9.2.1"
   }
