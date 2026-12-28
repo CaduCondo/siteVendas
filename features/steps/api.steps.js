@@ -158,3 +158,11 @@ Then('nenhum item da resposta é um refrigerante', async ({}) => {
 Then('todo item da resposta tem desconto de pelo menos {int}%', async ({}, pct) => {
   for (const p of corpo) expect(p.descontoPct).toBeGreaterThanOrEqual(pct);
 });
+
+When('eu consulto a API de promoções ordenadas por reais', async ({ request }) => {
+  resposta = await request.get('/api/promocoes', { params: { ordem: 'reais' } });
+  corpo = await resposta.json();
+});
+Then('a economia dos itens da resposta vem da maior para a menor', async ({}) => {
+  for (let i = 1; i < corpo.length; i++) expect(corpo[i - 1].economia).toBeGreaterThanOrEqual(corpo[i].economia);
+});

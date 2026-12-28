@@ -36,3 +36,10 @@ Funcionalidade: Menu de seções do mercado e promoções na home
     Dado que eu abro a página inicial
     Quando eu busco por "arroz"
     Então os banners de promoção não aparecem
+
+  Cenário: A home tem duas faixas de banners e a lista inicial é curta (#85)
+    Dado que eu abro a página inicial
+    Então vejo a faixa de banners "reais" e a faixa "pct"
+    E a lista da home mostra no máximo 8 produtos
+    Quando eu clico em "Ver todos os produtos"
+    Então a lista mostra mais de 8 produtos
