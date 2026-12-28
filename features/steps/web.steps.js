@@ -455,3 +455,17 @@ When('eu clico no primeiro banner de promoção', async ({ page }) => {
 Then('os banners de promoção não aparecem', async ({ page }) => {
   await expect(page.getByTestId('promocoes')).toBeHidden();
 });
+
+Then('vejo a faixa de banners {string} e a faixa {string}', async ({ page }, a, b) => {
+  await expect(page.getByTestId('faixa-' + a)).toBeVisible();
+  await expect(page.getByTestId('faixa-' + b)).toBeVisible();
+});
+Then('a lista da home mostra no máximo {int} produtos', async ({ page }, n) => {
+  expect(await page.getByTestId('produto').count()).toBeLessThanOrEqual(n);
+});
+When('eu clico em {string}', async ({ page }, texto) => {
+  await page.getByRole('button', { name: new RegExp(texto) }).click();
+});
+Then('a lista mostra mais de {int} produtos', async ({ page }, n) => {
+  await expect.poll(() => page.getByTestId('produto').count()).toBeGreaterThan(n);
+});

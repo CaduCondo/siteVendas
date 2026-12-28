@@ -21,3 +21,8 @@ Funcionalidade: Seções do mercado e promoções
   Cenário: As promoções não revelam a loja (#81)
     Quando eu consulto a API de promoções
     Então a resposta não revela nenhuma loja
+
+  Cenário: Promoções podem vir ordenadas pela maior diferença em reais (#85)
+    Quando eu consulto a API de promoções ordenadas por reais
+    Então a resposta traz pelo menos 1 itens
+    E a economia dos itens da resposta vem da maior para a menor
