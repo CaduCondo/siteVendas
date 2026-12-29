@@ -43,3 +43,9 @@ Funcionalidade: Menu de seções do mercado e promoções na home
     E a lista da home mostra no máximo 8 produtos
     Quando eu clico em "Ver todos os produtos"
     Então a lista mostra mais de 8 produtos
+
+  Cenário: A home com banners não ganha rolagem lateral no computador (#97)
+    Dado que eu abro a página inicial
+    E os banners de promoção carregaram
+    Então a página não rola para os lados
+    E os banners rolam só dentro da faixa
