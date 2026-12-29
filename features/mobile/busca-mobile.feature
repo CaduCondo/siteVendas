@@ -21,3 +21,8 @@ Funcionalidade: Comprar pelo celular
     Dado que eu tenho "Refrigerante Coca-Cola Original 2L" no carrinho
     Quando eu vou para o pagamento
     Então a página não rola para os lados
+
+  Cenário: A home com banners não ganha rolagem lateral no celular (#97)
+    Dado que eu abro a página inicial
+    E os banners de promoção carregaram
+    Então a página não rola para os lados

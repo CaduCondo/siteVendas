@@ -12,7 +12,8 @@
   header h1 { margin: 0; font-size: 20px; }
   .selo { background: #ffffff33; padding: 4px 10px; border-radius: 99px; font-size: 12px; }
   main { max-width: 1040px; margin: 20px auto; padding: 0 16px; display: grid; grid-template-columns: 1fr 300px; gap: 20px; align-items: start; }
-  @media (max-width: 800px) { main { grid-template-columns: 1fr; } }
+  main > * { min-width: 0; } /* sem isso o carrossel de banners alarga a coluna e a página ganha rolagem lateral */
+  @media (max-width: 800px) { main { grid-template-columns: minmax(0, 1fr); } }
   input { width: 100%; padding: 12px; font-size: 16px; border: 1px solid #ccd; border-radius: 8px; }
   .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
   .chip { border: 1px solid var(--azul-2); background: #fff; color: var(--azul-2); padding: 6px 12px; border-radius: 99px; cursor: pointer; font-size: 14px; }
