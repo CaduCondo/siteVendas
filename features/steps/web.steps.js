@@ -469,3 +469,13 @@ When('eu clico em {string}', async ({ page }, texto) => {
 Then('a lista mostra mais de {int} produtos', async ({ page }, n) => {
   await expect.poll(() => page.getByTestId('produto').count()).toBeGreaterThan(n);
 });
+
+Given('os banners de promoção carregaram', async ({ page }) => {
+  await expect(page.getByTestId('faixa-pct')).toBeVisible();
+  await expect(page.getByTestId('faixa-reais')).toBeVisible();
+});
+Then('os banners rolam só dentro da faixa', async ({ page }) => {
+  const r = await page.getByTestId('faixa-pct').evaluate((el) => ({ rolaDentro: el.scrollWidth > el.clientWidth, largura: el.getBoundingClientRect().width, tela: document.documentElement.clientWidth }));
+  expect(r.rolaDentro).toBe(true);
+  expect(r.largura).toBeLessThanOrEqual(r.tela);
+});
